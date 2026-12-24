@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- must match VOSEA_BUILD in app.js (and sw.js CACHE_NAME): see app.js "out of step" -->
-<meta name="vosea-build" content="255">
+<meta name="vosea-build" content="257">
 <title>voseá</title>
 
 <!-- PWA: manifest + icons -->
@@ -1806,9 +1806,9 @@
   <button type="button" class="update-toast-close" id="update-toast-close" data-i18n-aria-label="update_toast_later" aria-label="Más tarde">&times;</button>
 </div>
 
-<!-- The welcome (2026-10-12, the new flow stage 3): three steps, shown once
-     to a new account (empty collection, no practice yet) and from the account
-     menu's "Ver la bienvenida". app.js: the welcome section. -->
+<!-- The welcome (2026-10-12): a greeting, then a tour of the five tabs. It
+     opens once for each new account (empty collection, no practice yet) and
+     from the account menu's "Ver la bienvenida". app.js: the welcome section. -->
 <div class="modal-overlay welcome-overlay" id="welcome-overlay" hidden>
   <div class="modal-card welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div class="welcome-tabs" id="welcome-tabs" aria-hidden="true"></div>

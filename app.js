@@ -155,6 +155,7 @@
       auth_reset_wait: "Ya te mandamos uno hace un momento. Esperá un minuto y tocá de nuevo.",
       auth_reset_many: "Salieron demasiados emails en la última hora. Probá más tarde.",
       auth_reset_fail: "No se pudo mandar el email: {msg}",
+      auth_server_down: "algo falló de nuestro lado, no del tuyo. Probá de nuevo en un rato. ({code})",
       auth_new_title: "Elegí una contraseña nueva",
       auth_new_label: "Contraseña nueva",
       auth_new_save: "Guardar y entrar",
@@ -1688,6 +1689,7 @@
       auth_reset_wait: "We just sent one. Wait a minute and tap again.",
       auth_reset_many: "Too many emails have gone out in the last hour. Try again later.",
       auth_reset_fail: "Couldn’t send the email: {msg}",
+      auth_server_down: "something failed on our side, not yours. Try again in a while. ({code})",
       auth_new_title: "Choose a new password",
       auth_new_label: "New password",
       auth_new_save: "Save and log in",
@@ -6772,7 +6774,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "255";
+  var VOSEA_BUILD = "257";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -9436,11 +9438,23 @@
     if (!welcomeMuted() && !welcomeBlocked) welcomePlay(n);
   }
   window.voseaWelcomeUnits = function () { return welcomeUnits(); }; // tests
-  var WELCOME_KEY = "vosea-welcome-seen";
+  var WELCOME_KEY = "vosea-welcome-seen"; // + ":" + user id
+  var welcomeSeenNow = "";                // the last one marked since the app opened
   var welcomeStep = 0;
   var contentReady = {};
-  function welcomeSeen() { try { return localStorage.getItem(WELCOME_KEY) === "1"; } catch (e) { return false; } }
-  function markWelcomeSeen() { try { localStorage.setItem(WELCOME_KEY, "1"); } catch (e) {} }
+  // (2026-12-24) One mark per account. It was one per device, so a second
+  // account opened in the same browser never got its welcome. It's also
+  // remembered here because, in a browser that blocks saved data, the
+  // welcome came back after every Saltar.
+  function welcomeKey() { return WELCOME_KEY + ":" + (currentUser ? currentUser.id : ""); }
+  function welcomeSeen() {
+    if (welcomeSeenNow === welcomeKey()) return true;
+    try { return localStorage.getItem(welcomeKey()) === "1"; } catch (e) { return false; }
+  }
+  function markWelcomeSeen() {
+    welcomeSeenNow = welcomeKey();
+    try { localStorage.setItem(welcomeKey(), "1"); } catch (e) {}
+  }
   // (2026-10-19: for a new user, a window that opens and starts talking is
   // abrupt.) Opened by itself, it starts on a quiet greeting (step -1): no
   // voice, the language switch, Empezar el recorrido. That tap is also the
@@ -9450,16 +9464,24 @@
     closeAcctMenu();
     closeQuickAdd();
     welcomeStep = opts && opts.greet ? -1 : 0;
-    markWelcomeSeen();
     el.welcomeOverlay.hidden = false;
     renderWelcome();
     try { el.welcomeNext.focus({ preventScroll: true }); } catch (e) {}
   }
   function closeWelcome() {
+    markWelcomeSeen();
     welcomeStopAudio();
     el.welcomeOverlay.hidden = true;
+    el.packToast.hidden = true; // or it would jump from the top to the bottom
     renderHoySoon();
   }
+  // It counts as seen once it's answered, not when it opens: the tab you
+  // signed up in is often still open behind the one the email opens, and on
+  // a slow connection it used up the welcome where nobody was looking.
+  // Answering it in one tab closes the greeting in the others.
+  window.addEventListener("storage", function (e) {
+    if (e.key === welcomeKey() && !el.welcomeOverlay.hidden && welcomeStep === -1) closeWelcome();
+  });
   // the language the open card was last drawn in: a switch redraws it and
   // starts the step's voice over in the new language
   var welcomeShownLang = null;
@@ -9505,6 +9527,7 @@
     el.welcomeNext.textContent = !last ? t("welcome_next") : offer ? t("pack_add_btn") : t("welcome_start");
   }
   function welcomeNextClick() {
+    markWelcomeSeen();
     if (welcomeStep < WELCOME_TABS.length - 1) { welcomeStep++; renderWelcome(); return; }
     var offer = !el.welcomePack.hidden;
     closeWelcome();
@@ -25612,7 +25635,15 @@
     el.authPassword.type = on ? "text" : "password";
     el.authShow.textContent = t(on ? "auth_hide" : "auth_show");
   }
-  function authWhy(err) { return err && err.name === "AuthRetryableFetchError" ? t("auth_log_offline") : (err && err.message) || String(err); }
+  // The library gives the same error for no connection (status 0) and for
+  // any failure on the server's side (500 and up). On sign-up and password
+  // emails that's usually the mail service: 500 = it refused, 504 = it never
+  // answered; the reason is in Supabase's Auth log (2026-12-24).
+  function authWhy(err) {
+    if (err && err.status >= 500) return t("auth_server_down", { code: err.status });
+    if (err && err.name === "AuthRetryableFetchError") return t("auth_log_offline");
+    return (err && err.message) || String(err);
+  }
   function authSay(msg, good) {
     el.authMsg.style.color = good ? "var(--accent-deep)" : "var(--danger)";
     el.authMsg.textContent = msg || "";
@@ -25788,7 +25819,7 @@
       m.style.color = "var(--accent-deep)";
       m.textContent = t("auth_resend_sent", { email: email });
     }).catch(function (err) {
-      m.textContent = t("auth_resend_fail", { msg: (err && err.message) || String(err) });
+      m.textContent = t("auth_resend_fail", { msg: authWhy(err) });
     }).then(function () { b.disabled = false; });
   }
   // after the link: what happened, once
@@ -25922,7 +25953,8 @@
         return;
       }
       if (err && err.code === "invalid_credentials") { authSay(t("auth_wrong")); return; }
-      el.authMsg.textContent = (err && err.message) || String(err);
+      var why = authWhy(err);
+      el.authMsg.textContent = why.charAt(0).toUpperCase() + why.slice(1);
     }).finally(function () {
       el.authSubmit.disabled = false;
     });

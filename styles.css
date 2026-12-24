@@ -2965,6 +2965,10 @@
   .welcome-actions .btn-secondary:not([hidden]) + .btn-primary { margin-left: 0; }
   .welcome-actions:has(.btn-secondary:not([hidden])) .btn-secondary { margin-left: auto; }
   #pack-toast .quiet-toast-btn[hidden] { display: none; }
+  /* A message that arrives while the welcome is open («¡Listo! Tu cuenta
+     está confirmada») goes to the top: at the bottom it covered «Empezar el
+     recorrido» on phones (2026-12-24). */
+  html:has(.welcome-overlay:not([hidden])) .quiet-toast { top: calc(14px + env(safe-area-inset-top, 0px)); bottom: auto; }
   /* the quiet greeting before the tour */
   .welcome-greet-mark { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 600; font-size: 44px; line-height: 1; color: var(--accent-deep, var(--accent)); text-align: center; margin: 28px 0 14px; }
   .welcome-greet-mark[hidden], .welcome-tabs[hidden], .welcome-dots[hidden] { display: none; }
