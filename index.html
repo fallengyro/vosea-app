@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- must match VOSEA_BUILD in app.js (and sw.js CACHE_NAME): see app.js "out of step" -->
-<meta name="vosea-build" content="258">
+<meta name="vosea-build" content="259">
 <title>voseá</title>
 
 <!-- PWA: manifest + icons -->
@@ -1857,6 +1857,13 @@
 <div class="quiet-toast" id="list-toast" role="status" aria-live="polite" hidden>
   <span id="list-toast-text"></span>
   <button type="button" class="quiet-toast-btn" id="list-toast-btn" data-i18n="list_toast_btn">Ver</button>
+</div>
+
+<!-- For owners: the free month ran out for everyone else (2026-12-24). -->
+<div class="quiet-toast pause-toast" id="pause-toast" role="status" aria-live="polite" hidden>
+  <span id="pause-toast-text"></span>
+  <button type="button" class="quiet-toast-btn" id="pause-toast-btn" data-i18n="pause_note_btn">Ver Uso</button>
+  <button type="button" class="update-toast-close" id="pause-toast-close" data-i18n-aria-label="close" aria-label="Cerrar">&times;</button>
 </div>
 
 <div class="quiet-toast" id="pack-toast" role="status" aria-live="polite" hidden>

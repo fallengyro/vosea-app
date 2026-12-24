@@ -1554,6 +1554,8 @@
   .flash-speak-hint.is-warn { color: var(--danger); }
   .flash-speak-hint[hidden] { display: none; }
   .flash-card.flipped .flash-front .flash-speak-hint { visibility: hidden; }
+  /* the mic is in pause (2026-12-24): the note takes the button's place */
+  .flash-card.is-mic-off .flash-speak-hint { position: absolute; left: 22px; right: 22px; bottom: 24px; margin: 0; }
   /* ---- The back in Hablar: "Dijiste:" under the answer (2026-10-05,
      "A, aligned" of maqueta_hablar_dorso/opcion_A2*.png) ----
      Outside Hablar, .flash-answer-grid is a plain block: the answer looks

@@ -503,6 +503,7 @@
       nav_play: "Jugar",
       rt_missing: "Te reto todavía no está listo: falta correr la SQL nueva (pending_2026-10-06_reto.sql).",
       rt_need_speak: "Te reto se juega hablando, y este navegador no puede grabar.",
+      rt_need_mic: "Te reto se juega hablando.",
       rt_need_speak_quiet: "Te reto se juega hablando: desactivá el modo silencio para jugar.",
       rt_wins: "ganados",
       rt_losses: "perdidos",
@@ -799,6 +800,8 @@
       esc_continue: "Seguir",
       esc_skip: "Seguir sin contestar",
       esc_unsure_q: "No estoy seguro de haberte entendido. ¿Lo dijiste bien?",
+      esc_show_answer: "Ver la respuesta",
+      esc_self_q: "¿Lo dijiste bien?",
       esc_unsure_no: "No",
       esc_unsure_yes: "Sí, lo dije bien",
       esc_done_title: "¡Escena completa!",
@@ -1008,9 +1011,23 @@
       lookup_error_retry: "No se pudo completar ahora. Probá de nuevo.",
       // Uso + límites del mes gratis (2026-10-10)
       tts_limit_daily: "Llegaste al límite de audio nuevo de hoy. Lo que ya escuchaste sigue sonando.",
-      tts_limit_reserve: "El audio nuevo está en pausa hasta que se renueve el mes gratis. Lo que ya escuchaste sigue sonando.",
-      speak_limit_daily: "Llegaste al límite de Hablar de hoy. Mañana podés seguir.",
-      speak_limit_reserve: "Hablar está en pausa hasta que se renueve el mes gratis.",
+      tts_limit_reserve: "Esto todavía no tiene audio, y los audios nuevos están en pausa hasta el {date}. Los demás siguen sonando.",
+      tts_limit_reserve_nodate: "Esto todavía no tiene audio, y los audios nuevos están en pausa por ahora. Los demás siguen sonando.",
+      mic_off_month: "El micrófono está en pausa hasta el {date}: ya usamos entre todos el tiempo de este mes.",
+      mic_off_month_nodate: "El micrófono está en pausa: ya usamos entre todos el tiempo de este mes.",
+      mic_off_day: "Ya usaste tu tiempo de micrófono de hoy. Vuelve mañana.",
+      mic_back_on: "El micrófono vuelve el {date}.",
+      mic_back_tomorrow: "El micrófono vuelve mañana.",
+      mic_back_later: "El micrófono está en pausa.",
+      mic_off_card: "Decilo en voz alta y da vuelta la tarjeta.",
+      mic_off_turn: "Decilo en voz alta y mirá la respuesta.",
+      mic_off_deck: "Igual podés practicar: decilo en voz alta, da vuelta la tarjeta y marcá cómo te salió.",
+      mic_off_scene: "Igual podés hacer la escena: decí tu parte en voz alta y marcá cómo te salió.",
+      mic_off_charla: "Las charlas necesitan el micrófono.",
+      pause_note_mic: "El micrófono está en pausa para los demás hasta el {date}.",
+      pause_note_tts: "El audio nuevo está en pausa para los demás hasta el {date}.",
+      pause_note_both: "El micrófono y el audio nuevo están en pausa para los demás hasta el {date}.",
+      pause_note_btn: "Ver Uso",
       usage_menu: "Uso",
       usage_title: "Uso del mes",
       usage_verb_en: "Inglés de los verbos (este dispositivo)",
@@ -2031,6 +2048,7 @@
       nav_play: "Play",
       rt_missing: "Te reto isn't ready yet: the new SQL (pending_2026-10-06_reto.sql) still needs to be run.",
       rt_need_speak: "Te reto is played out loud, and this browser can't record.",
+      rt_need_mic: "Te reto is played out loud.",
       rt_need_speak_quiet: "Te reto is played out loud: turn off quiet mode to play.",
       rt_wins: "won",
       rt_losses: "lost",
@@ -2327,6 +2345,8 @@
       esc_continue: "Continue",
       esc_skip: "Continue without answering",
       esc_unsure_q: "I'm not sure I understood you. Did you say it right?",
+      esc_show_answer: "Show the answer",
+      esc_self_q: "Did you say it right?",
       esc_unsure_no: "No",
       esc_unsure_yes: "Yes, I said it right",
       esc_done_title: "Scene complete!",
@@ -2536,9 +2556,23 @@
       lookup_error_retry: "Couldn't fill it in right now. Try again.",
       // Usage + free-month limits (2026-10-10)
       tts_limit_daily: "You've reached today's limit for new audio. Clips you've already heard still play.",
-      tts_limit_reserve: "New audio is paused until the free month renews. Clips you've already heard still play.",
-      speak_limit_daily: "You've reached today's Hablar limit. You can keep going tomorrow.",
-      speak_limit_reserve: "Hablar is paused until the free month renews.",
+      tts_limit_reserve: "This doesn't have audio yet, and new audio is paused until {date}. Everything else still plays.",
+      tts_limit_reserve_nodate: "This doesn't have audio yet, and new audio is paused for now. Everything else still plays.",
+      mic_off_month: "The microphone is paused until {date}. Everyone shares its monthly time, and it's used up.",
+      mic_off_month_nodate: "The microphone is paused. Everyone shares its monthly time, and it's used up.",
+      mic_off_day: "You've used today's microphone time. It's back tomorrow.",
+      mic_back_on: "The microphone is back on {date}.",
+      mic_back_tomorrow: "The microphone is back tomorrow.",
+      mic_back_later: "The microphone is paused.",
+      mic_off_card: "Say it out loud, then flip the card.",
+      mic_off_turn: "Say it out loud, then check the answer.",
+      mic_off_deck: "You can still practice: say it out loud, flip the card, and mark how it went.",
+      mic_off_scene: "You can still do the scene: say your part out loud and mark how it went.",
+      mic_off_charla: "Charlas need the microphone.",
+      pause_note_mic: "The microphone is paused for everyone else until {date}.",
+      pause_note_tts: "New audio is paused for everyone else until {date}.",
+      pause_note_both: "The microphone and new audio are paused for everyone else until {date}.",
+      pause_note_btn: "See Usage",
       usage_menu: "Usage",
       usage_title: "This month's usage",
       usage_verb_en: "Verb English (this device)",
@@ -3674,19 +3708,104 @@
   // Cost API and the database, and only answers accounts in app_owners
   // with can_view_usage; the menu item is shown from vosea_my_role().
   // Everything here is built with text nodes.
-  var usageRole = { exempt: false, can_view_usage: false };
+  var usageRole = { exempt: false, can_view_usage: false }; // + paused: { metric: when it comes back }
   var usageData = null;
   var usageLoading = false;
   var usageError = "";
 
   function loadUsageRole() {
     el.acctMenuUsage.hidden = true;
+    usageRole = { exempt: false, can_view_usage: false };
+    renderPauseNote();
     if (!currentUser) return Promise.resolve();
-    return Promise.resolve(supabaseClient.rpc("vosea_my_role")).then(function (res) {
-      usageRole = (res && !res.error && res.data && typeof res.data === "object") ? res.data : { exempt: false, can_view_usage: false };
-      el.acctMenuUsage.hidden = !usageRole.can_view_usage;
-    }, function () { el.acctMenuUsage.hidden = true; });
+    return refreshUsageRole();
   }
+  function refreshUsageRole() {
+    var uid = currentUser && currentUser.id, was = micOffText();
+    if (!uid) return Promise.resolve();
+    usageRoleAt = Date.now();
+    return Promise.resolve(supabaseClient.rpc("vosea_my_role")).then(function (res) {
+      if (!currentUser || currentUser.id !== uid) return;
+      if (!res || res.error || !res.data || typeof res.data !== "object") { usageRoleAt = 0; return; }
+      usageRole = res.data;
+      el.acctMenuUsage.hidden = !usageRole.can_view_usage;
+      if (micOffText() !== was) micStateChanged();
+      renderPauseNote();
+    }, function () { usageRoleAt = 0; });
+  }
+
+  // ================= When the shared time runs out (2026-12-24) =================
+  // Azure's free month is for everyone. Past its reserve line only the owners
+  // carry on until it starts over, and each person also has a daily share.
+  // The app learns it from vosea_my_role() (`paused`) or from a 429 of stt or
+  // tts. While the microphone is off nothing asks for it: cards and scenes are
+  // said out loud and marked by hand, and the games do what they already did
+  // in a browser that can't record.
+  var usageRoleAt = 0;   // when it was last asked (0: it hasn't answered)
+  var micOffHit = null;  // what stt last refused with: { uid, code, until }
+  function pauseBack(metric) {
+    var d = new Date((usageRole.paused || {})[metric] || 0);
+    return d.getTime() > Date.now() ? d : null;
+  }
+  // null when this person can speak; otherwise why not, and the day it's back
+  function micOff() {
+    if (!currentUser || usageRole.exempt) return null;
+    var back = pauseBack("azure-stt-ms");
+    if (back) return { code: "monthly_reserve", back: back };
+    if (micOffHit && micOffHit.uid === currentUser.id && Date.now() < micOffHit.until) return { code: micOffHit.code, back: null };
+    return null;
+  }
+  function micOn() { return hablarSupported() && !micOff(); }
+  function longDay(d) { return d.toLocaleDateString(currentLang === "es" ? "es-AR" : "en-US", { day: "numeric", month: "long" }); }
+  function micOffText() { // the whole reason: start screens, and the moment it happens
+    var off = micOff();
+    if (!off) return "";
+    if (off.code === "daily_limit") return t("mic_off_day");
+    return off.back ? t("mic_off_month", { date: longDay(off.back) }) : t("mic_off_month_nodate");
+  }
+  function micBackText() { // just when it's back: every card and turn after that
+    var off = micOff();
+    if (!off) return "";
+    if (off.code === "daily_limit") return t("mic_back_tomorrow");
+    return off.back ? t("mic_back_on", { date: longDay(off.back) }) : t("mic_back_later");
+  }
+  // stt said no: remember it, and ask when it comes back
+  function micRefused(code) {
+    var now = new Date();
+    micOffHit = { uid: currentUser && currentUser.id, code: code,
+      until: code === "daily_limit" ? Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) : Date.now() + 30 * 60000 }; // the server counts days in UTC
+    return code === "monthly_reserve" ? refreshUsageRole() : Promise.resolve();
+  }
+  // a pause can end before its day: look again when something starts, at most every 5 minutes
+  function micRecheck() { if (pauseBack("azure-stt-ms") && Date.now() - usageRoleAt > 5 * 60000) refreshUsageRole(); }
+  // An installed app is resumed far more often than restarted: it asks again
+  // when it comes back to the front, at most once an hour.
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && currentUser && Date.now() - usageRoleAt > 60 * 60000) refreshUsageRole(); });
+  function micStateChanged() {
+    renderFlashModeControls();
+    renderTopicModeControls();
+    renderSpeakState();
+    if (el.playPanel && !el.playPanel.hidden && !escPlay) renderPlay();
+  }
+  function ttsLimitText(code) {
+    if (code !== "monthly_reserve") return t("tts_limit_daily");
+    var back = pauseBack("azure-tts-chars");
+    return back ? t("tts_limit_reserve", { date: longDay(back) }) : t("tts_limit_reserve_nodate");
+  }
+  // Owners never stop, so they'd never notice: a note that stays until it's
+  // closed, once per pause on each device.
+  function pauseMark() { return [pauseBack("azure-stt-ms"), pauseBack("azure-tts-chars")].map(function (d) { return d ? d.toISOString().slice(0, 10) : ""; }).join("|"); }
+  function pauseSeen(set) {
+    var key = "vosea-pause-seen:" + (currentUser ? currentUser.id : "");
+    try { if (set !== undefined) localStorage.setItem(key, set); return localStorage.getItem(key) || ""; } catch (e) { return ""; }
+  }
+  function renderPauseNote() {
+    var mic = pauseBack("azure-stt-ms"), aud = pauseBack("azure-tts-chars");
+    var show = !!(currentUser && usageRole.can_view_usage && (mic || aud) && pauseSeen() !== pauseMark());
+    el.pauseToast.hidden = !show;
+    if (show) el.pauseToastText.textContent = t(mic && aud ? "pause_note_both" : (mic ? "pause_note_mic" : "pause_note_tts"), { date: longDay(mic || aud) });
+  }
+  function closePauseNote() { pauseSeen(pauseMark()); el.pauseToast.hidden = true; }
 
   // Uso: the sign-in log of this device (see authLog)
   function renderAuthLogBox() {
@@ -6193,6 +6312,10 @@
     topicsListView: document.getElementById("topics-list-view"),
     topicCamino: document.getElementById("topic-camino"),
     quietToast: document.getElementById("quiet-toast"),
+    pauseToast: document.getElementById("pause-toast"),
+    pauseToastText: document.getElementById("pause-toast-text"),
+    pauseToastBtn: document.getElementById("pause-toast-btn"),
+    pauseToastClose: document.getElementById("pause-toast-close"),
     quietToastSettings: document.getElementById("quiet-toast-settings"),
     backupStatus: document.getElementById("backup-status"),
     backupCreate: document.getElementById("backup-create"),
@@ -6774,7 +6897,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "258";
+  var VOSEA_BUILD = "259";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -11422,7 +11545,7 @@
       .catch(function (err) {
         var elapsedMs = msSince(ttsStartedAt);
         console.log("[tts] request failed — " + elapsedMs + "ms — \"" + text + "\"", err);
-        if (err && err.limit) msgEl.textContent = t(err.limit === "monthly_reserve" ? "tts_limit_reserve" : "tts_limit_daily");
+        if (err && err.limit) msgEl.textContent = ttsLimitText(err.limit);
         else if (!silentErrors) msgEl.textContent = t("tts_error");
         if (btn) btn.classList.remove("tts-active");
         if (ttsActiveEl === btn) ttsActiveEl = null;
@@ -11531,7 +11654,8 @@
         if (res.error && res.error.context && res.error.context.status === 429) {
           return limitCodeOf(res.error).then(function (code) {
             ttsLimitHit = { code: code, until: Date.now() + 30 * 60000 };
-            throw ttsLimitError(code);
+            // when does it come back? (an older vosea_my_role doesn't say)
+            return (code === "monthly_reserve" ? refreshUsageRole() : Promise.resolve()).then(function () { throw ttsLimitError(code); });
           });
         }
         if (res.error || !res.data || !res.data.url) throw (res.error || new Error("no_url"));
@@ -12759,6 +12883,7 @@
       el.flashModeSpeak.disabled = quietMode;
     }
     el.flashModeNote.textContent = t(quietMode ? "flash_mode_note_quiet" : (mode === "escuchar" ? "flash_mode_note_listen" : (mode === "hablar" ? (hablarSupported() ? "flash_mode_note_speak" : "speak_unsupported") : "flash_mode_note_read")));
+    if (mode === "hablar" && hablarSupported() && micOff()) el.flashModeNote.textContent = micOffText() + " " + t("mic_off_deck");
     el.flashModeNote.classList.toggle("is-warn", quietMode);
     var locked = quietMode || mode === "escuchar";
     el.flashAutoplay.checked = flashAutoPlayOn();
@@ -13725,7 +13850,8 @@
     return hablarStreamPromise;
   }
   function hablarPrepareMic() {
-    if (!hablarSupported()) return;
+    micRecheck();
+    if (!micOn()) return;
     hablarGetStream().catch(function () {});
   }
   function hablarRelease() {
@@ -13942,6 +14068,7 @@
     if (hablarRec) { if (hablarRec.card === card) hablarStop(); return; }
     if (hablarBusyCard === card) return;
     if (!hablarSupported()) { hablarHint(card, t("speak_unsupported")); return; }
+    if (micOff()) { renderSpeakState(); return; }
     if (ttsAudioEl) { try { ttsAudioEl.pause(); } catch (e) {} } // don't record our own voice
     hablarStopPlayback();
     hablarVadWake();
@@ -14037,11 +14164,16 @@
       if (err && (err.local || err.limit)) speechDiagLog(hablarDiagBase(card, { outcome: speechDiagErrOutcome(err), rec_ms: recMs, detail: [(err && err.message) || "", recInfo.detail].filter(Boolean).join(" · "), extra: { mime: recInfo.mime } }));
       if (err && err.local) { hablarMicFailed(card, err.message || "decode"); renderSpeakState(); return; }
       // Over a limit: nothing was checked, so the card stays as it is and
-      // says why (no grade, nothing logged as a Hablar result).
+      // says why (no grade, nothing logged as a Hablar result). A race or a
+      // challenge can't go on without the mic: it closes, as if you had quit.
       if (err && err.limit) {
-        if (hablarBusyCard === card) hablarBusyCard = null;
-        if (flashDeck[flashIndex] === card && !el.flashOverlay.hidden) hablarHint(card, t(err.limit === "monthly_reserve" ? "speak_limit_reserve" : "speak_limit_daily"));
-        renderSpeakState();
+        micRefused(err.limit).then(function () {
+          if (hablarBusyCard === card) hablarBusyCard = null;
+          hablarDropStream(); // the phone's mic light goes off
+          if (flashDeck[flashIndex] !== card || el.flashOverlay.hidden) { renderSpeakState(); return; }
+          if (crRunning() || rtRunning()) { closeFlashcards(); showPackToast(micOffText(), false); return; }
+          hablarHint(card, micOffText() + " " + t("mic_off_card"));
+        });
         return;
       }
       console.warn("[hablar] couldn't analyse the recording:", err && err.message);
@@ -14123,23 +14255,25 @@
     if (!el.flashSpeakMic) return;
     var card = flashDeck[flashIndex];
     var speak = !!(card && card.speak) && !el.flashOverlay.classList.contains("is-done");
-    el.flashSpeakMic.hidden = !speak;
+    var off = speak && !(hablarRec && hablarRec.card === card) && hablarBusyCard !== card && hablarSupported() ? micOff() : null;
+    el.flashSpeakMic.hidden = !speak || !!off;
     el.flashCard.classList.toggle("is-speak", speak);
+    el.flashCard.classList.toggle("is-mic-off", !!off);
     // No standing instructions under the mic (2026-10-05: the icon
     // explains itself; the text was clutter). The mic's own look carries
     // the state — red with a stop square while recording, pulsing while
     // checking — and the hint line only appears for a problem (mic
     // refused, browser can't record).
     var warn = speak && hablarHintOverride && hablarHintOverride.card === card;
-    el.flashSpeakHint.hidden = !warn;
+    el.flashSpeakHint.hidden = !warn && !off;
     if (!speak) return;
     var recording = !!(hablarRec && hablarRec.card === card);
     var busy = hablarBusyCard === card;
     el.flashSpeakMic.classList.toggle("is-recording", recording);
     el.flashSpeakMic.classList.toggle("is-busy", busy);
     el.flashSpeakMic.setAttribute("aria-label", t(recording ? "speak_stop_aria" : "speak_mic_aria"));
-    el.flashSpeakHint.classList.toggle("is-warn", !!warn);
-    el.flashSpeakHint.textContent = warn ? hablarHintOverride.text : "";
+    el.flashSpeakHint.classList.toggle("is-warn", !!warn && !off);
+    el.flashSpeakHint.textContent = warn ? hablarHintOverride.text : (off ? micBackText() + " " + t("mic_off_card") : "");
     fitFlashFront();
   }
   // ---- your recording, to play back next to the answer ----
@@ -16223,6 +16357,7 @@
     el.tdModeListen.disabled = quietMode;
     el.tdModeSpeak.disabled = quietMode;
     el.tdModeNote.textContent = t(quietMode ? "flash_mode_note_quiet" : (mode === "escuchar" ? "topic_note_listen" : (mode === "hablar" ? (hablarSupported() ? "topic_note_speak" : "speak_unsupported") : "topic_note_read")));
+    if (mode === "hablar" && hablarSupported() && micOff()) el.tdModeNote.textContent = micOffText() + " " + t("mic_off_deck");
     el.tdModeNote.classList.toggle("is-warn", quietMode);
   }
 
@@ -17151,7 +17286,7 @@
   var PT_RECORDS_MAX = 50;
   var partida = null;
 
-  function ptTop() { return quietMode ? 0 : (hablarSupported() ? 2 : 1); }
+  function ptTop() { return quietMode ? 0 : (micOn() ? 2 : 1); }
   function ptRungName(r) { return t(r === 2 ? "flash_mode_speak" : (r === 1 ? "flash_mode_listen" : "flash_mode_read")); }
   function ptRungFromBox(box) { return box >= PROG_LEARNED_BOX ? 2 : (box >= 1 ? 1 : 0); }
 
@@ -18433,14 +18568,16 @@
       best.appendChild(document.createTextNode(" · " + t("esc_first_try", { ok: b.ok, total: b.total })));
       box.appendChild(best);
     }
+    micRecheck();
     if (!escCanPlay()) box.appendChild(progEl("p", "form-msg is-warn", t(quietMode ? "esc_needs_sound" : "speak_unsupported")));
+    else if (micOff()) box.appendChild(progEl("p", "esc-ahead-note mic-off-note", micOffText() + " " + t(sc.charla ? "mic_off_charla" : "mic_off_scene")));
     // Until you're halfway through its list (and haven't played it), the big
     // button prepares you; then «Empezar» takes over.
     var ready = !prep || !prep.total || prep.ratio >= ESC_PREP_SHARE || b.plays > 0;
     var start = progButton(t(ready ? "esc_start" : "esc_start_anyway"), ready, function () { escStart(sc); });
     start.id = "esc-start";
     start.classList.add("esc-start");
-    start.disabled = !escCanPlay();
+    start.disabled = !escCanPlay() || !!(sc.charla && micOff());
     var pr = prep && prep.total ? progButton(t(prep.src === "list" ? "esc_prep_practice_list" : "esc_prep_practice_scene"), !ready, function () { escPrepPractice(sc, prep); }) : null;
     if (pr) pr.classList.add("esc-practice");
     if (ready) { box.appendChild(start); if (pr) box.appendChild(pr); }
@@ -18545,7 +18682,7 @@
   }
   function escFill(p, line) { return String(line).replace(/\{(\w+)\}/g, function (_, name) { var set = p.vals[name]; return set ? escSayValue(name, set[0]) : ""; }); }
   function escStart(sc) {
-    if (!escCanPlay()) return;
+    if (!escCanPlay() || (sc.charla && micOff())) return;
     sc = escApplyPicks(escCast(sc), escChoosePicks(sc._base || sc));
     escAudioFails = 0;
     escAudioSession(true);
@@ -18554,7 +18691,7 @@
     var lead = escRuidoStart(sc);
     // the permission prompt comes up on this tap; once the mic is open,
     // wake the audio it may have interrupted
-    if (hablarSupported()) hablarGetStream().then(escAudioWake, escAudioWake);
+    if (micOn()) hablarGetStream().then(escAudioWake, escAudioWake);
     var vals = {};
     Object.keys(sc.vars || {}).forEach(function (k) { vals[k] = escNextValue(sc._base || sc, k, sc.vars[k]); });
     escPlay = {
@@ -18616,7 +18753,7 @@
         }
         function fin() {
           if (done) return; done = true; clearTimeout(guard); a.onended = a.onerror = null; if (bubble) bubble.classList.remove("is-playing");
-          if (escPlay && escPlay.cur && escPlay.cur.step.you && !escPlay.rec && !escPlay.busy && hablarSupported()) hablarGetStream().then(escAudioWake, escAudioWake); // a replay during your turn
+          if (escPlay && escPlay.cur && escPlay.cur.step.you && !escPlay.rec && !escPlay.busy && micOn()) hablarGetStream().then(escAudioWake, escAudioWake); // a replay during your turn
           resolve(true);
         }
         var guard = setTimeout(fin, 15000);
@@ -18808,6 +18945,19 @@
           box.appendChild(hb);
         }
       } else box.appendChild(progEl("p", "esc-cue", s.you));
+      // the mic is in pause: say it out loud, look at the answer and mark it
+      // yourself. A charla that was going on can only go on without answers.
+      if (!p.rec && !p.busy && micOff()) {
+        var off = progEl("p", "esc-hint", (extra && extra.why ? micOffText() : micBackText()) + (p.charla ? "" : " " + t("mic_off_turn")));
+        off.id = "esc-hint";
+        box.appendChild(off);
+        var go = p.charla
+          ? progButton(t("esc_skip"), true, function () { charlaResolve(p, null, { skipped: true }); })
+          : progButton(t("esc_show_answer"), true, function () { escMine("unsure", s.best).querySelector(".esc-mark").textContent = ""; escTurnPanel("unsure", { noMic: true }); }); // the answer, with no "?" yet
+        go.id = "esc-no-mic";
+        box.appendChild(go);
+        return;
+      }
       var hint = progEl("p", "esc-hint", (extra && extra.hint) || t("esc_tap_mic"));
       hint.id = "esc-hint";
       box.appendChild(hint);
@@ -18850,10 +19000,10 @@
       return;
     }
     if (mode === "unsure") {
-      box.appendChild(progEl("p", "esc-cue", t("esc_unsure_q")));
+      box.appendChild(progEl("p", "esc-cue", t(extra.noMic ? "esc_self_q" : "esc_unsure_q")));
       var r2 = progEl("div", "esc-after");
-      r2.appendChild(progButton(t("esc_unsure_no"), false, function () { escResolve("otra", extra.result, { userGraded: true }); }));
-      r2.appendChild(progButton(t("esc_unsure_yes"), true, function () { escResolve("bien", extra.result, { userGraded: true }); }));
+      r2.appendChild(progButton(t("esc_unsure_no"), false, function () { escResolve("otra", extra.result, { userGraded: true, noMic: extra.noMic }); }));
+      r2.appendChild(progButton(t("esc_unsure_yes"), true, function () { escResolve("bien", extra.result, { userGraded: true, noMic: extra.noMic }); }));
       box.appendChild(r2);
     }
   }
@@ -19094,7 +19244,7 @@
       p.busy = false;
       speechDiagLog(escDiagBase(p, { outcome: speechDiagErrOutcome(err), rec_ms: recMs, detail: [(err && err.message) || "", recInfo && recInfo.detail].filter(Boolean).join(" · "), extra: { mime: recInfo && recInfo.mime } }));
       if (err && err.local) { hablarDropStream(); escTurnPanel("speak", { hint: t("speak_mic_nothing"), detail: [(err && err.message) || "decode", recInfo && recInfo.detail].filter(Boolean).join(" · ") }); return; }
-      if (err && err.limit) { escTurnPanel("speak", { hint: t(err.limit === "monthly_reserve" ? "speak_limit_reserve" : "speak_limit_daily"), skip: true }); return; }
+      if (err && err.limit) { micRefused(err.limit).then(function () { if (!escAlive(p)) return; hablarDropStream(); escTurnPanel("speak", { why: true }); }); return; }
       escTurnPanel("speak", { hint: t("esc_analyse_error", { why: (err && err.message) || "" }), skip: true });
     });
   }
@@ -19139,7 +19289,7 @@
     var first = p.cur.tries === 1;
     var heardShown = r ? speechCleanShown(r.heard_display || r.heard) : "";
     // right but not word for word (or right because you said so): gold
-    var close = grade === "bien" && !(r && r.exact && !how.userGraded);
+    var close = grade === "bien" && !how.noMic && !(r && r.exact && !how.userGraded);
     var near = close && heardShown ? escNearest(step, heardShown) : null;
     if (near && speechNorm(near) === speechNorm(heardShown)) near = null;
     var mine = null;
@@ -19148,16 +19298,16 @@
       else if (!how.skipped) mine = escMine("miss", heardShown, t("esc_better", { best: step.best }));
     } else {
       var last = el.escChat.lastElementChild;
-      if (last && last.classList.contains("is-unsure")) { mine = last; last.classList.remove("is-unsure"); last.classList.add(grade === "bien" ? "is-close" : "is-miss"); var mk = last.querySelector(".esc-mark"); if (mk) mk.textContent = grade === "bien" ? "✓" : "≠"; if (grade !== "bien") last.firstChild.appendChild(progEl("span", "esc-sub", t("esc_better", { best: step.best }))); else if (near) last.firstChild.appendChild(progEl("span", "esc-sub", t("esc_near", { x: near }))); }
+      if (last && last.classList.contains("is-unsure")) { mine = last; last.classList.remove("is-unsure"); last.classList.add(grade === "bien" ? (how.noMic ? "is-ok" : "is-close") : "is-miss"); var mk = last.querySelector(".esc-mark"); if (mk) mk.textContent = grade === "bien" ? "✓" : "≠"; if (how.noMic) { /* the answer is the bubble */ } else if (grade !== "bien") last.firstChild.appendChild(progEl("span", "esc-sub", t("esc_better", { best: step.best }))); else if (near) last.firstChild.appendChild(progEl("span", "esc-sub", t("esc_near", { x: near }))); }
     }
     if (mine && first) escAltsInto(mine, step, heardShown, grade !== "bien", near);
     escRevealPending(p);
     var reps = p.cur.repeats || 0;
     if (first) {
-      p.cur.result = { kind: "speak", step: step, ok: grade === "bien", close: close, near: near, said: heardShown, skipped: !!how.skipped, prompt: escPromptBefore(p, p.cur.i), repeats: reps };
+      p.cur.result = { kind: "speak", step: step, ok: grade === "bien", close: close, near: near, said: heardShown, skipped: !!how.skipped, noMic: !!how.noMic, prompt: escPromptBefore(p, p.cur.i), repeats: reps };
       p.results.push(p.cur.result);
       var extraLog = { close: close || undefined, repeats: reps || undefined, repeat_said: reps ? p.cur.repeatSaid.slice(0, 5) : undefined };
-      escLog(p, grade, "hablar", Object.assign(r ? Object.assign({}, r, { user_graded: !!how.userGraded }) : { rule: how.skipped ? "skipped" : "none" }, extraLog), !how.userGraded && !how.skipped);
+      escLog(p, grade, "hablar", Object.assign(r ? Object.assign({}, r, { user_graded: !!how.userGraded }) : (how.noMic ? { rule: "no_mic", user_graded: true } : { rule: how.skipped ? "skipped" : "none" }), extraLog), !how.userGraded && !how.skipped);
     }
     if (grade === "bien") { escTurnPanel("listen"); setTimeout(escAdvance, 900); return; }
     var after = function () { if (escAlive(p)) escTurnPanel("after", { retry: !how.skipped }); };
@@ -19244,7 +19394,7 @@
       // answer, then what you said
       var mineOk = r.kind === "speak" && r.ok && r.said;
       main.appendChild(progEl("span", "esc-recap-you", r.kind === "check" ? r.answer : (mineOk ? r.said : r.step.best)));
-      if (!r.ok) main.appendChild(progEl("span", "esc-said", r.kind === "check" ? t("esc_you_chose", { v: r.said }) : (r.skipped ? t("esc_skipped") : t("esc_you_said", { said: r.said || "—" }))));
+      if (!r.ok && !r.noMic) main.appendChild(progEl("span", "esc-said", r.kind === "check" ? t("esc_you_chose", { v: r.said }) : (r.skipped ? t("esc_skipped") : t("esc_you_said", { said: r.said || "—" }))));
       if (r.ok && r.close && r.near) main.appendChild(progEl("span", "esc-said esc-near", t("esc_near", { x: r.near })));
       if (r.repeats) main.appendChild(progEl("span", "esc-said esc-reps", "↻ " + t(r.repeats === 1 ? "esc_repeats_one" : "esc_repeats", { n: r.repeats })));
       // three other ways, picked at random (2026-10-12: with ten per
@@ -19843,7 +19993,7 @@
   var crMode = "hablar";
   try { var savedCrMode = localStorage.getItem(CR_MODE_KEY); if (savedCrMode === "leer" || savedCrMode === "hablar") crMode = savedCrMode; } catch (e) {}
 
-  function crCanSpeak() { return !quietMode && hablarSupported(); }
+  function crCanSpeak() { return !quietMode && micOn(); }
   function crEffectiveMode() { return crMode === "hablar" && crCanSpeak() ? "hablar" : "leer"; }
   function crActive() { return !!crono && !el.flashOverlay.hidden; }
   function crRunning() { return crActive() && crono.phase === "run"; }
@@ -19958,7 +20108,7 @@
     el.crModeLeer.classList.toggle("active", mode === "leer");
     el.crModeHablar.classList.toggle("active", mode === "hablar");
     el.crModeHablar.disabled = !crCanSpeak();
-    el.crModeNote.textContent = !crCanSpeak() ? t(quietMode ? "cr_note_quiet" : "speak_unsupported") : t(mode === "hablar" ? "cr_note_hablar" : "cr_note_leer");
+    el.crModeNote.textContent = !crCanSpeak() ? (quietMode ? t("cr_note_quiet") : micOffText() || t("speak_unsupported")) : t(mode === "hablar" ? "cr_note_hablar" : "cr_note_leer");
     var ul = el.crList;
     ul.innerHTML = "";
     crScopes().forEach(function (g) {
@@ -21359,7 +21509,7 @@
     if (!on || retos.missing) return;
     var canSpeak = crCanSpeak();
     el.rtSpeakNote.hidden = canSpeak;
-    el.rtSpeakNote.textContent = canSpeak ? "" : t(quietMode ? "rt_need_speak_quiet" : "rt_need_speak");
+    el.rtSpeakNote.textContent = canSpeak ? "" : (quietMode ? t("rt_need_speak_quiet") : (hablarSupported() ? t("rt_need_mic") + " " + micOffText() : t("rt_need_speak")));
     // the week
     var wk = rtWeek().total;
     el.rtScore.innerHTML = "";
@@ -25732,6 +25882,7 @@
       bootFinish();
       authLinkNotice(false);
       el.acctMenuUsage.hidden = true;
+      el.pauseToast.hidden = true;
       el.usageOverlay.hidden = true;
       usageData = null;
       usageRole = { exempt: false, can_view_usage: false };
@@ -26114,6 +26265,8 @@
   el.settingsDiagOff.addEventListener("click", function () { setSpeechDiag(false); });
   el.settingsDiagClear.addEventListener("click", clearSpeechDiag);
   el.quietToastSettings.addEventListener("click", function () { hideQuietToast(); openSettings(); });
+  el.pauseToastBtn.addEventListener("click", function () { closePauseNote(); openUsage(); });
+  el.pauseToastClose.addEventListener("click", closePauseNote);
   el.backupCreate.addEventListener("click", onBackupCreateClick);
   el.backupRestore.addEventListener("click", onBackupRestoreClick);
   el.backupDelete.addEventListener("click", function () { if (backupInfo && !backupBusy) openBackupPanel("delete"); });
