@@ -139,6 +139,11 @@
       auth_email_label: "Email",
       auth_password_label: "Contraseña",
       auth_submit_login: "Entrar",
+      auth_accept_a: "Tengo 18 años o más. Acepto los",
+      auth_accept_link: "términos y la política de privacidad",
+      auth_accept_b: ", y que mis datos se manejen fuera de la Argentina.",
+      privacy_title: "Privacidad y términos",
+      privacy_open: "Ver qué guarda voseá",
       logout_btn: "Cerrar sesión",
       acct_menu_aria: "Menú de cuenta",
       nav_verbs: "Verbos",
@@ -1651,6 +1656,11 @@
       auth_email_label: "Email",
       auth_password_label: "Password",
       auth_submit_login: "Log in",
+      auth_accept_a: "I’m 18 or older. I accept the",
+      auth_accept_link: "terms and privacy policy",
+      auth_accept_b: ", and that my data is handled outside Argentina.",
+      privacy_title: "Privacy and terms",
+      privacy_open: "See what voseá keeps",
       logout_btn: "Log out",
       acct_menu_aria: "Account menu",
       nav_verbs: "Verbs",
@@ -6094,6 +6104,9 @@
     authForm: document.getElementById("auth-form"),
     authEmail: document.getElementById("auth-email"),
     authPassword: document.getElementById("auth-password"),
+    authAccept: document.getElementById("auth-accept"),
+    authAcceptBox: document.getElementById("auth-accept-box"),
+    authFoot: document.getElementById("auth-foot"),
     authSubmit: document.getElementById("auth-submit"),
     authMsg: document.getElementById("auth-msg"),
     acctTrigger: document.getElementById("acct-trigger"),
@@ -6710,7 +6723,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "253";
+  var VOSEA_BUILD = "254";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -25518,6 +25531,9 @@
 
   // ================= auth =================
   var authMode = "login";
+  // the date at the top of privacy.html: saved with each new account, to
+  // know which version was accepted (2026-12-24)
+  var TERMS_DATE = "2026-12-24";
 
   function setAuthMode(mode) {
     authMode = mode;
@@ -25526,6 +25542,11 @@
     el.authSubmit.textContent = mode === "login" ? t("auth_submit_login") : t("auth_signup_tab");
     el.authMsg.textContent = "";
     authResendShow(false);
+    if (el.authAccept) {
+      el.authAccept.hidden = mode !== "signup";
+      el.authAcceptBox.required = mode === "signup";
+      el.authFoot.hidden = mode === "signup"; // the box has the same link
+    }
   }
 
   // ---- opening (2026-10-18) ----
@@ -25720,12 +25741,15 @@
     var email = el.authEmail.value.trim();
     var password = el.authPassword.value;
     el.authSubmit.disabled = true;
+    // the browser doesn't let the form through until the box is ticked
+    var accepted = el.authAcceptBox && el.authAcceptBox.checked
+      ? { terms: TERMS_DATE, terms_accepted_at: new Date().toISOString() } : {};
 
     var action = authMode === "login"
       ? supabaseClient.auth.signInWithPassword({ email: email, password: password }).then(function (res) {
           if (res.error) throw res.error;
         })
-      : supabaseClient.auth.signUp({ email: email, password: password, options: { emailRedirectTo: authAppUrl() } }).then(function (res) {
+      : supabaseClient.auth.signUp({ email: email, password: password, options: { emailRedirectTo: authAppUrl(), data: accepted } }).then(function (res) {
           if (res.error) throw res.error;
           if (res.data && !res.data.session) {
             // setAuthMode() clears authMsg as part of switching tabs, so it
@@ -25734,6 +25758,7 @@
             // it appeared, which is why the card seemed to just silently
             // flip to the login tab with no explanation.
             setAuthMode("login");
+            if (el.authAcceptBox) el.authAcceptBox.checked = false; // the next person ticks it again
             el.authMsg.textContent = t("msg_email_confirmacion", { email: email });
             el.authMsg.style.color = "var(--accent-deep)";
             authResendShow(true);

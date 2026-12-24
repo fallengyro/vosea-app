@@ -383,6 +383,12 @@
   }
   #auth-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   #auth-submit { margin-top: 4px; }
+  /* the yes at sign-up, and the link under the card (2026-12-24) */
+  .auth-accept { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.45; cursor: pointer; }
+  #auth-form .auth-accept input { flex: none; width: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--accent); }
+  .auth-accept a, .auth-foot a { color: var(--accent-deep); }
+  .auth-foot { margin: 6px 0 0; text-align: center; font-size: 13px; }
+  .auth-foot a { display: inline-block; padding: 10px 12px; }
 
   /* ---------- search / list ---------- */
   /* Search + its filter chips are grouped as their own card, set off from
@@ -1173,6 +1179,7 @@
     background: none; border: 1px solid var(--line); color: var(--ink-soft); border-radius: 6px; padding: 9px 16px;
     font-family: "Public Sans", sans-serif; font-weight: 600; font-size: 14px; cursor: pointer;
   }
+  a.btn-secondary { display: inline-block; text-align: center; text-decoration: none; }
   .form-msg { font-size: 13px; color: var(--danger); }
 
   footer.note { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 40px; }

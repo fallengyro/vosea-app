@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>voseá · Privacidad y términos</title>
+
+<meta name="theme-color" content="#F5F9FD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1726" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/icon-32.png">
+<style>
+  /* The app's colors. The letters are the device's own, so this page loads
+     nothing from anyone else. */
+  :root {
+    --paper: #F5F9FD; --raised: #E9F2FB; --ink: #13253A; --soft: #4D6279; --line: #C3D6EB;
+    --accent: #2269A8; --flag: #74ACDF;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0E1726; --raised: #14223A; --ink: #E8F1FB; --soft: #9FB4CC; --line: #25385A;
+      --accent: #8EC4EE; --flag: #74ACDF;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: max(20px, env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom));
+  }
+  .page { max-width: 660px; margin: 0 auto; }
+  a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--flag); outline-offset: 3px; border-radius: 4px; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; }
+  .top a { text-decoration: none; padding: 10px 0; }
+  .langs { white-space: nowrap; color: var(--soft); }
+  .langs button { all: unset; cursor: pointer; padding: 10px 4px; color: var(--soft); }
+  .langs button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+  .langs button:focus-visible { outline: 3px solid var(--flag); border-radius: 4px; }
+
+  h1 { font: 600 34px/1.2 Georgia, "Times New Roman", serif; margin: 26px 0 4px; letter-spacing: -.01em; }
+  .since { color: var(--soft); margin: 0 0 22px; }
+  h2 { font: 600 26px/1.25 Georgia, "Times New Roman", serif; margin: 52px 0 6px; padding-top: 22px; border-top: 2px solid var(--flag); }
+  h3 { font-size: 18px; line-height: 1.35; margin: 30px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 14px; padding: 0; list-style: none; }
+  li { margin: 0 0 10px; padding-left: 18px; position: relative; }
+  li::before { content: ""; position: absolute; left: 2px; top: .66em; width: 6px; height: 6px; border-radius: 50%; background: var(--flag); }
+
+  .short { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 10px; }
+  .short h2 { all: unset; display: block; font-weight: 700; margin-bottom: 10px; }
+  .jump { margin: 18px 0 0; }
+  .jump a { margin-right: 18px; display: inline-block; padding: 8px 0; }
+
+  .legal { color: var(--soft); font-size: 15px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="top">
+    <a href="./">‹ voseá</a>
+    <span class="langs" hidden><button type="button" data-lang="es">Castellano</button> · <button type="button" data-lang="en">English</button></span>
+  </nav>
+
+  <!-- ============================ Castellano ============================ -->
+  <main lang="es">
+    <h1>Privacidad y términos</h1>
+    <p class="since">Vigente desde el 24 de diciembre de 2026.</p>
+
+    <section class="short">
+      <h2>En pocas palabras</h2>
+      <ul>
+        <li>voseá es gratis y es para mayores de 18 años.</li>
+        <li>Guarda tu email, las palabras y listas que agregás y tu práctica, para funcionar y acordarse de por dónde vas.</li>
+        <li>Cuando hablás, Microsoft pasa la grabación a texto. voseá guarda el texto, nunca la grabación.</li>
+        <li>Cuando buscás algo, va a un servicio de diccionario y a Claude, una inteligencia artificial de Anthropic.</li>
+        <li>No hay publicidad ni rastreadores, y tus datos no se venden.</li>
+        <li>Podés pedir una copia de tus datos, o que se borren todos: <a href="mailto:contactus@fallengyro.rocks">contactus@fallengyro.rocks</a>.</li>
+      </ul>
+    </section>
+    <p class="jump"><a href="#privacidad">Privacidad</a><a href="#terminos">Términos</a></p>
+
+    <h2 id="privacidad">Privacidad</h2>
+
+    <h3>Contacto</h3>
+    <p>Por cualquier cosa de esta página, escribí a <a href="mailto:contactus@fallengyro.rocks">contactus@fallengyro.rocks</a>.</p>
+
+    <h3>Qué guarda voseá, y para qué</h3>
+    <ul>
+      <li><strong>Tu cuenta:</strong> tu email y tu contraseña, para que puedas entrar. La contraseña se guarda en una forma cifrada que nadie puede leer. También, cuándo aceptaste esta página.</li>
+      <li><strong>Tu nombre en la app y tus amigos:</strong> al principio, el nombre es la parte de tu email antes de la @. Lo podés cambiar en Amigos.</li>
+      <li><strong>Lo que agregás:</strong> verbos, palabras, frases, notas, listas, y un respaldo si lo hacés.</li>
+      <li><strong>Tu práctica:</strong> las tarjetas que viste, cómo las marcaste, cuánto tardaste, si usaste un teléfono o una computadora, y tus juegos, desafíos y premios. Con eso la app elige qué repasás y te muestra tu progreso.</li>
+      <li><strong>Lo que decís:</strong> el texto que la app entendió de cada respuesta hablada y su puntaje de pronunciación. Nunca la grabación.</li>
+      <li><strong>Tu configuración:</strong> idioma, voz y meta diaria. Si activás las notificaciones, también la dirección que da tu navegador para mandártelas, y las de los últimos 30 días.</li>
+      <li><strong>Contadores diarios:</strong> cuánto usaste las búsquedas, el micrófono y los audios, para no pasar los límites de cada día.</li>
+      <li><strong>Solo si activás «Ayudar a mejorar el reconocimiento de voz»:</strong> un registro técnico de cada vez que hablás. Se borra a los 90 días.</li>
+    </ul>
+    <p>Lo único obligatorio es un email y una contraseña. El resto depende de lo que hagas en la app: si no usás el micrófono, por ejemplo, solo te perdés los ejercicios de hablar.</p>
+    <p>Tu teléfono o computadora también guarda una copia de tu colección y tu configuración, para que la app abra rápido, incluso sin conexión. voseá no usa cookies de publicidad.</p>
+
+    <h3>Quién más maneja tus datos</h3>
+    <p>Para funcionar, voseá usa servicios de otras empresas. Cada una recibe solo su parte. Tu email lo tienen únicamente Supabase y el servicio que manda el email de registro.</p>
+    <ul>
+      <li><strong>Supabase</strong> (Canadá) guarda todo lo de la lista de arriba.</li>
+      <li><strong>Microsoft Azure</strong> (Estados Unidos) recibe tus grabaciones, para pasarlas a texto y puntuar tu pronunciación, y los textos que la app lee en voz alta. Microsoft dice que <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security">no guarda las grabaciones</a>.</li>
+      <li><strong>Anthropic</strong> (Estados Unidos) hace Claude, la inteligencia artificial que escribe definiciones, traducciones y ejemplos, y que elige las respuestas en las Charlas. Recibe lo que buscás, tus definiciones de los verbos y lo que decís en una Charla. Anthropic dice que <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">lo borra dentro de los 30 días</a>, salvo excepciones, y que <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">no entrena su IA con eso</a> sin permiso.</li>
+      <li><strong>rae-api.com</strong> recibe las palabras que buscás, para encontrarlas en el diccionario.</li>
+      <li><strong>Cloudflare</strong> guarda los audios. La primera vez que alguien escucha un texto, su audio queda guardado para todos. No queda asociado a tu cuenta.</li>
+      <li><strong>El servicio de las voces premium</strong> recibe solo textos para leer, nunca quién los escribió.</li>
+      <li><strong>El servicio de email</strong> recibe tu dirección para mandarte el mensaje que confirma tu cuenta.</li>
+      <li><strong>GitHub, Google y jsDelivr</strong> entregan el sitio, sus letras y una parte de su código.</li>
+      <li><strong>Apple, Google o Mozilla</strong> entregan las notificaciones, si las activás.</li>
+    </ul>
+    <p>Como en cualquier sitio, las empresas a las que se conecta tu dispositivo pueden ver su dirección IP, y guardarla un tiempo por seguridad.</p>
+    <p>Tus datos se guardan y se procesan fuera de la Argentina, sobre todo en Canadá y en Estados Unidos, donde la protección de datos puede ser distinta. Al crear tu cuenta marcás una casilla que lo acepta.</p>
+    <p>voseá no vende ni alquila tus datos. Solo se los daría a alguien más si la ley lo exige.</p>
+
+    <h3>Qué pueden ver otras personas</h3>
+    <ul>
+      <li>Tus amigos ven tu nombre en la app y, en los desafíos que juegan juntos, las tarjetas y los resultados.</li>
+      <li>Quien tiene tu link de invitación, o escribe tu email exacto para agregarte, ve tu nombre en la app.</li>
+      <li>Las personas con las que compartís una lista ven la lista, tu nombre y quién cambió cada cosa.</li>
+      <li>Cualquiera que tenga el link de una lista puede verla, junto con tu nombre.</li>
+      <li>Una lista que publicás la pueden ver y copiar tus amigos.</li>
+      <li>Las traducciones y los ejemplos que Claude escribe para un verbo son para todos, y pueden partir de tu definición.</li>
+      <li>Quien administra voseá puede ver los datos guardados. Lo hace solo para que la app funcione, arreglar problemas o responderte.</li>
+    </ul>
+    <p>Por eso, no pongas datos privados, tuyos ni de otras personas, en tus palabras, frases o listas.</p>
+
+    <h3>Cuánto tiempo se guardan, y cómo borrarlos</h3>
+    <ul>
+      <li>Tus datos se guardan mientras tengas tu cuenta.</li>
+      <li><strong>Configuración → Tus datos → Borrar mi contenido</strong> borra tus palabras, frases y listas. Tu práctica y tu respaldo quedan.</li>
+      <li>Para borrar la cuenta completa, escribí a <a href="mailto:contactus@fallengyro.rocks">contactus@fallengyro.rocks</a> desde el email con el que te registraste. Se borra todo junto con ella.</li>
+      <li>Queda lo que no está asociado a vos: los audios y las oraciones que escribió Claude. También quedan las copias que otros hicieron de tus listas, y tu nombre en los cambios que hiciste en las listas de ellos.</li>
+    </ul>
+
+    <h3>Tus derechos</h3>
+    <p>Podés pedir una copia de tus datos, corregirlos, borrarlos o retirar tu consentimiento cuando quieras, sin costo. Escribí a <a href="mailto:contactus@fallengyro.rocks">contactus@fallengyro.rocks</a>: la copia te llega dentro de los 10 días corridos, y las correcciones o el borrado se hacen dentro de los 5 días hábiles.</p>
+    <p class="legal">La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales. <a href="https://www.argentina.gob.ar/aaip/datospersonales/derechos">argentina.gob.ar/aaip/datospersonales/derechos</a></p>
+
+    <h2 id="terminos">Términos</h2>
+    <ul>
+      <li><strong>Para quién es:</strong> para mayores de 18 años.</li>
+      <li><strong>Es gratis y es un proyecto personal.</strong> Puede cambiar, fallar o cerrar. Si va a cerrar, voseá va a tratar de avisarte antes.</li>
+      <li><strong>Se equivoca.</strong> Las definiciones, los ejemplos, las traducciones y los puntajes salen en parte de herramientas automáticas y de inteligencia artificial. No los uses para nada donde un error te pueda costar caro, como un contrato, un trámite o un tema de salud.</li>
+      <li><strong>Tu cuenta es tuya.</strong> No compartas tu contraseña, y escribí si creés que entró otra persona.</li>
+      <li><strong>Lo que escribís es tuyo.</strong> Al compartir o publicar una lista, dejás que quienes la ven la usen y la copien dentro de voseá.</li>
+      <li><strong>Qué no se puede hacer:</strong> insultar o acosar a otras personas; subir algo ilegal, o datos o trabajos de otros sin permiso; tratar de entrar donde no corresponde o de saturar la app; copiar sus lecciones y audios para publicarlos en otro lado.</li>
+      <li><strong>Límites:</strong> hay un tope diario de búsquedas y audios. Una cuenta que no cumple estas reglas se puede limitar o cerrar.</li>
+      <li><strong>Responsabilidad:</strong> voseá se ofrece tal como está. Hasta donde lo permite la ley, quien la administra no responde por pérdidas que vengan de usarla o de que no funcione. Esto no te quita ningún derecho que la ley te dé como consumidor.</li>
+      <li><strong>Ley:</strong> se aplican las leyes de la República Argentina.</li>
+      <li><strong>Cambios:</strong> si cambia algo importante de esta página, voseá te va a avisar en la app o por email antes de que valga.</li>
+    </ul>
+  </main>
+
+  <!-- ============================== English ============================== -->
+  <main lang="en">
+    <h1>Privacy and terms</h1>
+    <p class="since">In effect since December 24, 2026.</p>
+
+    <section class="short">
+      <h2>In short</h2>
+      <ul>
+        <li>voseá is free, and it’s for people 18 or older.</li>
+        <li>It keeps your email, the words and lists you add, and your practice, so it can work and remember where you left off.</li>
+        <li>When you speak, Microsoft turns the recording into text. voseá keeps the text, never the recording.</li>
+        <li>When you look something up, it goes to a dictionary service and to Claude, an artificial intelligence made by Anthropic.</li>
+        <li>There are no ads or trackers, and your data isn’t sold.</li>
+        <li>You can ask for a copy of your data, or have all of it deleted: <a href="mailto:contactus@fallengyro.rocks">contactus@fallengyro.rocks</a>.</li>
+      </ul>
+    </section>
+    <p class="jump"><a href="#privacy">Privacy</a><a href="#terms">Terms</a></p>
+
+    <h2 id="privacy">Privacy</h2>
+
+    <h3>Contact</h3>
+    <p>For anything on this page, write to <a href="mailto:contactus@fallengyro.rocks">contactus@fallengyro.rocks</a>.</p>
+
+    <h3>What voseá keeps, and why</h3>
+    <ul>
+      <li><strong>Your account:</strong> your email and your password, so you can sign in. The password is kept in a scrambled form that nobody can read. Also, when you accepted this page.</li>
+      <li><strong>Your name in the app, and your friends:</strong> at first, the name is the part of your email before the @. You can change it in Friends.</li>
+      <li><strong>What you add:</strong> verbs, words, phrases, notes, lists, and a backup if you make one.</li>
+      <li><strong>Your practice:</strong> the cards you’ve seen, how you graded them, how long they took, whether you used a phone or a computer, and your games, challenges, and prizes. The app uses it to choose what you review and to show your progress.</li>
+      <li><strong>What you say:</strong> the text the app understood from each spoken answer, and its pronunciation score. Never the recording.</li>
+      <li><strong>Your settings:</strong> language, voice, and daily goal. If you turn on notifications, also the address your browser gives for sending them, and the last 30 days of them.</li>
+      <li><strong>Daily counters:</strong> how much you’ve used lookups, the microphone, and audio, to stay within each day’s limits.</li>
+      <li><strong>Only if you turn on “Help improve speech recognition”:</strong> a technical record of each time you speak. It’s deleted after 90 days.</li>
+    </ul>
+    <p>Only an email and a password are required. The rest depends on what you do in the app. If you don’t use the microphone, for example, all you miss is the speaking practice.</p>
+    <p>Your phone or computer also keeps a copy of your collection and settings, so the app opens quickly, even offline. voseá doesn’t use advertising cookies.</p>
+
+    <h3>Who else handles your data</h3>
+    <p>To work, voseá uses other companies’ services. Each one gets only its part. Your email goes only to Supabase and to the service that sends the sign-up email.</p>
+    <ul>
+      <li><strong>Supabase</strong> (Canada) stores everything in the list above.</li>
+      <li><strong>Microsoft Azure</strong> (United States) gets your recordings, to turn them into text and score your pronunciation, and the texts the app reads aloud. Microsoft says it <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security">doesn’t store the recordings</a>.</li>
+      <li><strong>Anthropic</strong> (United States) makes Claude, the artificial intelligence that writes definitions, translations, and examples, and picks the replies in Charlas. It gets what you look up, your definitions of verbs, and what you say in a Charla. Anthropic says it <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">deletes this within 30 days</a>, with some exceptions, and <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">doesn’t train its AI on it</a> without permission.</li>
+      <li><strong>rae-api.com</strong> gets the words you look up, to find them in the dictionary.</li>
+      <li><strong>Cloudflare</strong> stores the audio. The first time anyone plays a text, its audio is saved for everyone. It isn’t linked to your account.</li>
+      <li><strong>The premium voice service</strong> gets only texts to read, never who wrote them.</li>
+      <li><strong>The email service</strong> gets your address, to send you the message that confirms your account.</li>
+      <li><strong>GitHub, Google, and jsDelivr</strong> deliver the site, its lettering, and a piece of its code.</li>
+      <li><strong>Apple, Google, or Mozilla</strong> deliver notifications, if you turn them on.</li>
+    </ul>
+    <p>As with any website, the companies your device connects to can see its IP address, and may keep it for a while for security.</p>
+    <p>Your data is stored and handled outside Argentina, mostly in Canada and the United States, where data protection may be different. When you create your account, you tick a box that agrees to this.</p>
+    <p>voseá doesn’t sell or rent your data. It would only give it to someone else if the law required it.</p>
+
+    <h3>What other people can see</h3>
+    <ul>
+      <li>Your friends see your name in the app and, in the challenges you play together, the cards and the results.</li>
+      <li>Anyone who has your invite link, or types your exact email to add you, sees your name in the app.</li>
+      <li>The people you share a list with see the list, your name, and who changed each thing.</li>
+      <li>Anyone who has a list’s link can see it, along with your name.</li>
+      <li>A list you publish can be seen and copied by your friends.</li>
+      <li>The translations and examples that Claude writes for a verb are for everyone, and they can start from your definition.</li>
+      <li>The person who runs voseá can see the stored data. They do so only to keep the app working, fix problems, or answer you.</li>
+    </ul>
+    <p>So please don’t put private details, yours or anyone else’s, in your words, phrases, or lists.</p>
+
+    <h3>How long it’s kept, and how to delete it</h3>
+    <ul>
+      <li>Your data is kept for as long as you have your account.</li>
+      <li><strong>Settings → Your data → Delete my content</strong> deletes your words, phrases, and lists. Your practice and your backup stay.</li>
+      <li>To delete the whole account, write to <a href="mailto:contactus@fallengyro.rocks">contactus@fallengyro.rocks</a> from the email you signed up with. Everything is deleted along with it.</li>
+      <li>What isn’t linked to you stays: the audio and the sentences Claude wrote. So do the copies other people made of your lists, and your name on changes you made in theirs.</li>
+    </ul>
+
+    <h3>Your rights</h3>
+    <p>You can ask for a copy of your data, correct it, delete it, or withdraw your consent whenever you want, at no cost. Write to <a href="mailto:contactus@fallengyro.rocks">contactus@fallengyro.rocks</a>. You’ll get the copy within 10 calendar days, and corrections or deletions are done within 5 business days.</p>
+    <p class="legal">In Argentina, the public agency that handles complaints about personal data is the Agencia de Acceso a la Información Pública: <a href="https://www.argentina.gob.ar/aaip/datospersonales/derechos">argentina.gob.ar/aaip/datospersonales/derechos</a>. In other countries, you can go to your own data protection authority.</p>
+
+    <h2 id="terms">Terms</h2>
+    <ul>
+      <li><strong>Who it’s for:</strong> people 18 or older.</li>
+      <li><strong>It’s free, and it’s a personal project.</strong> It can change, fail, or close. If it’s going to close, voseá will try to let you know beforehand.</li>
+      <li><strong>It makes mistakes.</strong> Definitions, examples, translations, and scores come partly from automatic tools and artificial intelligence. Don’t use them for anything where a mistake could cost you, such as a contract, official paperwork, or a health matter.</li>
+      <li><strong>Your account is yours.</strong> Don’t share your password, and write if you think someone else has gotten in.</li>
+      <li><strong>What you write is yours.</strong> When you share or publish a list, you let the people who see it use it and copy it inside voseá.</li>
+      <li><strong>What isn’t allowed:</strong> insulting or harassing people; adding anything illegal, or other people’s details or work without permission; trying to break in or overload the app; copying its lessons and audio to publish them elsewhere.</li>
+      <li><strong>Limits:</strong> there’s a daily cap on lookups and audio. An account that breaks these rules can be limited or closed.</li>
+      <li><strong>Responsibility:</strong> voseá is offered as is. As far as the law allows, the person who runs it isn’t responsible for losses that come from using it or from it not working. This doesn’t take away any right the law gives you as a consumer.</li>
+      <li><strong>Law:</strong> the laws of Argentina apply.</li>
+      <li><strong>Changes:</strong> if something important on this page changes, voseá will tell you in the app or by email before it takes effect.</li>
+    </ul>
+  </main>
+</div>
+
+<script>
+(function () {
+  // ---- one language at a time: ?lang=, the app's own, or the browser's ----
+  function saved() { try { return localStorage.getItem("vosea-lang"); } catch (e) { return null; } }
+  var asked = (location.search.match(/[?&]lang=(es|en)/) || [])[1];
+  function show(lang) {
+    document.documentElement.lang = lang;
+    document.title = lang === "es" ? "voseá · Privacidad y términos" : "voseá · Privacy and terms";
+    document.querySelectorAll("main").forEach(function (m) { m.hidden = m.lang !== lang; });
+    document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+  }
+  document.querySelector(".langs").hidden = false;
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { show(b.dataset.lang); window.scrollTo(0, 0); });
+  });
+  // a link to a section also says which language it's in
+  var part = { privacidad: "es", terminos: "es", privacy: "en", terms: "en" }[location.hash.slice(1)];
+  var lang = part || asked || saved();
+  show(lang === "es" || lang === "en" ? lang : (/^es/i.test(navigator.language || "") ? "es" : "en"));
+  if (part) document.getElementById(location.hash.slice(1)).scrollIntoView();
+})();
+</script>
+</body>
+</html>

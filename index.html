@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- must match VOSEA_BUILD in app.js (and sw.js CACHE_NAME): see app.js "out of step" -->
-<meta name="vosea-build" content="253">
+<meta name="vosea-build" content="254">
 <title>voseá</title>
 
 <!-- PWA: manifest + icons -->
@@ -79,6 +79,12 @@
         <label for="auth-password" data-i18n="auth_password_label">Contraseña</label>
         <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" />
       </div>
+      <!-- (2026-12-24) only when creating an account, and it has to be ticked:
+           the data is kept abroad, and the law asks for a clear yes to that -->
+      <label class="auth-accept" id="auth-accept" hidden>
+        <input type="checkbox" id="auth-accept-box" />
+        <span><span data-i18n="auth_accept_a">Tengo 18 años o más. Acepto los</span> <a href="./privacy.html" target="_blank" rel="noopener" data-i18n="auth_accept_link">términos y la política de privacidad</a><span data-i18n="auth_accept_b">, y que mis datos se manejen fuera de la Argentina.</span></span>
+      </label>
       <button type="submit" class="btn-primary" id="auth-submit" data-i18n="auth_submit_login">Entrar</button>
       <p class="form-msg" id="auth-msg"></p>
       <!-- (2026-10-29) a new confirmation email, after a link that didn't work -->
@@ -88,6 +94,7 @@
       </div>
     </form>
   </div>
+  <p class="auth-foot" id="auth-foot"><a href="./privacy.html" target="_blank" rel="noopener" data-i18n="privacy_title">Privacidad y términos</a></p>
 </section>
 
 <div id="app-screen" class="wrap" hidden>
@@ -1513,6 +1520,11 @@
           </div>
         </div>
         <p class="backup-msg" id="backup-msg" role="status" aria-live="polite"></p>
+      </div>
+      <!-- (2026-12-24) what the app keeps, who handles it, and the terms -->
+      <div class="field" id="settings-privacy-field">
+        <div class="set-label-row"><label data-i18n="privacy_title">Privacidad y términos</label></div>
+        <a class="btn-secondary" id="settings-privacy" href="./privacy.html" target="_blank" rel="noopener" data-i18n="privacy_open">Ver qué guarda voseá</a>
       </div>
     </section>
     <details class="set-group set-adv" id="settings-adv">

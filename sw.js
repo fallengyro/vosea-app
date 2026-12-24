@@ -12,7 +12,7 @@
 // from cache immediately if we have it (fast, works offline), and in the
 // background fetch a fresh copy to store for next time.
 
-var CACHE_NAME = "vosea-shell-v253";
+var CACHE_NAME = "vosea-shell-v254";
 
 var SHELL_FILES = [
   "./",
@@ -74,6 +74,10 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // The privacy page is the exception (2026-12-24): always the current one
+  // when there's a connection, so nobody reads an old version. The saved
+  // copy is only for offline.
+  var alwaysFresh = /\/privacy\.html$/.test(url.pathname);
 
   event.respondWith(
     caches.open(CACHE_NAME).then(function (cache) {
@@ -84,6 +88,7 @@ self.addEventListener("fetch", function (event) {
           }
           return response;
         }).catch(function () {
+          if (alwaysFresh && cached) return cached;
           // Offline and not cached — for a navigation, fall back to the
           // cached app shell so the user at least sees the app.
           if (request.mode === "navigate") {
@@ -92,7 +97,7 @@ self.addEventListener("fetch", function (event) {
           return cached;
         });
 
-        return cached || networkFetch;
+        return alwaysFresh ? networkFetch : (cached || networkFetch);
       });
     })
   );
