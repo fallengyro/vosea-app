@@ -32,6 +32,12 @@
   // to scan them). The app used to ignore both. It's read here, before the
   // client starts; an error is taken out of the address so it isn't shown
   // again on reload. See authLinkNotice() below.
+  // The "new password" email (2026-12-24) links to the app itself, with
+  // #token_hash=…&type=recovery&email=…: nothing is used up until the new
+  // password is saved, so a mail service that opens links ahead of time
+  // can't spoil it. It stays in the address until then, for a reload.
+  // Supabase's own email template comes back signed in instead
+  // (#access_token=…&type=recovery). Both: fresh. See showNewPassword().
   var authLinkResult = (function () {
     try {
       var h = new URLSearchParams(String(location.hash || "").replace(/^#/, "")), q = new URLSearchParams(location.search || "");
@@ -40,7 +46,8 @@
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
         return { error: code || err, desc: desc || "" };
       }
-      if (h.get("access_token") && h.get("type")) return { ok: true, type: h.get("type") };
+      if (h.get("token_hash") && h.get("type") === "recovery") return { fresh: true, token: h.get("token_hash"), email: (h.get("email") || "").replace(/ /g, "+") };
+      if (h.get("access_token") && h.get("type")) return { ok: true, type: h.get("type"), fresh: h.get("type") === "recovery", token: "", email: "" };
     } catch (e) {}
     return null;
   })();
@@ -78,6 +85,9 @@
   var currentLang = (function () {
     try {
       var saved = localStorage.getItem(LANG_LOCAL_KEY);
+      // the link in an email can open in a browser that has no saved
+      // choice yet: it says which language the app was in (2026-12-24)
+      if (saved !== "en" && saved !== "es") saved = new URLSearchParams(location.search).get("lang");
       return (saved === "en" || saved === "es") ? saved : "en";
     } catch (e) {
       return "en";
@@ -139,6 +149,22 @@
       auth_email_label: "Email",
       auth_password_label: "Contraseña",
       auth_submit_login: "Entrar",
+      auth_wrong: "No hay ninguna cuenta con ese email y esa contraseña.",
+      auth_forgot: "¿Te olvidaste la contraseña?",
+      auth_reset_sent: "Si hay una cuenta con {email}, te mandamos un email para elegir una contraseña nueva. Mirá también en spam.",
+      auth_reset_wait: "Ya te mandamos uno hace un momento. Esperá un minuto y tocá de nuevo.",
+      auth_reset_many: "Salieron demasiados emails en la última hora. Probá más tarde.",
+      auth_reset_fail: "No se pudo mandar el email: {msg}",
+      auth_new_title: "Elegí una contraseña nueva",
+      auth_new_label: "Contraseña nueva",
+      auth_new_save: "Guardar y entrar",
+      auth_show: "Mostrar",
+      auth_hide: "Ocultar",
+      auth_new_expired: "Ese enlace venció o ya se usó. Tocá «¿Te olvidaste la contraseña?» para recibir otro.",
+      auth_new_weak: "Esa contraseña es muy fácil de adivinar. Hacela más larga, con letras, números y algún símbolo.",
+      auth_new_fail: "No se pudo guardar: {msg}",
+      auth_new_done: "¡Listo! Usá la contraseña nueva también en la app instalada y en tus otros dispositivos.",
+      auth_new_same: "Esa ya era tu contraseña, así que seguí usándola.",
       auth_accept_a: "Tengo 18 años o más. Acepto los",
       auth_accept_link: "términos y la política de privacidad",
       auth_accept_b: ", y que mis datos se manejen fuera de la Argentina.",
@@ -1656,6 +1682,22 @@
       auth_email_label: "Email",
       auth_password_label: "Password",
       auth_submit_login: "Log in",
+      auth_wrong: "There’s no account with that email and password.",
+      auth_forgot: "Forgot your password?",
+      auth_reset_sent: "If there’s an account for {email}, we’ve sent an email to choose a new password. Check spam too.",
+      auth_reset_wait: "We just sent one. Wait a minute and tap again.",
+      auth_reset_many: "Too many emails have gone out in the last hour. Try again later.",
+      auth_reset_fail: "Couldn’t send the email: {msg}",
+      auth_new_title: "Choose a new password",
+      auth_new_label: "New password",
+      auth_new_save: "Save and log in",
+      auth_show: "Show",
+      auth_hide: "Hide",
+      auth_new_expired: "That link expired or was already used. Tap “Forgot your password?” to get another one.",
+      auth_new_weak: "That password is too easy to guess. Make it longer, with letters, numbers, and a symbol.",
+      auth_new_fail: "Couldn’t save it: {msg}",
+      auth_new_done: "Done! Use the new password in the installed app and on your other devices too.",
+      auth_new_same: "That was already your password, so keep using it.",
       auth_accept_a: "I’m 18 or older. I accept the",
       auth_accept_link: "terms and privacy policy",
       auth_accept_b: ", and that my data is handled outside Argentina.",
@@ -6101,7 +6143,14 @@
     appScreen: document.getElementById("app-screen"),
     tabLogin: document.getElementById("tab-login"),
     tabSignup: document.getElementById("tab-signup"),
+    authTabs: document.getElementById("auth-tabs"),
+    authNew: document.getElementById("auth-new"),
     authForm: document.getElementById("auth-form"),
+    authEmailField: document.getElementById("auth-email-field"),
+    authPasswordLabel: document.getElementById("auth-password-label"),
+    authShow: document.getElementById("auth-show"),
+    authForgot: document.getElementById("auth-forgot"),
+    authLater: document.getElementById("auth-later"),
     authEmail: document.getElementById("auth-email"),
     authPassword: document.getElementById("auth-password"),
     authAccept: document.getElementById("auth-accept"),
@@ -6723,7 +6772,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "254";
+  var VOSEA_BUILD = "255";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -25535,18 +25584,38 @@
   // know which version was accepted (2026-12-24)
   var TERMS_DATE = "2026-12-24";
 
+  // "login", "signup" or "new" (choosing a new password, 2026-12-24)
   function setAuthMode(mode) {
     authMode = mode;
-    el.tabLogin.classList.toggle("active", mode === "login");
-    el.tabSignup.classList.toggle("active", mode === "signup");
-    el.authSubmit.textContent = mode === "login" ? t("auth_submit_login") : t("auth_signup_tab");
+    var login = mode === "login", signup = mode === "signup", fresh = mode === "new";
+    function label(node, key) { node.setAttribute("data-i18n", key); node.textContent = t(key); }
+    el.tabLogin.classList.toggle("active", login);
+    el.tabSignup.classList.toggle("active", signup);
+    label(el.authSubmit, login ? "auth_submit_login" : signup ? "auth_signup_tab" : "auth_new_save");
+    label(el.authPasswordLabel, fresh ? "auth_new_label" : "auth_password_label");
+    el.authPassword.setAttribute("autocomplete", login ? "current-password" : "new-password");
     el.authMsg.textContent = "";
     authResendShow(false);
-    if (el.authAccept) {
-      el.authAccept.hidden = mode !== "signup";
-      el.authAcceptBox.required = mode === "signup";
-      el.authFoot.hidden = mode === "signup"; // the box has the same link
-    }
+    el.authAccept.hidden = !signup;
+    el.authAcceptBox.required = signup;
+    el.authFoot.hidden = signup; // the box has the same link
+    el.authForgot.hidden = !login;
+    el.authTabs.hidden = fresh;
+    el.authNew.hidden = !fresh;
+    el.authLater.hidden = !fresh;
+    el.authShow.hidden = !fresh;
+    authShowPassword(false);
+    el.authEmail.readOnly = fresh;
+    el.authEmailField.hidden = false;
+  }
+  function authShowPassword(on) {
+    el.authPassword.type = on ? "text" : "password";
+    el.authShow.textContent = t(on ? "auth_hide" : "auth_show");
+  }
+  function authWhy(err) { return err && err.name === "AuthRetryableFetchError" ? t("auth_log_offline") : (err && err.message) || String(err); }
+  function authSay(msg, good) {
+    el.authMsg.style.color = good ? "var(--accent-deep)" : "var(--danger)";
+    el.authMsg.textContent = msg || "";
   }
 
   // ---- opening (2026-10-18) ----
@@ -25599,6 +25668,7 @@
     b.hidden = false;
   }
   function renderAuthState() {
+    if (newPass) { showNewPassword(); return; }
     var uid = currentUser ? currentUser.id : null;
     if (uid === authUid) { if (currentUser) el.acctMenuEmail.textContent = currentUser.email || ""; return; }
     var wasSignedOut = authUid === null;
@@ -25735,8 +25805,86 @@
     }
   }
 
+  // ---------- a forgotten password (2026-12-24) ----------
+  // 1. "¿Te olvidaste la contraseña?" sends the email. The answer is the same
+  //    whether the account exists or not.
+  var resetAsked = { email: "", at: 0 };
+  function authForgot() {
+    var email = el.authEmail.value.trim();
+    authSay("");
+    authResendShow(false);
+    if (!email) { authSay(t("auth_resend_need_email")); try { el.authEmail.focus(); } catch (e) {} return; }
+    if (!el.authEmail.checkValidity()) { el.authEmail.reportValidity(); return; }
+    // Supabase sends one a minute at most
+    if (resetAsked.email === email && Date.now() - resetAsked.at < 60000) { authSay(t("auth_reset_wait")); return; }
+    el.authForgot.disabled = true;
+    Promise.resolve(supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: authAppUrl() + "?lang=" + currentLang })).then(function (res) {
+      if (res && res.error) throw res.error;
+      resetAsked = { email: email, at: Date.now() };
+      authSay(t("auth_reset_sent", { email: email }), true);
+    }).catch(function (err) {
+      if (!err || err.code !== "over_email_send_rate_limit") authSay(t("auth_reset_fail", { msg: authWhy(err) }));
+      else if (/after \d+ second/.test(err.message)) authSay(t("auth_reset_sent", { email: email }), true); // asked elsewhere a moment ago: it's on its way
+      else authSay(t("auth_reset_many"));
+    }).then(function () { el.authForgot.disabled = false; });
+  }
+  // 2. The link in it opens the app with a new password to choose, before
+  //    anything else, even if someone is signed in here. Its token is used
+  //    up on saving; without one, the link already signed you in.
+  var newPass = authLinkResult && authLinkResult.fresh ? { token: authLinkResult.token, email: authLinkResult.email } : null;
+  // a second email's link pasted over the first one's: only the end of the
+  // address changes, so the page wouldn't load again by itself
+  window.addEventListener("hashchange", function () { if (/[#&]token_hash=/.test(location.hash)) location.reload(); });
+  function showNewPassword() {
+    if (authMode !== "new") {
+      setAuthMode("new");
+      el.authPassword.value = "";
+      el.authScreen.hidden = false;
+      el.appScreen.hidden = true;
+      authUid = null; // the app opens afresh afterwards
+      bootFinish();
+      try { el.authPassword.focus(); } catch (e) {}
+    }
+    var email = newPass.email || (!newPass.token && currentUser && currentUser.email) || "";
+    el.authEmail.value = email;
+    el.authEmailField.hidden = !email;
+  }
+  // 3. Saving changes the password and opens the app.
+  function saveNewPassword() {
+    var password = el.authPassword.value;
+    authSay("");
+    el.authSubmit.disabled = true;
+    Promise.resolve(newPass.token ? supabaseClient.auth.verifyOtp({ token_hash: newPass.token, type: "recovery" }) : {}).then(function (res) {
+      if (res.error) throw res.error;
+      // used up: from here on, trying again only has to save
+      if (newPass.token) { newPass.token = ""; newPassAddress(); }
+      return supabaseClient.auth.updateUser({ password: password });
+    }).then(function (res) {
+      if (res.error && res.error.code !== "same_password") throw res.error;
+      closeNewPassword(res.error ? "auth_new_same" : "auth_new_done");
+    }).catch(function (err) {
+      var code = (err && err.code) || "";
+      if (code === "otp_expired" || code === "session_not_found" || (err && err.name === "AuthSessionMissingError")) closeNewPassword("auth_new_expired");
+      else authSay(code === "weak_password" ? t("auth_new_weak") : t("auth_new_fail", { msg: authWhy(err) }));
+    }).then(function () { el.authSubmit.disabled = false; });
+  }
+  function newPassAddress() { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+  // to the app if someone is signed in, otherwise to the sign-in card
+  function closeNewPassword(key) {
+    newPass = null;
+    newPassAddress();
+    el.authPassword.value = "";
+    setAuthMode("login");
+    renderAuthState();
+    if (!key) return;
+    if (!currentUser) { authSay(t(key)); return; }
+    // once the cover is gone, in the account's own language
+    (function wait(n) { if (bootDone || n > 60) showPackToast(t(key), false); else setTimeout(function () { wait(n + 1); }, 250); })(0);
+  }
+
   function handleAuthSubmit(evt) {
     evt.preventDefault();
+    if (authMode === "new") { saveNewPassword(); return; }
     el.authMsg.textContent = "";
     var email = el.authEmail.value.trim();
     var password = el.authPassword.value;
@@ -25773,6 +25921,7 @@
         authResendShow(true);
         return;
       }
+      if (err && err.code === "invalid_credentials") { authSay(t("auth_wrong")); return; }
       el.authMsg.textContent = (err && err.message) || String(err);
     }).finally(function () {
       el.authSubmit.disabled = false;
@@ -25818,6 +25967,9 @@
   el.tabLogin.addEventListener("click", function () { setAuthMode("login"); });
   el.tabSignup.addEventListener("click", function () { setAuthMode("signup"); });
   el.authForm.addEventListener("submit", handleAuthSubmit);
+  el.authForgot.addEventListener("click", authForgot);
+  el.authLater.addEventListener("click", function () { closeNewPassword(""); });
+  el.authShow.addEventListener("click", function () { authShowPassword(el.authPassword.type === "password"); });
   (function () { var rb = document.getElementById("auth-resend-btn"); if (rb) rb.addEventListener("click", authResend); })();
   el.acctTrigger.addEventListener("click", toggleAcctMenu);
   el.acctMenuSettings.addEventListener("click", function () {

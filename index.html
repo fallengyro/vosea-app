@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- must match VOSEA_BUILD in app.js (and sw.js CACHE_NAME): see app.js "out of step" -->
-<meta name="vosea-build" content="254">
+<meta name="vosea-build" content="255">
 <title>voseá</title>
 
 <!-- PWA: manifest + icons -->
@@ -66,18 +66,21 @@
   <div class="auth-card">
     <h1>voseá</h1>
     <p class="tag" data-i18n="app_tagline">rioplatense · voseo</p>
-    <div class="auth-tabs">
+    <div class="auth-tabs" id="auth-tabs">
       <button type="button" class="auth-tab active" id="tab-login" data-i18n="auth_login_tab">Iniciar sesión</button>
       <button type="button" class="auth-tab" id="tab-signup" data-i18n="auth_signup_tab">Crear cuenta</button>
     </div>
+    <!-- (2026-12-24) the same card, from the link in the "new password" email -->
+    <h2 class="auth-new" id="auth-new" hidden data-i18n="auth_new_title">Elegí una contraseña nueva</h2>
     <form id="auth-form">
-      <div class="field">
+      <div class="field" id="auth-email-field">
         <label for="auth-email" data-i18n="auth_email_label">Email</label>
         <input type="email" id="auth-email" required autocomplete="email" />
       </div>
-      <div class="field">
-        <label for="auth-password" data-i18n="auth_password_label">Contraseña</label>
+      <div class="field auth-pw">
+        <label for="auth-password" id="auth-password-label" data-i18n="auth_password_label">Contraseña</label>
         <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" />
+        <button type="button" class="auth-link" id="auth-show" hidden aria-controls="auth-password" data-i18n="auth_show">Mostrar</button>
       </div>
       <!-- (2026-12-24) only when creating an account, and it has to be ticked:
            the data is kept abroad, and the law asks for a clear yes to that -->
@@ -86,7 +89,9 @@
         <span><span data-i18n="auth_accept_a">Tengo 18 años o más. Acepto los</span> <a href="./privacy.html" target="_blank" rel="noopener" data-i18n="auth_accept_link">términos y la política de privacidad</a><span data-i18n="auth_accept_b">, y que mis datos se manejen fuera de la Argentina.</span></span>
       </label>
       <button type="submit" class="btn-primary" id="auth-submit" data-i18n="auth_submit_login">Entrar</button>
-      <p class="form-msg" id="auth-msg"></p>
+      <button type="button" class="auth-link" id="auth-forgot" data-i18n="auth_forgot">¿Te olvidaste la contraseña?</button>
+      <button type="button" class="auth-link" id="auth-later" hidden data-i18n="am_invite_skip">Ahora no</button>
+      <p class="form-msg" id="auth-msg" role="status" aria-live="polite"></p>
       <!-- (2026-10-29) a new confirmation email, after a link that didn't work -->
       <div class="auth-resend" id="auth-resend" hidden>
         <button type="button" class="btn-secondary" id="auth-resend-btn" data-i18n="auth_resend_btn">Reenviar el email de confirmación</button>

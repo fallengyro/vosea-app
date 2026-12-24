@@ -389,6 +389,13 @@
   .auth-accept a, .auth-foot a { color: var(--accent-deep); }
   .auth-foot { margin: 6px 0 0; text-align: center; font-size: 13px; }
   .auth-foot a { display: inline-block; padding: 10px 12px; }
+  /* a new password (2026-12-24) */
+  .auth-link { background: none; border: 0; padding: 14px 12px; margin: -8px auto; font: inherit; font-size: 13.5px; color: var(--accent-deep); text-decoration: underline; cursor: pointer; }
+  .auth-link:disabled { opacity: 0.6; cursor: default; }
+  .auth-new { margin: 22px 0 16px; font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 600; font-size: 20px; }
+  .auth-pw { position: relative; }
+  .auth-pw .auth-link { position: absolute; top: -11px; right: 0; margin: 0; padding: 11px 2px 11px 20px; font-size: 13px; line-height: 1; }
+  #auth-form input[readonly] { background: none; color: var(--ink-soft); }
 
   /* ---------- search / list ---------- */
   /* Search + its filter chips are grouped as their own card, set off from
