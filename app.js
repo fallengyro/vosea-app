@@ -812,7 +812,7 @@
       ch_desc: "Charlas sueltas con alguien que recién conocés. No hay guion ni puntaje: respondé como quieras y la charla sigue para ese lado.",
       ch_row_def: "Charlas sueltas, sin guion ni puntaje. Respondé como quieras.",
       ch_turns: "unos {n} turnos",
-      ch_no_score: "No hay guion ni puntaje: respondé como quieras y la charla sigue para ese lado. Si te trabás, tocá «Ayuda».",
+      ch_no_score: "No hay puntaje: respondé como quieras. Las respuestas las elige una inteligencia artificial, no una persona. Si te trabás, tocá «Ayuda».",
       ch_plays_one: "Ya charlaste una vez.",
       ch_plays: "Ya charlaste {n} veces.",
       ch_cue: "Respondé como quieras.",
@@ -2340,7 +2340,7 @@
       ch_desc: "Free-form chats with someone you just met. No script and no score: answer however you like and the conversation follows you.",
       ch_row_def: "Free-form chats, no script and no score. Answer however you like.",
       ch_turns: "about {n} turns",
-      ch_no_score: "No script and no score: answer however you like and the conversation goes that way. If you get stuck, tap Help.",
+      ch_no_score: "There's no score: answer however you like. An AI picks the replies, not a person. If you get stuck, tap Help.",
       ch_plays_one: "You've chatted once.",
       ch_plays: "You've chatted {n} times.",
       ch_cue: "Answer however you like.",
@@ -6774,7 +6774,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "257";
+  var VOSEA_BUILD = "258";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -18423,6 +18423,8 @@
       box.appendChild(progEl("p", "esc-prep-meta", t(prep.src === "list" ? "esc_prep_list" : "esc_prep_scene", { n: prep.done, total: prep.total })));
     }
     if (sc.charla) {
+      // it says an AI picks the replies: Anthropic's usage policy asks for
+      // that before a chat starts (2026-12-24). Keep it when rewording.
       box.appendChild(progEl("p", "esc-ahead-note ch-note", t("ch_no_score")));
       if (b.plays) box.appendChild(progEl("p", "esc-best", t(b.plays === 1 ? "ch_plays_one" : "ch_plays", { n: b.plays })));
     } else if (b.plays) {
