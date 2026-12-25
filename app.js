@@ -7031,7 +7031,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "262";
+  var VOSEA_BUILD = "263";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -8989,7 +8989,7 @@
     var m = tr.marks[trMark(item)];
     return trOwns(item) || (typeof m === "number" && Date.now() - m < 20000); // just added: the collection is reloading
   }
-  function trAdd(item, row) {
+  function trAdd(item, row, next) {
     var me = tr, k = trMark(item);
     if (me.marks[k] === "wait" || trHas(item)) return;
     me.marks[k] = "wait";
@@ -8997,39 +8997,82 @@
     me.queue = me.queue.then(function () {
       if (me !== tr) return null;
       if (trOwns(item)) return { kind: item.kind, text: item.es, msg: "" }; // it came in meanwhile
-      return trAddNow(item, row);
+      return trAddNow(item, row, next);
     }).catch(function (e) { console.warn("[translate] add", e); return { fail: t("tr_add_error", { es: item.es }) }; }).then(function (out) {
       if (me !== tr || !out) return;
-      if (out.fail) delete me.marks[k]; else me.marks[k] = Date.now();
+      delete me.marks[k];
+      if (!out.fail) me.marks[trMark({ kind: out.kind || item.kind, es: item.es })] = Date.now();
       if (out.fail) trToast(out.fail, t("tr_by_hand"), function () { trByHand(item); });
       else if (out.msg) trToast(out.msg, t("list_toast_btn"), function () { trSee(out.kind, out.text, out.tab); });
       trRender();
       return out.loaded; // the next one starts with this one already in the collection
     });
   }
-  // → { kind, text, tab, msg } when it's in the collection, or { fail }
-  function trAddNow(item, row) {
+  // → { kind, text, tab, msg } when it's in the collection, or { fail }.
+  // `next`: the other thing it can be, when the dictionary says it isn't
+  // `item`. With no dictionary to ask, neither: it could be the wrong one.
+  function trAddNow(item, row, next) {
+    return trLookUp(item).then(function (x) {
+      if (!next || x.why || trIsIt(item, x.data)) return trSaveNew(item, row, x);
+      if (x.data.dictionaryDown || x.data.error === "dictionary_down") return { fail: t("tr_add_down", { es: item.es }) };
+      return trLookUp(next).then(function (y) { return y.why || trIsIt(next, y.data) ? trSaveNew(next, row, y) : trSaveNew(item, row, x); });
+    });
+  }
+  // the dictionary has it as that (it has no phrases)
+  function trIsIt(item, d) { return item.kind === "phrase" || (!!d.found && !d.respelled && !!(item.kind === "verb" ? d.forms : d.fromRae)); }
+  function trLookUp(item) { // → { data, why }
     var body = { term: item.es, kind: item.kind };
     // The meaning steers a word's or a phrase's entry. Not a verb's: its
     // definition is what the English of every form is written from («correr»
     // is "to run", also when this phrase uses it for moving a car).
     if (item.kind !== "verb" && item.en) body.definition = item.en;
-    return trInvoke("dle-lookup", body, TR_LOOKUP_WAIT_MS).then(function (data) { return { data: data }; }, function (why) { return { data: {}, why: why }; }).then(function (x) {
-      var d = x.data, made = item.kind === "verb" ? trVerb(item, row, d) : item.kind === "word" ? trWord(item, d) : trPhrase(item, d);
-      if (!made) {
-        var c = x.why ? x.why.code : "";
-        return { fail: c === "offline" || c === "unreachable" ? trWhyText(x.why) : c === "daily_limit" ? t("tr_add_limit", { es: item.es })
-          : t(d.dictionaryDown || d.error === "dictionary_down" ? "tr_add_down" : d.error === "not_found" || (!x.why && !d.found && !d.error) ? "tr_add_notfound" : "tr_add_error", { es: item.es }) };
-      }
-      if (made.patch) return trAddUse(item, made);
-      var ip = { verbs: [], words: [], phrases: [], listName: null, mine: true }, said = "";
-      ip[TR_PARTS[item.kind]].push(made.entry);
-      return runImport(ip, function (m) { said = m; }).then(function (r) {
-        if (!r.ok) return { fail: said || t("tr_add_error", { es: item.es }) };
-        var text = kindText(item.kind, made.entry);
-        return { kind: item.kind, text: text, loaded: r.loaded, msg: t(item.kind === "verb" ? "tr_added_verb" : item.kind === "word" ? "tr_added_word" : "tr_added_phrase", { es: text }) + (made.say ? " " + t(made.say) : "") };
-      });
+    return trInvoke("dle-lookup", body, TR_LOOKUP_WAIT_MS).then(function (data) { return { data: data }; }, function (why) { return { data: {}, why: why }; });
+  }
+  function trSaveNew(item, row, x) {
+    var d = x.data, made = item.kind === "verb" ? trVerb(item, row, d) : item.kind === "word" ? trWord(item, d) : trPhrase(item, d);
+    if (!made) {
+      var c = x.why ? x.why.code : "";
+      return { fail: c === "offline" || c === "unreachable" ? trWhyText(x.why) : c === "daily_limit" ? t("tr_add_limit", { es: item.es })
+        : t(d.dictionaryDown || d.error === "dictionary_down" ? "tr_add_down" : d.error === "not_found" || (!x.why && !d.found && !d.error) ? "tr_add_notfound" : "tr_add_error", { es: item.es }) };
+    }
+    if (made.patch) return trAddUse(item, made);
+    var ip = { verbs: [], words: [], phrases: [], listName: null, mine: true }, said = "";
+    ip[TR_PARTS[item.kind]].push(made.entry);
+    return runImport(ip, function (m) { said = m; }).then(function (r) {
+      if (!r.ok) return { fail: said || t("tr_add_error", { es: item.es }) };
+      var text = kindText(item.kind, made.entry);
+      return { kind: item.kind, text: text, loaded: r.loaded, msg: t(item.kind === "verb" ? "tr_added_verb" : item.kind === "word" ? "tr_added_word" : "tr_added_phrase", { es: text }) + (made.say ? " " + t(made.say) : "") };
     });
+  }
+  // Another way of saying it, as something to add (2026-12-25): a list, the
+  // likely one first, because an English word can be two things («drink»: la
+  // bebida, tomar) and the dictionary knows which one this is. Its English is
+  // the same, with when it's said: good morning! (a bit more formal). Without
+  // that, two cards would show the same English and want different answers. A
+  // verb keeps its everyday meaning, which the English of its forms is written
+  // from, and that goes in its notes. Empty when there's nothing to add: from
+  // Spanish they're in English, and a long one doesn't fit on a card.
+  function trOther(o, row) {
+    var r = row.r, main = r.items[0];
+    if (r.dir !== "en-es" || !main || trBare(main.es) !== trBare(r.main) || trBare(o.text) === trBare(r.main)) return [];
+    var given = r.items.filter(function (i) { return trBare(i.es) === trBare(o.text); })[0]; // the feminine one comes among them too
+    var en = (given || main).en, own = !!given && trKey(en) !== trKey(main.en), when = " " + o.when.toLowerCase();
+    var bare = o.text.replace(/^(el|la|los|las|un|una|unos|unas)\s+/i, "").replace(/[.,;:!?¡¿]+/g, "").toLowerCase();
+    var one = !/\s/.test(bare), verb = one && !!verbTypeOf(bare), kinds;
+    if (given) kinds = [given.kind];
+    else if (main.kind === "phrase") kinds = verb && /^to /i.test(en) ? ["verb", "phrase"] : ["phrase"]; // to take a nap: dormir la siesta, siestear
+    else if (!one) kinds = [/\s/.test(main.es) ? main.kind : "phrase"];
+    else if (!verb) kinds = main.kind === "verb" ? ["word", "phrase"] : ["word"];
+    else kinds = /\b(noun|sustantivo)\b/.test(when) || (main.kind === "word" && !infinitiveIsReflexive(bare) && !/\bverb| to [a-z]/.test(when)) ? ["word", "verb"] : ["verb", "word"];
+    return kinds.map(function (kind) {
+      var e = kind === "word" ? en.replace(/^to /i, "") : kind === "verb" && !/^to /i.test(en) ? "to " + en : en, full = own ? e : trWith(e, o.when);
+      var es = given ? given.es : kind !== "phrase" ? bare : o.text.replace(/([^.])\.$/, "$1").replace(/^([^\p{L}]*)(\p{Ll})/u, function (m, a, b) { return a + b.toUpperCase(); });
+      return { kind: kind, es: es, en: kind === "verb" ? e : full, usual: given ? given.usual : "", other: true, notes: kind === "verb" && full !== e ? full : "" };
+    }).filter(function (i) { return i.es.length <= (i.kind === "phrase" ? 80 : 40); });
+  }
+  function trWith(en, when) {
+    when = when.replace(/\s*\(([^()]*)\)/g, ", $1").replace(/^[\s,]+/, "").trim();
+    return !when ? en : /\)$/.test(en) ? en.slice(0, -1) + ", " + when + ")" : en + " (" + when + ")";
   }
   // «irse» when you have «ir»: it becomes ir's reflexive use, as in the form
   function trAddUse(item, made) {
@@ -9078,7 +9121,7 @@
     return { say: has ? "" : "rae_lookup_regular_forms", entry: {
       infinitive: inf, definition: everyday, type: type,
       irregularity: verbIrregularities({ infinitive: inf, reflexive: refl, forms: forms, irregularity: "regular" }).join(", "),
-      pattern: "", notes: d.notes || "", example: example,
+      pattern: "", notes: [item.notes, d.notes].filter(Boolean).join(". "), example: example,
       transitivity: IMPORT_VALID_TRANSITIVITY.indexOf(d.transitivity) !== -1 ? d.transitivity : "transitivo",
       preposicion: d.preposicion || "", reflexive: refl, auxiliar: false, gustar_like: dative, also_personal_use: dative,
       personal_definition: dative ? d.personalDefinition || "" : "", personal_example: dative ? d.personalExample || "" : "",
@@ -9090,7 +9133,7 @@
   function trWord(item, d) {
     if (!d.found) return null;
     var written = d.written !== false;
-    var w = validateImportWord({ word: (d.respelled && d.word) || item.es, definition: (written && d.definition) || item.en || d.definition,
+    var w = validateImportWord({ word: (d.respelled && d.word) || item.es, definition: (item.other ? "" : written && d.definition) || item.en || d.definition,
       part_of_speech: d.pos, gender: d.gender || "", register: d.register || "neutro", notes: d.notes || "", example: d.example || "" }, 0, []);
     return w && { entry: w, say: w.example ? "" : "tr_added_bare" };
   }
@@ -9246,14 +9289,17 @@
     es.appendChild(speak);
     box.appendChild(es);
     if (!toEs) box.appendChild(trNode("div", big, r.main, "en"));
+    var adds = r.others.map(function (o) { return trOther(o, row); });
     if (r.others.length) {
       var alts = trNode("div", "tr-alts");
-      r.others.forEach(function (o) {
-        var a = trNode("div", "tr-alt"), x;
+      r.others.forEach(function (o, n) {
+        var a = trNode("div", "tr-alt"), says = trNode("div", "tr-alt-t"), x;
         if (toEs) { x = trNode("button", "tr-alt-es", o.text, "es"); x.setAttribute("aria-label", o.text + ". " + t("tts_play_aria")); x.addEventListener("click", function () { playTts(o.text, x, msg); }); }
         else x = trNode("span", null, o.text, "en");
-        a.appendChild(x);
-        if (o.when) a.appendChild(trNode("span", "tr-when", " · " + o.when));
+        says.appendChild(x);
+        if (o.when) says.appendChild(trNode("span", "tr-when", (adds[n].length ? "" : " · ") + o.when));
+        a.appendChild(says);
+        if (adds[n].length) { a.classList.add("has-plus"); a.appendChild(trRenderPlus(adds[n], row)); }
         alts.appendChild(a);
       });
       box.appendChild(alts);
@@ -9263,7 +9309,9 @@
     if (r.items.length) {
       box.appendChild(trNode("div", "tr-addl", t("tr_add_head")));
       var chips = trNode("div", "tr-chips");
-      r.items.forEach(function (i) { chips.appendChild(trRenderChip(i, row)); });
+      r.items.forEach(function (i) { // one with its own + above isn't here too
+        if (!adds.some(function (l) { return l.some(function (x) { return trMark(x) === trMark(i); }); })) chips.appendChild(trRenderChip(i, row));
+      });
       box.appendChild(chips);
     }
     var ends = trNode("div", "tr-ends"), off = trNode("button", "tr-link", t("tr_remove"));
@@ -9277,6 +9325,14 @@
     ends.appendChild(off);
     box.appendChild(ends);
   }
+  // The + of another way of saying it, and its ✓ (a tap goes to it)
+  function trRenderPlus(can, row) {
+    var wait = can.some(function (i) { return tr.marks[trMark(i)] === "wait"; }), have = !wait && can.filter(trHas)[0], item = have || can[0];
+    var b = trIconBtn("tr-plus" + (have ? " is-ok" : wait ? " is-wait" : ""), have ? "check" : "plus", wait ? t("tr_adding") : t(have ? "tr_have_aria" : "tr_add_aria", { es: item.es }),
+      function () { if (have) trGoTo(item); else trAdd(can[0], row, can[1]); });
+    b.disabled = wait;
+    return b;
+  }
   function trRenderChip(item, row) {
     var whole = item.kind === "phrase" && trBare(item.es) === trBare(trSpanish(row.r)), wait = tr.marks[trMark(item)] === "wait", have = !wait && trHas(item);
     var b = trNode("button", "tr-chip" + (have ? " is-ok" : wait ? " is-wait" : ""), null, whole ? "" : "es");
@@ -9285,9 +9341,10 @@
     b.setAttribute("aria-label", (whole ? t("tr_whole") + ". " : "") + t(have ? "tr_have_aria" : "tr_add_aria", { es: item.es }));
     b.title = item.en;
     if (wait) b.disabled = true;
-    b.addEventListener("click", function () { if (have) trSee(item.kind, trSaved(item), item.kind === "verb" && infinitiveIsReflexive(item.es) ? "reflexivo" : ""); else trAdd(item, row); });
+    b.addEventListener("click", function () { if (have) trGoTo(item); else trAdd(item, row); });
     return b;
   }
+  function trGoTo(item) { trSee(item.kind, trSaved(item), item.kind === "verb" && infinitiveIsReflexive(item.es) ? "reflexivo" : ""); }
   // the text it has in the collection: «irse» can be the reflexive use of
   // «ir», and a phrase can be there with other marks
   function trSaved(item) {
@@ -9318,7 +9375,7 @@
     if (el.trText.value) el.trText.value = "";
     tr = trFresh("");
   }
-  window.voseaTr = { state: function () { return tr; }, verb: trVerb, word: trWord, phrase: trPhrase, load: function () { tr.loadedAt = 0; return trLoad(); } }; // tests
+  window.voseaTr = { state: function () { return tr; }, verb: trVerb, word: trWord, phrase: trPhrase, other: trOther, load: function () { tr.loadedAt = 0; return trLoad(); } }; // tests
 
   // The quick-add "+": a small menu like the account one.
   function closeQuickAdd() {
