@@ -3485,3 +3485,89 @@ body.has-col-fab #verbs-panel, body.has-col-fab #words-panel, body.has-col-fab #
 /* Uso: sign-in log of this device (2026-12-16) */
 .auth-log { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-soft); }
 .auth-log li { margin: 2px 0; }
+
+/* Traductor (2026-12-24): the header's A/ñ button and its sheet, which comes
+   up from the bottom on a phone, like Armar el mazo. */
+.tr-wrap { position: relative; margin-top: 4px; }
+.tr-trigger { padding: 0; border-color: var(--accent); color: var(--accent); }
+.tr-trigger svg { width: 34px; height: 34px; flex: none; }
+.tr-trigger text { font-family: "Public Sans", ui-sans-serif, system-ui, sans-serif; }
+.tr-card { position: relative; max-width: 560px; padding: 14px 18px 18px; }
+.tr-field { display: flex; align-items: flex-end; gap: 6px; margin-top: 8px; padding: 6px 7px 6px 14px; border: 1.5px solid var(--line); border-radius: 16px; background: #fff; }
+.tr-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.tr-field textarea { flex: 1; min-width: 0; display: block; margin: 0; padding: 7px 0; border: 0; outline: none; background: none; color: var(--ink); font: 400 17px/1.4 "Public Sans", ui-sans-serif, system-ui, sans-serif; resize: none; overflow-y: auto; height: 38px; }
+.tr-field textarea::placeholder { color: var(--ink-soft); font-style: italic; opacity: .85; }
+.tr-go { flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.tr-go svg { width: 18px; height: 18px; }
+.tr-go:hover, .tr-go:focus-visible { background: var(--accent-deep); }
+.tr-go.tr-x { background: color-mix(in srgb, var(--ink-soft) 18%, transparent); color: var(--ink-soft); }
+.tr-go.tr-x:hover, .tr-go.tr-x:focus-visible { color: var(--ink); }
+.tr-go.is-busy { animation: tr-busy 1s ease-in-out infinite alternate; }
+@keyframes tr-busy { from { opacity: 1; } to { opacity: .4; } }
+.tr-hint { font-size: 13px; line-height: 1.4; color: var(--ink-soft); margin: 7px 2px 0; }
+.tr-msg { margin: 9px 2px 0; line-height: 1.4; }
+.tr-msg:empty { display: none; }
+.tr-msg.is-busy { color: var(--ink-soft); }
+.tr-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tr-res { margin-top: 14px; padding: 12px 16px 8px; background: var(--paper-raised); border: 1px solid var(--line); border-radius: 16px; transition: opacity .15s; }
+/* the text above has changed: this is still the answer to the one before */
+.tr-res.is-old { opacity: .5; }
+.tr-lab { font-size: 11.5px; line-height: 1.3; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tr-flip { flex: none; width: 38px; height: 34px; margin-right: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.tr-flip svg { width: 18px; height: 18px; }
+.tr-flip:hover, .tr-flip:focus-visible { color: var(--accent-deep); }
+.tr-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.tr-big { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.22; color: var(--ink); overflow-wrap: anywhere; min-width: 0; -webkit-user-select: text; user-select: text; }
+.tr-big.is-long { font-size: 19px; line-height: 1.35; }
+.tr-main + .tr-big { margin-top: 4px; }
+.tr-from { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: var(--ink-soft); padding-top: 6px; overflow-wrap: anywhere; min-width: 0; }
+.detail-speak-btn.tr-speak { width: 38px; height: 38px; opacity: 1; margin-right: -4px; }
+.tr-alts { margin-top: 9px; font-size: 15px; line-height: 1.4; }
+.tr-alt { margin-top: 2px; }
+.tr-alt-es { position: relative; display: inline; padding: 3px 0; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.tr-alt-es:hover, .tr-alt-es:focus-visible { color: var(--accent-deep); text-decoration-color: currentColor; }
+.tr-when { color: var(--ink-soft); font-size: 13px; }
+.tr-tts-msg { margin: 8px 0 0; }
+.tr-tts-msg:empty { display: none; }
+.tr-note { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.tr-addl { margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.tr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tr-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; max-width: 100%; padding: 6px 15px 6px 12px; border: 1.5px solid var(--accent); border-radius: 20px; background: var(--paper); color: var(--accent-deep); font: 600 14.5px/1.25 "Public Sans", ui-sans-serif, system-ui, sans-serif; text-align: left; cursor: pointer; }
+.tr-chip svg { flex: none; width: 15px; height: 15px; }
+.tr-chip:hover, .tr-chip:focus-visible { background: var(--paper-sunken); }
+.tr-chip.is-ok { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+.tr-chip.is-wait { border-color: var(--line); color: var(--ink-soft); font-weight: 500; padding-left: 15px; cursor: default; }
+.tr-link { border: 0; background: none; padding: 0 2px; min-height: 40px; color: var(--accent); font: 500 13px/1 "Public Sans", ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
+.tr-link:hover, .tr-link:focus-visible { color: var(--accent-deep); text-decoration: underline; }
+.tr-remove { display: block; margin: 4px 0 0 auto; color: var(--ink-soft); }
+.tr-recent-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 2px 2px; }
+.tr-rows { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper-raised); }
+.tr-row { display: flex; align-items: center; gap: 6px; padding-right: 8px; min-height: 58px; }
+.tr-row + .tr-row { border-top: 1px solid var(--line); }
+.tr-row-t { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 9px 4px 9px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tr-row-t:hover, .tr-row-t:focus-visible { background: var(--paper-sunken); }
+.tr-row-es, .tr-row-en { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.tr-row-es { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 17px; line-height: 1.25; color: var(--ink); }
+.tr-row-en { font-size: 13.5px; line-height: 1.35; color: var(--ink-soft); }
+.tr-plus { flex: none; width: 40px; height: 40px; padding: 0; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--paper); color: var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.tr-plus svg { width: 17px; height: 17px; }
+.tr-plus:hover, .tr-plus:focus-visible { background: var(--accent); color: var(--accent-ink); }
+.tr-plus.is-ok { border-color: transparent; background: var(--teal-soft); color: var(--teal); cursor: default; }
+.tr-wait { flex: none; padding: 0 8px; font-size: 13px; color: var(--ink-soft); }
+.tr-foot { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); margin: 10px 2px 0; }
+.tr-foot a { color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tr-field { background: var(--paper-sunken); } }
+:root[data-theme="dark"] .tr-field { background: var(--paper-sunken); }
+@media (max-width: 600px) {
+  .tr-overlay { align-items: flex-end; padding: 0; }
+  /* always the same height: the box to write in stays above the keyboard */
+  .tr-card { max-width: none; border-radius: 20px 20px 0 0; height: 92vh; height: 92dvh; max-height: 92vh; max-height: 92dvh; padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px)); transition: transform .18s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .tr-go.is-busy { animation: none; opacity: .5; } }
+/* its blind test, on the Uso page (traductor-prueba.js) */
+.trt-q { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.25; margin: 2px 0 0; }
+.trt-card { margin-top: 10px; padding-bottom: 12px; }
+.trt-big { font-size: 20px; margin-top: 3px; }
+.trt-pick { position: sticky; bottom: 0; display: flex; gap: 8px; margin: 10px 0 2px; padding: 8px 0; background: var(--paper); }
+.trt-pick button { flex: 1; min-height: 46px; padding: 8px 6px; }
+.trt-out { display: block; width: 100%; height: 140px; margin-top: 8px; }

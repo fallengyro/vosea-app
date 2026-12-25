@@ -214,6 +214,52 @@
       pack_added: "Listo: «{name}» está en tu colección y en tus listas.",
       pack_error: "No se pudo agregar el paquete. Probá de nuevo en un rato.",
       pack_toast_btn: "Ver la lista",
+      tr_title: "Traductor",
+      tr_open_aria: "Abrir el traductor",
+      tr_ph: "¿Cómo se dice…?",
+      tr_field_aria: "Palabra o frase para traducir",
+      tr_hint: "Escribí en inglés o en castellano: se da cuenta solo.",
+      tr_go: "Traducir",
+      tr_clear: "Borrar lo escrito",
+      tr_busy: "Traduciendo…",
+      tr_en_es: "Inglés → castellano",
+      tr_es_en: "Castellano → inglés",
+      tr_flip: "Traducir al revés",
+      tr_add_head: "Agregar a tu colección",
+      tr_whole: "La frase",
+      tr_add_aria: "Agregar «{es}» a tu colección",
+      tr_have_aria: "«{es}» ya está en tu colección",
+      tr_adding: "Agregando…",
+      tr_recent: "Últimas traducciones",
+      tr_clear_all: "Borrar todo",
+      tr_clear_all_confirm: "¿Borrar todas las traducciones de la lista? Lo que agregaste a tu colección no se borra.",
+      tr_remove: "Quitar de la lista",
+      tr_kept: "Quedan las últimas 50, en el celular y en la compu.",
+      tr_kept_here: "Quedan las últimas 50, en este dispositivo.",
+      tr_empty: "Acá van a quedar tus últimas traducciones. Las hace Claude, una inteligencia artificial, y puede equivocarse.",
+      tr_privacy: "Privacidad",
+      tr_added_verb: "«{es}» ya está en Verbos, con su conjugación.",
+      tr_added_word: "«{es}» ya está en Vocabulario.",
+      tr_added_phrase: "«{es}» ya está en Frases.",
+      tr_added_use: "«{es}» ya está en Verbos, con «{base}».",
+      tr_added_bare: "Quedó sin ejemplo: se lo podés agregar desde Editar.",
+      tr_add_down: "El diccionario no responde ahora, así que no agregué «{es}». Probá en un rato.",
+      tr_add_limit: "Llegaste al límite de búsquedas de hoy. Mañana podés agregar «{es}».",
+      tr_add_notfound: "No encontré «{es}» para completarla.",
+      tr_add_error: "No se pudo agregar «{es}» ahora. Probá de nuevo.",
+      tr_by_hand: "A mano",
+      tr_err_text: "Escribí una palabra o una frase.",
+      tr_err_long: "Son {n} letras. Hasta {max} por vez.",
+      tr_err_offline: "Sin conexión. Probá cuando vuelva internet.",
+      tr_err_reach: "No pude conectarme. Fijate si tenés internet y probá de nuevo.",
+      tr_err_daily: "Llegaste al límite de traducciones de hoy. Mañana podés seguir.",
+      tr_err_month: "El traductor está en pausa hasta el {date}: ya usamos entre todos las traducciones de este mes.",
+      tr_err_month_nodate: "El traductor está en pausa por ahora.",
+      tr_err_refused: "No puedo traducir eso.",
+      tr_err_notready: "El traductor todavía no está listo. Probá más tarde.",
+      tr_err_slow: "Tardó demasiado. Probá de nuevo.",
+      tr_err_try: "No se pudo traducir ahora. Probá de nuevo.",
+      tr_err_remove: "No se pudo borrar. Probá de nuevo.",
       qa_aria: "Agregar a tu colección",
       qa_head: "Agregar a tu colección",
       qa_verb: "Un verbo",
@@ -1765,6 +1811,52 @@
       pack_added: "Done: “{name}” is in your collection and your lists.",
       pack_error: "Couldn't add the pack. Try again in a bit.",
       pack_toast_btn: "See the list",
+      tr_title: "Translator",
+      tr_open_aria: "Open the translator",
+      tr_ph: "How do you say…?",
+      tr_field_aria: "Word or phrase to translate",
+      tr_hint: "Type in English or Spanish. It can tell which.",
+      tr_go: "Translate",
+      tr_clear: "Clear the text",
+      tr_busy: "Translating…",
+      tr_en_es: "English → Spanish",
+      tr_es_en: "Spanish → English",
+      tr_flip: "Translate the other way",
+      tr_add_head: "Add to your collection",
+      tr_whole: "The phrase",
+      tr_add_aria: "Add “{es}” to your collection",
+      tr_have_aria: "“{es}” is already in your collection",
+      tr_adding: "Adding…",
+      tr_recent: "Latest translations",
+      tr_clear_all: "Clear all",
+      tr_clear_all_confirm: "Clear every translation on the list? What you added to your collection stays.",
+      tr_remove: "Remove from the list",
+      tr_kept: "The last 50 stay here, on your phone and your computer.",
+      tr_kept_here: "The last 50 stay on this device.",
+      tr_empty: "Your latest translations will be here. They're made by Claude, an artificial intelligence, so there can be mistakes.",
+      tr_privacy: "Privacy",
+      tr_added_verb: "“{es}” is now in Verbs, with its conjugation.",
+      tr_added_word: "“{es}” is now in Vocabulary.",
+      tr_added_phrase: "“{es}” is now in Phrases.",
+      tr_added_use: "“{es}” is now in Verbs, with “{base}”.",
+      tr_added_bare: "It has no example yet. You can add one from Edit.",
+      tr_add_down: "The dictionary isn't answering right now, so I didn't add “{es}”. Try again in a while.",
+      tr_add_limit: "You've reached today's lookup limit. You can add “{es}” tomorrow.",
+      tr_add_notfound: "I couldn't find “{es}” to fill it in.",
+      tr_add_error: "Couldn't add “{es}” right now. Try again.",
+      tr_by_hand: "By hand",
+      tr_err_text: "Type a word or a phrase.",
+      tr_err_long: "That's {n} characters. Up to {max} at a time.",
+      tr_err_offline: "You're offline. Try again once you're connected.",
+      tr_err_reach: "I couldn't connect. Check your internet and try again.",
+      tr_err_daily: "You've reached today's limit for translations. You can carry on tomorrow.",
+      tr_err_month: "The translator is paused until {date}. Everyone shares its monthly translations, and they're used up.",
+      tr_err_month_nodate: "The translator is paused for now.",
+      tr_err_refused: "I can't translate that.",
+      tr_err_notready: "The translator isn't ready yet. Try again later.",
+      tr_err_slow: "That took too long. Try again.",
+      tr_err_try: "Couldn't translate that right now. Try again.",
+      tr_err_remove: "Couldn't delete that. Try again.",
       qa_aria: "Add to your collection",
       qa_head: "Add to your collection",
       qa_verb: "A verb",
@@ -3828,8 +3920,29 @@
     sec.appendChild(ul);
     host.appendChild(sec);
   }
+  // (2026-12-24) The blind test of the translator's two models, for owners:
+  // its own file, loaded only from here. Once a model is chosen, this and
+  // traductor-prueba.js can go.
+  function renderTrTest() {
+    var host = document.getElementById("usage-trtest");
+    if (!host && el.usageBody && el.usageBody.parentNode) {
+      host = uNode("div"); host.id = "usage-trtest";
+      el.usageBody.parentNode.insertBefore(host, el.usageBody);
+    }
+    if (!host || host.firstChild) return; // already there: leave it where you were
+    var go = function () {
+      window.voseaTrTest({ host: host, lang: currentLang, why: trWhyText,
+        ask: function (text) { return trInvoke("translate", { compare: true, text: text, lang: currentLang }, 45000); } });
+    };
+    if (window.voseaTrTest) { go(); return; }
+    var file = document.createElement("script");
+    file.src = "traductor-prueba.js?v=" + VOSEA_BUILD;
+    file.onload = go; // not uploaded, or offline: the section just isn't there
+    document.head.appendChild(file);
+  }
   function openUsage() {
     el.usageOverlay.hidden = false;
+    renderTrTest();
     renderAuthLogBox();
     renderUsage();
     renderWarm();
@@ -5317,6 +5430,7 @@
     if (!el.flashOverlay.hidden) renderFlashCard();
     renderLangButtons();
     refreshPracticeViews();
+    trRender();
   }
 
   function setLang(lang) {
@@ -6419,6 +6533,24 @@
     tabCol: document.getElementById("tab-col"),
     hoyPanel: document.getElementById("hoy-panel"),
     hoyCards: document.getElementById("hoy-cards"),
+    trWrap: document.getElementById("tr-wrap"),
+    trTrigger: document.getElementById("tr-trigger"),
+    trOverlay: document.getElementById("tr-overlay"),
+    trClose: document.getElementById("tr-close"),
+    trText: document.getElementById("tr-text"),
+    trGo: document.getElementById("tr-go"),
+    trClear: document.getElementById("tr-clear"),
+    trHint: document.getElementById("tr-hint"),
+    trMsg: document.getElementById("tr-msg"),
+    trLive: document.getElementById("tr-live"),
+    trRes: document.getElementById("tr-res"),
+    trRecentHead: document.getElementById("tr-recent-head"),
+    trClearAll: document.getElementById("tr-clear-all"),
+    trRows: document.getElementById("tr-rows"),
+    trFoot: document.getElementById("tr-foot"),
+    trToast: document.getElementById("tr-toast"),
+    trToastText: document.getElementById("tr-toast-text"),
+    trToastBtn: document.getElementById("tr-toast-btn"),
     qaTrigger: document.getElementById("qa-trigger"),
     qaMenu: document.getElementById("qa-menu"),
     qaVerb: document.getElementById("qa-verb"),
@@ -6897,7 +7029,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "259";
+  var VOSEA_BUILD = "260";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -8368,15 +8500,14 @@
   // (2026-10-27) The sheet follows your finger down and closes past 90 px,
   // like an item's card: from the top row, or anywhere once it's scrolled to
   // the top. Phones only.
-  (function deckSwipe() {
-    var card = el.deckOverlay && el.deckOverlay.querySelector(".deck-card");
+  function sheetSwipe(card, onClose) {
     if (!card) return;
     var head = card.querySelector(".deck-head");
     var y0 = null, dy = 0;
     function phone() { try { return window.matchMedia("(max-width: 600px)").matches; } catch (e) { return false; } }
     card.addEventListener("touchstart", function (e) {
       y0 = null; dy = 0;
-      if (!phone() || e.touches.length !== 1) return;
+      if (!phone() || e.touches.length !== 1 || e.target.tagName === "TEXTAREA") return;
       if (!(head && head.contains(e.target)) && card.scrollTop > 0) return;
       y0 = e.touches[0].clientY;
     }, { passive: true });
@@ -8391,11 +8522,13 @@
       card.style.transition = ""; card.style.transform = "";
       var close = dy > 90;
       y0 = null; dy = 0;
-      if (close) closeDeckBuilder();
+      if (close) onClose();
     }
     card.addEventListener("touchend", end);
     card.addEventListener("touchcancel", function () { y0 = null; dy = 0; card.style.transition = ""; card.style.transform = ""; });
-  })();
+  }
+  sheetSwipe(el.deckOverlay.querySelector(".deck-card"), closeDeckBuilder);
+  sheetSwipe(el.trOverlay.querySelector(".tr-card"), function () { closeTranslator(); });
 
   // ---- Colección ----
   function colPartLine(n, one, many) { return t(n === 1 ? one : many, { n: n }); }
@@ -8635,6 +8768,524 @@
     };
     if (!go()) setTimeout(go, 600);
   }
+
+  // ================= Traductor (2026-12-24, commit 248) =================
+  // The A/ñ button in the header, from any tab: a word or a phrase in English
+  // or Spanish, given back in the other language by the translate Edge
+  // Function (Claude, with the lookups' Rioplatense rules; a general
+  // translator has one neutral Spanish). The last 50 stay in your account
+  // (public.translations, only you can read them), so the list is the same on
+  // the phone and the computer. A copy on the device shows it at once.
+  //
+  // + adds straight to your collection: the same lookup as the «Completar»
+  // buttons fills in the whole entry, and the import saves it. One at a time,
+  // in the order they were tapped.
+  //
+  // A row: { id (null until it's saved in your account), asked, r, at }.
+  // r is what the function answered: { dir, source, main, others, note, items }.
+  var TR_MAX = 50, TR_TEXT_MAX = 300, TR_WAIT_MS = 25000, TR_LOOKUP_WAIT_MS = 45000;
+  var TR_PARTS = { verb: "verbs", word: "words", phrase: "phrases" };
+  var TR_ICONS = {
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    flip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h15M15 5l4 4-4 4M20 15H5M9 11l-4 4 4 4"/></svg>',
+    speak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g class="tts-glyph"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M9 8.5a5 5 0 0 1 0 7"/><path d="M12.5 5.5a9 9 0 0 1 0 13"/></g><g class="tts-mute-mark"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></g></svg>'
+  };
+  var tr = trFresh("");
+  function trFresh(uid) { return { uid: uid, rows: [], table: true, loadedAt: 0, loading: null, open: null, run: 0, busy: "", msg: "", marks: {}, queue: Promise.resolve() }; }
+
+  function trKey(s) { return String(s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function trBare(s) { return norm(s).replace(/[^\p{L}\p{N}]+/gu, " ").trim(); } // for phrases: no marks, no accents
+  function trSpanish(r) { return r.dir === "en-es" ? r.main : r.source; }
+  function trEnglish(r) { return r.dir === "en-es" ? r.source : r.main; }
+  // A saved translation has the fields the screen needs, whatever version of
+  // the app saved it; null when it can't be shown.
+  function trResult(x) {
+    x = x && typeof x === "object" ? x : {};
+    var s = function (v) { return typeof v === "string" ? v : ""; }, arr = function (v) { return Array.isArray(v) ? v.filter(function (i) { return i && typeof i === "object"; }) : []; };
+    if (!s(x.main) || (x.dir !== "en-es" && x.dir !== "es-en")) return null;
+    return { dir: x.dir, source: s(x.source), main: x.main, note: s(x.note),
+      others: arr(x.others).filter(function (o) { return s(o.text); }).map(function (o) { return { text: o.text, when: s(o.when) }; }),
+      items: arr(x.items).filter(function (i) { return s(i.es) && TR_PARTS[i.kind]; }).map(function (i) { return { kind: i.kind, es: i.es, en: s(i.en), usual: s(i.usual) }; }) };
+  }
+  function trRow(id, asked, result, at) {
+    var r = trResult(result);
+    return r && typeof asked === "string" ? { id: id || null, asked: asked, r: r, at: at || "" } : null;
+  }
+
+  // ---- the list ----
+  // whoever is signed in; their copy from this device to start with
+  function trStart() {
+    var uid = currentUser ? currentUser.id : "";
+    if (tr.uid === uid) return;
+    tr = trFresh(uid);
+    var kept = uid ? readCache("translations") : null;
+    if (kept && Array.isArray(kept.rows)) tr.rows = kept.rows.map(function (x) { return x && trRow(x.id, x.asked, x.r, x.at); }).filter(Boolean);
+  }
+  function trKeep() {
+    tr.rows = tr.rows.slice(0, TR_MAX);
+    if (tr.uid && currentUser && currentUser.id === tr.uid) saveCache("translations", tr.rows.map(function (x) { return { id: x.id, asked: x.asked, r: x.r, at: x.at }; }));
+  }
+  function trNoTable(err) {
+    var m = String((err && err.message) || "");
+    return !!err && (err.code === "42P01" || err.code === "PGRST205" || /translations.*(does not exist|schema cache)|find the table/i.test(m));
+  }
+  function trLoad() {
+    var me = tr;
+    if (!me.uid || me.loading || Date.now() - me.loadedAt < 30000) return me.loading || Promise.resolve();
+    me.loading = Promise.resolve(supabaseClient.from("translations").select("id, asked, result, used_at").eq("user_id", me.uid).order("used_at", { ascending: false }).limit(TR_MAX)).then(function (res) {
+      me.loading = null;
+      if (me !== tr) return;
+      if (res.error) throw res.error;
+      me.table = true; me.loadedAt = Date.now();
+      var saved = (res.data || []).map(function (x) { return trRow(x.id, x.asked, x.result, x.used_at); }).filter(Boolean);
+      var is = function (a, b) { return a.r.dir === b.r.dir && trKey(a.asked) === trKey(b.asked); };
+      // the ones made here that didn't get to your account yet stay first
+      var mine = me.rows.filter(function (x) { return !x.id && !saved.some(function (y) { return is(x, y); }); });
+      me.rows = mine.concat(saved);
+      if (me.open) me.open = me.rows.filter(function (x) { return x === me.open || (me.open.id ? x.id === me.open.id : is(x, me.open)); })[0] || me.open;
+      mine.forEach(trSave);
+      trKeep();
+      trRender();
+    }).catch(function (err) {
+      me.loading = null;
+      if (me === tr && trNoTable(err)) { me.table = false; trRender(); }
+    });
+    return me.loading;
+  }
+  function trSave(row) {
+    var me = tr;
+    if (!me.uid || !me.table || row.id || row.saving) return;
+    row.saving = true;
+    Promise.resolve(supabaseClient.from("translations").insert({ asked: row.asked, result: row.r }).select("id, used_at").single()).then(function (res) {
+      row.saving = false;
+      if (res.error) throw res.error;
+      row.id = res.data.id; row.at = res.data.used_at || "";
+      if (me !== tr) return;
+      if (!me.rows.some(function (x) { return x === row || x.id === row.id; })) { trDelete(row); return; } // taken off the list meanwhile
+      trKeep();
+    }).catch(function (err) {
+      row.saving = false;
+      if (me === tr && trNoTable(err)) { me.table = false; trRender(); }
+    });
+  }
+  function trDelete(row) { return Promise.resolve(supabaseClient.from("translations").delete().eq("id", row.id).eq("user_id", tr.uid)); }
+  function trRemove(row) {
+    var me = tr, at = me.rows.indexOf(row);
+    if (at === -1) return;
+    me.rows.splice(at, 1);
+    if (me.open === row) trClear(false);
+    trKeep(); trRender();
+    if (row.id) trDelete(row).then(function (res) { if (res && res.error) throw res.error; }).catch(function () { trPutBack(me, [row], at); });
+  }
+  function trRemoveAll() {
+    if (!tr.rows.length || !window.confirm(t("tr_clear_all_confirm"))) return;
+    var me = tr, was = me.rows;
+    me.rows = []; trClear(false); trKeep(); trRender();
+    Promise.resolve(supabaseClient.from("translations").delete().eq("user_id", me.uid)).then(function (res) {
+      if (res && res.error && !trNoTable(res.error)) throw res.error;
+    }).catch(function () { trPutBack(me, was, 0); });
+  }
+  function trPutBack(me, rows, at) {
+    if (me !== tr) return;
+    rows.forEach(function (x, i) { if (me.rows.indexOf(x) === -1) me.rows.splice(at + i, 0, x); });
+    me.msg = t("tr_err_remove");
+    trKeep(); trRender();
+  }
+
+  // ---- translating ----
+  function trGo(dir) {
+    trStart();
+    var me = tr, text = el.trText.value.replace(/\s+/g, " ").trim(), key = trKey(text), wait = key + "|" + (dir || "");
+    if (!me.uid || me.busy === wait) return;
+    if (!/\p{L}/u.test(text)) { me.msg = t("tr_err_text"); trRender(); el.trText.focus(); return; }
+    if (text.length > TR_TEXT_MAX) { me.msg = t("tr_err_long", { n: text.length, max: TR_TEXT_MAX }); trRender(); return; }
+    if (kbdTouch()) el.trText.blur(); // the answer needs the room the keyboard takes
+    // the same text again: the one that's here, first on the list again, without asking
+    var had = me.rows.filter(function (x) { return (trKey(x.asked) === key || trKey(x.r.source) === key) && (!dir || x.r.dir === dir); })[0];
+    me.msg = "";
+    if (had) {
+      me.run++; me.busy = "";
+      me.rows.splice(me.rows.indexOf(had), 1); me.rows.unshift(had);
+      me.open = had;
+      if (had.id) Promise.resolve(supabaseClient.from("translations").update({ asked: had.asked }).eq("id", had.id).eq("user_id", me.uid)).catch(function () {}); // the server dates it
+      trKeep(); trRender(); trSay(had);
+      return;
+    }
+    var run = ++me.run, body = { text: text, lang: currentLang };
+    if (dir) body.dir = dir;
+    me.busy = wait; me.open = null;
+    trRender();
+    trInvoke("translate", body, TR_WAIT_MS).then(function (data) {
+      var row = trRow(null, text, data, new Date().toISOString());
+      if (!row) throw { code: "claude_unreadable" };
+      if (me !== tr) return;
+      me.rows.unshift(row);
+      if (run === me.run) { me.busy = ""; me.open = row; trSay(row); }
+      trKeep(); trSave(row); trRender();
+    }).catch(function (why) {
+      if (me !== tr || run !== me.run) return;
+      me.busy = ""; me.msg = trWhyText(why);
+      if (!why || !why.code) console.warn("[translate]", why);
+      trRender();
+    });
+  }
+  // ⇄ One word: the same one, read in the other language (once, eleven). A
+  // phrase: its translation, back into the first language.
+  function trFlip(row) {
+    var one = !/\s/.test(row.r.source.trim());
+    el.trText.value = one ? row.asked : row.r.main;
+    trGo(row.r.dir === "en-es" ? "es-en" : "en-es");
+  }
+  // Calls a function and gives back its answer, or throws { code, back }.
+  function trInvoke(fn, body, ms) {
+    var timer, slow = new Promise(function (_, no) { timer = setTimeout(function () { no({ code: "claude_timeout" }); }, ms); });
+    var ask = Promise.resolve(supabaseClient.functions.invoke(fn, { body: body })).then(function (res) {
+      if (!res.error) return res.data || {};
+      var ctx = res.error.context, status = ctx && ctx.status;
+      if (typeof status !== "number") throw { code: navigator.onLine === false ? "offline" : "unreachable" }; // the call never got there
+      return (typeof ctx.json === "function" ? Promise.resolve(ctx.json()).catch(function () { return {}; }) : Promise.resolve(ctx.body || {})).then(function (b) {
+        b = b || {};
+        throw { code: typeof b.error === "string" ? b.error : status === 404 ? "not_deployed" : "http_" + status, back: typeof b.back === "string" ? b.back : "", status: status };
+      });
+    }, function () { throw { code: navigator.onLine === false ? "offline" : "unreachable" }; });
+    return Promise.race([ask, slow]).then(function (d) { clearTimeout(timer); return d; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function trWhyText(why) {
+    var c = (why && why.code) || "", back = why && why.back ? new Date(why.back + "T12:00:00Z") : null;
+    if (c === "offline") return t("tr_err_offline");
+    if (c === "daily_limit") return t("tr_err_daily");
+    if (c === "monthly_limit") return back && !isNaN(back.getTime()) ? t("tr_err_month", { date: longDay(back) }) : t("tr_err_month_nodate");
+    if (c === "refused") return t("tr_err_refused");
+    var key = c === "unreachable" ? "tr_err_reach" : c === "not_deployed" || c === "not_configured" || c === "counter_down" ? "tr_err_notready" : c === "claude_timeout" ? "tr_err_slow" : "tr_err_try";
+    return t(key) + (usageRole.can_view_usage && c ? " [" + c + "]" : ""); // the reason, for the owner
+  }
+
+  // ---- adding to the collection ----
+  function trMark(item) { return item.kind + "|" + trKey(item.es); }
+  var trSets = {}; // the texts of each part of the collection, ready to compare
+  function trOwns(item) {
+    var kind = item.kind, list = ownCollection(kind), c = trSets[kind];
+    if (!c || c.list !== list) c = trSets[kind] = { list: list, set: new Set(list.map(function (e) { return (kind === "phrase" ? trBare : norm)(kindText(kind, e.data)); })) };
+    return c.set.has(kind === "verb" ? verbCoverKey(item.es) : kind === "phrase" ? trBare(item.es) : norm(item.es));
+  }
+  function trHas(item) {
+    var m = tr.marks[trMark(item)];
+    return trOwns(item) || (typeof m === "number" && Date.now() - m < 20000); // just added: the collection is reloading
+  }
+  function trAdd(item, row) {
+    var me = tr, k = trMark(item);
+    if (me.marks[k] === "wait" || trHas(item)) return;
+    me.marks[k] = "wait";
+    trRender();
+    me.queue = me.queue.then(function () {
+      if (me !== tr) return null;
+      if (trOwns(item)) return { kind: item.kind, text: item.es, msg: "" }; // it came in meanwhile
+      return trAddNow(item, row);
+    }).catch(function (e) { console.warn("[translate] add", e); return { fail: t("tr_add_error", { es: item.es }) }; }).then(function (out) {
+      if (me !== tr || !out) return;
+      if (out.fail) delete me.marks[k]; else me.marks[k] = Date.now();
+      if (out.fail) trToast(out.fail, t("tr_by_hand"), function () { trByHand(item); });
+      else if (out.msg) trToast(out.msg, t("list_toast_btn"), function () { trSee(out.kind, out.text, out.tab); });
+      trRender();
+      return out.loaded; // the next one starts with this one already in the collection
+    });
+  }
+  // → { kind, text, tab, msg } when it's in the collection, or { fail }
+  function trAddNow(item, row) {
+    var body = { term: item.es, kind: item.kind };
+    // The meaning steers a word's or a phrase's entry. Not a verb's: its
+    // definition is what the English of every form is written from («correr»
+    // is "to run", also when this phrase uses it for moving a car).
+    if (item.kind !== "verb" && item.en) body.definition = item.en;
+    return trInvoke("dle-lookup", body, TR_LOOKUP_WAIT_MS).then(function (data) { return { data: data }; }, function (why) { return { data: {}, why: why }; }).then(function (x) {
+      var d = x.data, made = item.kind === "verb" ? trVerb(item, row, d) : item.kind === "word" ? trWord(item, d) : trPhrase(item, d);
+      if (!made) {
+        var c = x.why ? x.why.code : "";
+        return { fail: c === "offline" || c === "unreachable" ? trWhyText(x.why) : c === "daily_limit" ? t("tr_add_limit", { es: item.es })
+          : t(d.dictionaryDown || d.error === "dictionary_down" ? "tr_add_down" : d.error === "not_found" || (!x.why && !d.found && !d.error) ? "tr_add_notfound" : "tr_add_error", { es: item.es }) };
+      }
+      if (made.patch) return trAddUse(item, made);
+      var ip = { verbs: [], words: [], phrases: [], listName: null, mine: true }, said = "";
+      ip[TR_PARTS[item.kind]].push(made.entry);
+      return runImport(ip, function (m) { said = m; }).then(function (r) {
+        if (!r.ok) return { fail: said || t("tr_add_error", { es: item.es }) };
+        var text = kindText(item.kind, made.entry);
+        return { kind: item.kind, text: text, loaded: r.loaded, msg: t(item.kind === "verb" ? "tr_added_verb" : item.kind === "word" ? "tr_added_word" : "tr_added_phrase", { es: text }) + (made.say ? " " + t(made.say) : "") };
+      });
+    });
+  }
+  // «irse» when you have «ir»: it becomes ir's reflexive use, as in the form
+  function trAddUse(item, made) {
+    return Promise.resolve(supabaseClient.from("verbs").update(made.patch).eq("id", made.base.id)).then(function (res) {
+      if (res.error) return { fail: t("msg_error_guardar", { msg: res.error.message }) };
+      verbGlossPriorityId = made.base.id;
+      return { kind: "verb", text: made.base.data.infinitive, tab: "reflexivo", loaded: loadVerbs(), msg: t("tr_added_use", { es: item.es, base: made.base.data.infinitive }) };
+    });
+  }
+  // The lookup's answer as an entry, the way the forms fill themselves in
+  // (lookupInRae). null when there isn't enough to save.
+  function trVerb(item, row, d) {
+    if (!d.found) return null;
+    var inf = String(d.infinitive || item.es).trim(), type = verbTypeOf(inf), written = d.written !== false;
+    var everyday = (written && d.definition) || item.usual || item.en;
+    var base = reflexivePairBase(item.es);
+    if (base) {
+      var bd = base.data;
+      return { base: base, patch: { reflexive_use: true,
+        reflexive_definition: (bd.reflexive_use && bd.reflexive_definition) || (written && (d.reflexiveDefinition || d.definition)) || item.en,
+        reflexive_example: (bd.reflexive_use && bd.reflexive_example) || d.reflexiveExample || d.example || "" } };
+    }
+    var filled = function (f) { return !!f && Object.keys(f).some(function (k) { var x = f[k]; return x && typeof x === "object" && Object.keys(x).some(function (p) { return x[p]; }); }); };
+    var has = filled(d.forms);
+    if (!type || (!has && d.dictionaryDown)) return null; // no conjugation without the dictionary: a guess would be wrong (pedir → «pedo»)
+    var src = has ? d.forms : regularFormsFor(inf.replace(/se$/i, ""));
+    if (!src) return null;
+    var refl = !!d.reflexive || infinitiveIsReflexive(inf), impersonal = !refl && lookupSaysImpersonal(d, inf);
+    var forms = { gerundio: d.gerundio || src.gerundio || "", participio: d.participio || src.participio || "" };
+    if (impersonal) forms.impersonal = {};
+    TENSES.concat(SUBJ_TENSES).forEach(function (tn) {
+      var from = src[tn.key] || {}, to = forms[tn.key] = {};
+      if (impersonal) forms.impersonal[tn.key] = from.el || "";
+      PERSONS.forEach(function (p) { to[p.key] = impersonal || !from[p.key] ? "" : refl ? REFLEXIVE_PRONOUNS[p.key] + " " + from[p.key] : from[p.key]; });
+    });
+    var commands = src.imperativo || {};
+    if (!impersonal && IMPERATIVE_PERSONS.some(function (p) { return commands[p.key]; })) {
+      forms.imperativo = {};
+      IMPERATIVE_PERSONS.forEach(function (p) { var c = commands[p.key] || ""; forms.imperativo[p.key] = c && refl ? reflexiveImperative(p.key, c) : c; });
+    }
+    var dative = !!d.gustarLike, use = !!d.reflexiveUse && !refl, example = String(d.example || "").trim(), seExample = use ? String(d.reflexiveExample || "").trim() : "";
+    // a verb used here for something else keeps this phrase as a second
+    // example (not a dative one: there " / " means something)
+    var here = item.usual && row ? trSpanish(row.r) : "", plus = function (ex) { return !here || here.length > 120 || trBare(ex).indexOf(trBare(here)) !== -1 ? ex : ex ? ex + " / " + here : here; };
+    if (use && infinitiveIsReflexive(item.es)) seExample = plus(seExample); else if (!dative) example = plus(example);
+    return { say: has ? "" : "rae_lookup_regular_forms", entry: {
+      infinitive: inf, definition: everyday, type: type,
+      irregularity: verbIrregularities({ infinitive: inf, reflexive: refl, forms: forms, irregularity: "regular" }).join(", "),
+      pattern: "", notes: d.notes || "", example: example,
+      transitivity: IMPORT_VALID_TRANSITIVITY.indexOf(d.transitivity) !== -1 ? d.transitivity : "transitivo",
+      preposicion: d.preposicion || "", reflexive: refl, auxiliar: false, gustar_like: dative, also_personal_use: dative,
+      personal_definition: dative ? d.personalDefinition || "" : "", personal_example: dative ? d.personalExample || "" : "",
+      reflexive_use: use, reflexive_definition: use ? d.reflexiveDefinition || "" : "", reflexive_example: seExample,
+      main_use: d.mainUse === "reflexivo" && use ? "reflexivo" : d.mainUse === "dativo" && dative ? "dativo" : d.mainUse === "estandar" && (use || dative) ? "estandar" : "",
+      forms: forms
+    } };
+  }
+  function trWord(item, d) {
+    if (!d.found) return null;
+    var written = d.written !== false;
+    var w = validateImportWord({ word: (d.respelled && d.word) || item.es, definition: (written && d.definition) || item.en || d.definition,
+      part_of_speech: d.pos, gender: d.gender || "", register: d.register || "neutro", notes: d.notes || "", example: d.example || "" }, 0, []);
+    return w && { entry: w, say: w.example ? "" : "tr_added_bare" };
+  }
+  // A phrase can always be kept: the translation is what it means. The lookup
+  // adds the example and the rest, when it answers.
+  function trPhrase(item, d) {
+    var p = validateImportPhrase({ phrase: item.es, definition: item.en || d.definition,
+      function: d.function || (/\?\s*$/.test(item.es) ? "pregunta" : "otro"), register: d.register || "neutro",
+      idiomatic: !!d.idiomatic, literal: d.literal || "", notes: d.notes || "", example: d.example || "" }, 0, []);
+    return p && { entry: p, say: p.example ? "" : "tr_added_bare" };
+  }
+  // «Ver»: the item in Colección (it can take a moment to load)
+  function trSee(kind, text, tab) {
+    closeTranslator();
+    setMainTab(TR_PARTS[kind]);
+    var tries = 0;
+    (function go() {
+      var e = selectByText(kind, text);
+      if (e && tab && kind === "verb") { detailGustarTab = tab; selectVerb(e.id); }
+      if (!e && ++tries < 15) setTimeout(go, 300);
+    })();
+  }
+  // The + menu's form with what we know, when it couldn't be filled in
+  function trByHand(item) {
+    closeTranslator();
+    quickAdd(TR_PARTS[item.kind]);
+    var f = item.kind === "verb" ? [el.fInfinitive, el.fDefinition, item.usual || item.en] : item.kind === "word" ? [el.wfWord, el.wfDefinition, item.en] : [el.pfPhrase, el.pfDefinition, item.en];
+    f[0].value = item.es; f[1].value = f[2];
+    f[0].dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  // ---- the sheet ----
+  function openTranslator() {
+    if (!currentUser) return;
+    closeQuickAdd();
+    closeAcctMenu();
+    trStart();
+    if (tr.open) trClear(false); // the last one is on the list
+    tr.msg = "";
+    el.trOverlay.hidden = false;
+    trRender();
+    var card = el.trOverlay.querySelector(".tr-card");
+    if (card) card.scrollTop = 0;
+    try { el.trText.focus({ preventScroll: true }); if (el.trText.value) el.trText.select(); } catch (e) {}
+    trLoad();
+  }
+  function closeTranslator() {
+    if (el.trOverlay.hidden) return;
+    el.trOverlay.hidden = true;
+    el.trToast.hidden = true;
+    try { el.trText.blur(); } catch (e) {}
+    var card = el.trOverlay.querySelector(".tr-card");
+    if (card) { card.style.transform = ""; card.style.transition = ""; }
+  }
+  // the box and the answer empty again
+  function trClear(focus) {
+    tr.open = null; tr.msg = ""; tr.busy = ""; tr.run++;
+    el.trText.value = "";
+    trRender();
+    if (focus) el.trText.focus();
+  }
+  function trOpenRow(row) {
+    tr.run++; tr.busy = ""; tr.msg = ""; tr.open = row;
+    el.trText.value = row.asked;
+    if (kbdTouch()) el.trText.blur(); // an iPhone keeps the keyboard up otherwise
+    trRender();
+    var card = el.trOverlay.querySelector(".tr-card");
+    if (card) card.scrollTop = 0;
+  }
+  function trToast(msg, btn, go) {
+    el.trToastText.textContent = msg;
+    el.trToastBtn.textContent = btn;
+    el.trToastBtn.onclick = function () { el.trToast.hidden = true; go(); };
+    el.trToast.hidden = false;
+    clearTimeout(trToastTimer);
+    trToastTimer = setTimeout(function () { el.trToast.hidden = true; }, 8000);
+  }
+  var trToastTimer = 0;
+  function trSay(row) { el.trLive.textContent = row.r.main; el.trLive.lang = row.r.dir === "en-es" ? "es" : "en"; } // for screen readers
+  function trNode(tag, cls, text, lang) { var n = progEl(tag, cls, text); if (lang) n.lang = lang; if (tag === "button") n.type = "button"; return n; }
+  function trIconBtn(cls, icon, label, go) {
+    var b = trNode("button", cls);
+    b.innerHTML = TR_ICONS[icon];
+    b.setAttribute("aria-label", label);
+    b.title = label;
+    b.addEventListener("click", go);
+    return b;
+  }
+  // the box grows with what's written, up to five lines or so
+  function trFit() {
+    var x = el.trText;
+    if (!x.style || el.trOverlay.hidden) return;
+    x.style.height = "auto";
+    x.style.height = Math.min(x.scrollHeight, 140) + "px";
+  }
+  function trShown() { // what's in the box is what the answer below is about
+    var row = tr.open, typed = trKey(el.trText.value);
+    return !!row && (typed === trKey(row.asked) || typed === trKey(row.r.source));
+  }
+  function trRenderBox() { // all that changes while you type
+    if (el.trOverlay.hidden) return;
+    var row = tr.open, same = trShown();
+    trFit();
+    // an arrow while there's something new to translate, × once it's done
+    el.trGo.hidden = same; el.trClear.hidden = !same;
+    el.trGo.classList.toggle("is-busy", !!tr.busy);
+    el.trHint.hidden = !!row || !!tr.msg || !!tr.busy;
+    el.trMsg.textContent = tr.busy ? t("tr_busy") : tr.msg;
+    el.trMsg.classList.toggle("is-busy", !!tr.busy);
+    el.trRes.hidden = !row;
+    el.trRes.classList.toggle("is-old", !!row && !same);
+  }
+  function trRender() {
+    if (el.trOverlay.hidden) return;
+    trStart();
+    trRenderBox();
+    var row = tr.open;
+    el.trRes.textContent = "";
+    if (row) trRenderResult(row);
+    var rest = tr.rows.filter(function (x) { return x !== row; });
+    el.trClearAll.hidden = !tr.rows.length;
+    el.trRows.textContent = "";
+    el.trRows.hidden = !rest.length;
+    rest.forEach(function (x) { el.trRows.appendChild(trRenderRow(x)); });
+    el.trRecentHead.hidden = !rest.length;
+    el.trFoot.textContent = tr.rows.length ? t(tr.table ? "tr_kept" : "tr_kept_here") : t("tr_empty") + " ";
+    if (!tr.rows.length) { // said here the first time, before anything is sent
+      var more = trNode("a", null, t("tr_privacy"));
+      more.href = "./privacy.html"; more.target = "_blank"; more.rel = "noopener";
+      el.trFoot.appendChild(more);
+    }
+  }
+  function trRenderResult(row) {
+    var r = row.r, toEs = r.dir === "en-es", big = "tr-big" + (r.main.length > 80 ? " is-long" : ""), box = el.trRes, msg = trNode("p", "form-msg tr-tts-msg");
+    var head = trNode("div", "tr-lab");
+    head.appendChild(trNode("span", null, t(toEs ? "tr_en_es" : "tr_es_en")));
+    head.appendChild(trIconBtn("tr-flip", "flip", t("tr_flip"), function () { trFlip(row); }));
+    box.appendChild(head);
+    var speak = trIconBtn("detail-speak-btn tr-speak", "speak", t(quietMode ? "tts_muted_aria" : "tts_play_aria"), function () { playTts(trSpanish(r), speak, msg); });
+    speak.addEventListener("animationend", function () { speak.classList.remove("quiet-nudge"); });
+    // the speaker always says the Spanish, so it sits next to it
+    var es = trNode("div", "tr-main");
+    es.appendChild(trNode("div", toEs ? big : "tr-from", trSpanish(r), "es"));
+    es.appendChild(speak);
+    box.appendChild(es);
+    if (!toEs) box.appendChild(trNode("div", big, r.main, "en"));
+    if (r.others.length) {
+      var alts = trNode("div", "tr-alts");
+      r.others.forEach(function (o) {
+        var a = trNode("div", "tr-alt"), x;
+        if (toEs) { x = trNode("button", "tr-alt-es", o.text, "es"); x.setAttribute("aria-label", o.text + ". " + t("tts_play_aria")); x.addEventListener("click", function () { playTts(o.text, x, msg); }); }
+        else x = trNode("span", null, o.text, "en");
+        a.appendChild(x);
+        if (o.when) a.appendChild(trNode("span", "tr-when", " · " + o.when));
+        alts.appendChild(a);
+      });
+      box.appendChild(alts);
+    }
+    box.appendChild(msg);
+    if (r.note) box.appendChild(trNode("div", "tr-note", r.note));
+    if (r.items.length) {
+      box.appendChild(trNode("div", "tr-addl", t("tr_add_head")));
+      var chips = trNode("div", "tr-chips");
+      r.items.forEach(function (i) { chips.appendChild(trRenderChip(i, row)); });
+      box.appendChild(chips);
+    }
+    var off = trNode("button", "tr-link tr-remove", t("tr_remove"));
+    off.addEventListener("click", function () { trRemove(row); });
+    box.appendChild(off);
+  }
+  function trRenderChip(item, row) {
+    var whole = item.kind === "phrase" && trBare(item.es) === trBare(trSpanish(row.r)), wait = tr.marks[trMark(item)] === "wait", have = !wait && trHas(item);
+    var b = trNode("button", "tr-chip" + (have ? " is-ok" : wait ? " is-wait" : ""), null, whole ? "" : "es");
+    b.innerHTML = have ? TR_ICONS.check : wait ? "" : TR_ICONS.plus;
+    b.appendChild(trNode("span", null, wait ? t("tr_adding") : whole ? t("tr_whole") : item.es, wait ? currentLang : ""));
+    b.setAttribute("aria-label", (whole ? t("tr_whole") + ". " : "") + t(have ? "tr_have_aria" : "tr_add_aria", { es: item.es }));
+    b.title = item.en;
+    if (wait) b.disabled = true;
+    b.addEventListener("click", function () { if (have) trSee(item.kind, trSaved(item), item.kind === "verb" && infinitiveIsReflexive(item.es) ? "reflexivo" : ""); else trAdd(item, row); });
+    return b;
+  }
+  // the text it has in the collection: «irse» can be the reflexive use of
+  // «ir», and a phrase can be there with other marks
+  function trSaved(item) {
+    if (item.kind === "phrase") { var p = ownPhrases.filter(function (e) { return trBare(e.data.phrase) === trBare(item.es); })[0]; return p ? p.data.phrase : item.es; }
+    if (item.kind === "verb" && !ownVerbs.some(function (v) { return norm(v.data.infinitive) === norm(item.es); })) { var b = reflexivePairBase(item.es); if (b) return b.data.infinitive; }
+    return item.es;
+  }
+  function trRenderRow(row) {
+    var r = row.r, li = trNode("div", "tr-row"), open = trNode("button", "tr-row-t");
+    open.appendChild(trNode("span", "tr-row-es", trSpanish(r), "es"));
+    open.appendChild(trNode("span", "tr-row-en", trEnglish(r), "en"));
+    open.addEventListener("click", function () { trOpenRow(row); });
+    li.appendChild(open);
+    // + adds the whole thing; one that's too long for a card is only opened
+    var item = r.items[0];
+    if (item && trBare(item.es) === trBare(trSpanish(r))) {
+      if (tr.marks[trMark(item)] === "wait") li.appendChild(trNode("span", "tr-wait", t("tr_adding")));
+      else if (trHas(item)) { var ok = trNode("span", "tr-plus is-ok"); ok.innerHTML = TR_ICONS.check; ok.setAttribute("role", "img"); ok.setAttribute("aria-label", t("tr_have_aria", { es: item.es })); li.appendChild(ok); }
+      else li.appendChild(trIconBtn("tr-plus", "plus", t("tr_add_aria", { es: item.es }), function () { trAdd(item, row); }));
+    }
+    return li;
+  }
+  function trSignOut() {
+    try { if (tr.uid) localStorage.removeItem(CACHE_PREFIX + "translations-" + tr.uid); } catch (e) {}
+    el.trOverlay.hidden = true;
+    el.trToast.hidden = true;
+    if (el.trText.value) el.trText.value = "";
+    tr = trFresh("");
+  }
+  window.voseaTr = { state: function () { return tr; }, verb: trVerb, word: trWord, phrase: trPhrase, load: function () { tr.loadedAt = 0; return trLoad(); } }; // tests
 
   // The quick-add "+": a small menu like the account one.
   function closeQuickAdd() {
@@ -23107,6 +23758,7 @@
     var field = kind === "verb" ? "infinitive" : kind === "word" ? "word" : "phrase";
     var merged = sortByText(ownCollection(kind).concat(borrowedFor(kind)), field);
     if (kind === "verb") allVerbs = merged; else if (kind === "word") allWords = merged; else allPhrases = merged;
+    trRender(); // its ✓ say what's already here
   }
   function selectedOf(kind) { return kind === "verb" ? selectedId : kind === "word" ? selectedWordId : selectedPhraseId; }
   function selectOf(kind, id) { if (kind === "verb") selectVerb(id); else if (kind === "word") selectWord(id); else selectPhrase(id); }
@@ -25548,24 +26200,30 @@
     // Fetch the account's CURRENT verbs/words fresh (rather than trusting
     // whatever allVerbs/allWords happen to hold in memory) so the
     // already-exists check is accurate even if this tab hasn't been
-    // reloaded recently.
-    return Promise.all([
+    // reloaded recently. The translator adds one thing at a time (ip.mine):
+    // it goes by what's in memory, instead of downloading the collection
+    // for each (2026-12-24).
+    return (ip.mine ? Promise.resolve(null) : Promise.all([
       supabaseClient.from("verbs").select("*"),
       supabaseClient.from("words").select("*"),
       supabaseClient.from("phrases").select("*")
-    ]).then(function (fetchResults) {
-      var vFetch = fetchResults[0], wFetch = fetchResults[1], pFetch = fetchResults[2];
-      if (vFetch.error || wFetch.error || pFetch.error) {
-        var ferr = vFetch.error || wFetch.error || pFetch.error;
-        say(t("msg_error_importar", { msg: ferr.message }));
-        return { ok: false };
+    ])).then(function (fetchResults) {
+      var haveV = ownVerbs.map(function (v) { return { id: v.id, data: Object.assign({}, v.data) }; }), haveW = ownWords, haveP = ownPhrases;
+      if (fetchResults) {
+        var vFetch = fetchResults[0], wFetch = fetchResults[1], pFetch = fetchResults[2];
+        if (vFetch.error || wFetch.error || pFetch.error) {
+          var ferr = vFetch.error || wFetch.error || pFetch.error;
+          say(t("msg_error_importar", { msg: ferr.message }));
+          return { ok: false };
+        }
+        haveV = (vFetch.data || []).map(rowToVerb); haveW = (wFetch.data || []).map(rowToWord); haveP = (pFetch.data || []).map(rowToPhrase);
       }
       var existingInf = {}, existingId = {};
-      (vFetch.data || []).map(rowToVerb).forEach(function (v) { existingInf[norm(v.data.infinitive || "")] = v.data; existingId[norm(v.data.infinitive || "")] = v.id; });
+      haveV.forEach(function (v) { existingInf[norm(v.data.infinitive || "")] = v.data; existingId[norm(v.data.infinitive || "")] = v.id; });
       var existingWordMap = {};
-      (wFetch.data || []).map(rowToWord).forEach(function (w) { existingWordMap[norm(w.data.word || "")] = w.data; });
+      haveW.forEach(function (w) { existingWordMap[norm(w.data.word || "")] = w.data; });
       var existingPhraseMap = {};
-      (pFetch.data || []).map(rowToPhrase).forEach(function (p) { existingPhraseMap[norm(p.data.phrase || "")] = p.data; });
+      haveP.forEach(function (p) { existingPhraseMap[norm(p.data.phrase || "")] = p.data; });
 
       var toInsertV = [], alreadyHaveV = [], reflPatches = [];
       // (2026-11-10) «irse» next to an «ir» (yours or in this file) becomes
@@ -25656,9 +26314,10 @@
           say(t("msg_error_importar", { msg: err.message }));
           return { ok: false };
         }
-        if (toInsertV.length || reflPatches.length) loadVerbs();
-        if (toInsertW.length) loadWords();
-        if (toInsertP.length) loadPhrases();
+        var loads = [];
+        if (toInsertV.length || reflPatches.length) loads.push(loadVerbs());
+        if (toInsertW.length) loads.push(loadWords());
+        if (toInsertP.length) loads.push(loadPhrases());
 
         var insertedVerbData = (vRes.data || []).map(rowToVerb).map(function (x) { return x.data; });
         var insertedWordData = (wRes.data || []).map(rowToWord).map(function (x) { return x.data; });
@@ -25671,7 +26330,7 @@
 
         if (!ip.listName) {
           say(summaryMsg);
-          return { ok: true, msg: summaryMsg };
+          return { ok: true, msg: summaryMsg, loaded: Promise.all(loads) };
         }
 
         var allVerbSnapshots = insertedVerbData.concat(alreadyHaveV);
@@ -25757,7 +26416,7 @@
   var authMode = "login";
   // the date at the top of privacy.html: saved with each new account, to
   // know which version was accepted (2026-12-24)
-  var TERMS_DATE = "2026-12-24";
+  var TERMS_DATE = "2026-12-25";
 
   // "login", "signup" or "new" (choosing a new password, 2026-12-24)
   function setAuthMode(mode) {
@@ -25889,6 +26548,7 @@
       contentReady = {};
       if (el.welcomeOverlay) el.welcomeOverlay.hidden = true;
       if (el.qaMenu) closeQuickAdd();
+      trSignOut();
       allVerbs = [];
       ownVerbs = []; ownWords = []; ownPhrases = [];
       borrowedCache = {}; borrowedSrc = {}; itemProgress = {};
@@ -26189,6 +26849,21 @@
   el.welcomeAlt.addEventListener("click", closeWelcome);
   el.welcomeSkip.addEventListener("click", closeWelcome);
   el.welcomeOverlay.addEventListener("click", function (evt) { if (evt.target === el.welcomeOverlay) closeWelcome(); });
+  // Traductor (2026-12-24). The button is hidden in index.html until here,
+  // so an older app.js never shows one that does nothing.
+  el.trTrigger.addEventListener("click", openTranslator);
+  el.trWrap.hidden = false;
+  el.trClose.addEventListener("click", closeTranslator);
+  el.trOverlay.addEventListener("click", function (e) { if (e.target === el.trOverlay) closeTranslator(); });
+  el.trGo.addEventListener("click", function () { trGo(); });
+  el.trClear.addEventListener("click", function () { trClear(true); });
+  el.trClearAll.addEventListener("click", trRemoveAll);
+  el.trText.addEventListener("input", function () { tr.msg = ""; trRenderBox(); });
+  el.trText.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+    e.preventDefault(); // the keyboard's "go"
+    trGo();
+  });
   el.qaTrigger.addEventListener("click", toggleQuickAdd);
   el.qaVerb.addEventListener("click", function () { quickAdd("verbs"); });
   el.qaWord.addEventListener("click", function () { quickAdd("words"); });
@@ -26914,6 +27589,8 @@
     if (document.querySelector(".modal-overlay:not([hidden]):not(.deck-overlay)")) return;
     itemSheetClose();
   });
+  // after the one above, so with an item open behind it only the translator closes
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !el.trOverlay.hidden) closeTranslator(); });
   // swipe down on the card's top row (or anywhere, when it's scrolled to the
   // top) to close it — phones only
   function itemSheetSwipe(c, handle) {

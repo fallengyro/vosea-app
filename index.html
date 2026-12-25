@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- must match VOSEA_BUILD in app.js (and sw.js CACHE_NAME): see app.js "out of step" -->
-<meta name="vosea-build" content="259">
+<meta name="vosea-build" content="260">
 <title>voseá</title>
 
 <!-- PWA: manifest + icons -->
@@ -118,6 +118,13 @@
          instead of three loose controls. Email/Configuración/Cerrar
          sesión all live inside the dropdown now. -->
     <div class="masthead-actions">
+    <!-- Traductor (2026-12-24): one tap from any tab. app.js shows the
+         button; the sheet it opens is #tr-overlay. -->
+    <div class="tr-wrap" id="tr-wrap" hidden>
+      <button type="button" class="acct-trigger tr-trigger" id="tr-trigger" aria-haspopup="dialog" data-i18n-aria-label="tr_open_aria" aria-label="Abrir el traductor">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><text x="6.4" y="18.6" font-weight="700" font-size="15" fill="currentColor">A</text><text x="17.6" y="26" font-weight="700" font-size="15" fill="currentColor">ñ</text></svg>
+      </button>
+    </div>
     <!-- Quick-add "+" (2026-10-12, the new flow stage 3): capture the moment
          you hear something, from any tab. See app.js's quick-add section. -->
     <div class="qa-wrap">
@@ -858,6 +865,33 @@
       </div>
     </section>
   </section>
+
+  <!-- Traductor (2026-12-24): the sheet of the header's A/ñ button. app.js
+       fills in the answer and the list. -->
+  <div class="modal-overlay tr-overlay" id="tr-overlay" hidden>
+  <div class="modal-card tr-card" role="dialog" aria-modal="true" aria-labelledby="tr-title">
+    <span class="deck-grab" aria-hidden="true"></span>
+    <div class="deck-head">
+      <h2 id="tr-title" data-i18n="tr_title">Traductor</h2>
+      <button type="button" class="modal-x" id="tr-close" data-i18n-aria-label="close" aria-label="Cerrar">×</button>
+    </div>
+    <div class="tr-field">
+      <textarea id="tr-text" rows="1" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="tr_ph" placeholder="¿Cómo se dice…?" data-i18n-aria-label="tr_field_aria" aria-label="Palabra o frase para traducir"></textarea>
+      <button type="button" class="tr-go" id="tr-go" data-i18n-aria-label="tr_go" aria-label="Traducir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="tr-go tr-x" id="tr-clear" data-i18n-aria-label="tr_clear" aria-label="Borrar lo escrito" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    </div>
+    <p class="tr-hint" id="tr-hint" data-i18n="tr_hint">Escribí en inglés o en castellano: se da cuenta solo.</p>
+    <p class="form-msg tr-msg" id="tr-msg" role="status"></p>
+    <span class="tr-live" id="tr-live" aria-live="polite"></span>
+    <div class="tr-res" id="tr-res" hidden></div>
+    <div class="tr-recent-head" id="tr-recent-head" hidden>
+      <span class="tr-lab" data-i18n="tr_recent">Últimas traducciones</span>
+      <button type="button" class="tr-link" id="tr-clear-all" data-i18n="tr_clear_all">Borrar todo</button>
+    </div>
+    <div class="tr-rows" id="tr-rows" hidden></div>
+    <p class="tr-foot" id="tr-foot"></p>
+  </div>
+  </div>
 
   <!-- Armar el mazo (2026-10-11): the old Tarjetas tab, now a sheet opened
        from wherever you are (Colección's bar, Hoy, Jugar). Same setup as
@@ -1869,6 +1903,11 @@
 <div class="quiet-toast" id="pack-toast" role="status" aria-live="polite" hidden>
   <span id="pack-toast-text"></span>
   <button type="button" class="quiet-toast-btn" id="pack-toast-btn" data-i18n="pack_toast_btn">Ver la lista</button>
+</div>
+
+<div class="quiet-toast tr-toast" id="tr-toast" role="status" aria-live="polite" hidden>
+  <span id="tr-toast-text"></span>
+  <button type="button" class="quiet-toast-btn" id="tr-toast-btn" data-i18n="list_toast_btn">Ver</button>
 </div>
 
 <div class="quiet-toast" id="quiet-toast" role="status" aria-live="polite" hidden>
