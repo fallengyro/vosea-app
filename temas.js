@@ -16,6 +16,13 @@
 // 2026-12-13: «Prefijos» added (A2; des-, re-, in-/im-/i-/ir-, pre-, sobre-, sub-,
 // ex-, anti-, auto-, con-/co-, and the porteño re / requete / recontra; the gap is
 // the prefix only; source /home/claude/pf/prefijos.json).
+// 2026-12-25: seven Temas for what was missing between A1 and B1: «¿Cómo es?»
+// (adjectives), «Ir y venir, llevar y traer», «Abierto, cerrado, roto»
+// (participles), «¿Vamos? Dale» (suggesting and replying), «Contar una anécdota»
+// (the three past tenses together), «Se me cayó» and «Sin embargo, encima,
+// igual»; and new parts in eight Temas that were here. A part or a sentence added
+// to an existing Tema carries "set": 2: the premium recordings of the first set
+// keep their key, and the new ones are a set of their own (temaUnit in app.js).
 window.VOSEA_TEMAS = [
  {
   "id": "presentarse",
@@ -3600,12 +3607,12 @@ window.VOSEA_TEMAS = [
    "en": "Mucho, poco, nada"
   },
   "desc": {
-   "es": "Cuánto hay: muy, mucho, poco, algo, nada, nadie.",
-   "en": "How much there is: very, a lot, a little, something, nothing, nobody."
+   "es": "Cuánto hay: muy, mucho, poco, nada; un kilo de, otro, cada, todos.",
+   "en": "How much there is: very, a lot, a little, nothing; a kilo of, another, each, all."
   },
   "intro": {
-   "es": "Muy va con adjetivos y adverbios (muy lindo, muy tarde); mucho va con sustantivos y verbos (mucha gente, trabaja mucho). Mucho, poco y demasiado cambian con el sustantivo: muchas veces, poca plata. Si nada, nadie o nunca van después del verbo, adelante va no: «No veo nada», pero «Nadie vino».",
-   "en": "Muy goes with adjectives and adverbs (muy lindo, muy tarde); mucho goes with nouns and verbs (mucha gente, trabaja mucho). Mucho, poco, and demasiado agree with the noun: muchas veces, poca plata. When nada, nadie, or nunca come after the verb, you add no in front: “No veo nada,” but “Nadie vino.”"
+   "es": "Muy va con adjetivos y adverbios (muy lindo, muy tarde); mucho va con sustantivos y verbos (mucha gente, trabaja mucho). Mucho, poco y demasiado cambian con el sustantivo: muchas veces, poca plata. Si nada, nadie o nunca van después del verbo, adelante va no: «No veo nada», pero «Nadie vino». Las medidas van con de («medio kilo de tomates»), y otro va solo, sin «un» («otro café»).",
+   "en": "Muy goes with adjectives and adverbs (muy lindo, muy tarde); mucho goes with nouns and verbs (mucha gente, trabaja mucho). Mucho, poco, and demasiado agree with the noun: muchas veces, poca plata. When nada, nadie, or nunca come after the verb, you add no in front: “No veo nada,” but “Nadie vino.” Amounts take de (“medio kilo de tomates”), and otro stands alone, without “un” (“otro café”)."
   },
   "tag": {
    "es": "cantidades",
@@ -3643,6 +3650,22 @@ window.VOSEA_TEMAS = [
      "es": "nunca, jamás",
      "en": "never"
     }
+   },
+   {
+    "key": "medidas",
+    "label": {
+     "es": "un kilo de, media docena de",
+     "en": "a kilo of, half a dozen"
+    },
+    "set": 2
+   },
+   {
+    "key": "otro",
+    "label": {
+     "es": "otro, cada, mismo, todo",
+     "en": "another, each, same, all"
+    },
+    "set": 2
    }
   ],
   "lesson": [
@@ -3661,6 +3684,14 @@ window.VOSEA_TEMAS = [
    {
     "f": "nunca + verbo · no + verbo + nunca · jamás, más fuerte",
     "ex": "[Nunca] como carne. No voy [nunca]."
+   },
+   {
+    "f": "un kilo de · medio kilo de · cien gramos de · una docena de · una botella de · un par de",
+    "ex": "[Medio kilo de] tomates y [una docena de] huevos, por favor."
+   },
+   {
+    "f": "otro, sin «un» · cada + singular · el mismo · todos los… · varios · cualquier",
+    "ex": "¿Querés [otro] café? [Cada] piso tiene dos departamentos."
    }
   ],
   "items": [
@@ -4027,6 +4058,214 @@ window.VOSEA_TEMAS = [
     "es": "Mi vecino no saluda [nunca].",
     "en": "My neighbor never says hello.",
     "p": "no… nunca"
+   },
+   {
+    "id": "cu53",
+    "part": "medidas",
+    "es": "[Un kilo de] papas, por favor.",
+    "en": "A kilo of potatoes, please.",
+    "p": "un kilo de",
+    "set": 2
+   },
+   {
+    "id": "cu54",
+    "part": "medidas",
+    "es": "¿Me da [medio kilo de] tomates?",
+    "en": "Can I have half a kilo of tomatoes?",
+    "p": "medio kilo de · sin «un»",
+    "set": 2
+   },
+   {
+    "id": "cu55",
+    "part": "medidas",
+    "es": "Quiero [cien gramos de] jamón.",
+    "en": "I'd like a hundred grams of ham.",
+    "p": "cien gramos de",
+    "set": 2
+   },
+   {
+    "id": "cu56",
+    "part": "medidas",
+    "es": "[Media docena de] huevos, por favor.",
+    "en": "Half a dozen eggs, please.",
+    "p": "media docena de = seis",
+    "set": 2
+   },
+   {
+    "id": "cu57",
+    "part": "medidas",
+    "es": "¿Pedimos [una docena de] empanadas?",
+    "en": "Should we order a dozen empanadas?",
+    "p": "una docena de = doce",
+    "set": 2
+   },
+   {
+    "id": "cu58",
+    "part": "medidas",
+    "es": "Compro [una botella de] vino y voy.",
+    "en": "I'll buy a bottle of wine and head over.",
+    "p": "una botella de",
+    "set": 2
+   },
+   {
+    "id": "cu59",
+    "part": "medidas",
+    "es": "Necesito [un paquete de] fideos.",
+    "en": "I need a package of pasta.",
+    "p": "un paquete de",
+    "set": 2
+   },
+   {
+    "id": "cu60",
+    "part": "medidas",
+    "es": "¿Querés [un vaso de] agua?",
+    "en": "Do you want a glass of water?",
+    "p": "un vaso de",
+    "set": 2
+   },
+   {
+    "id": "cu61",
+    "part": "medidas",
+    "es": "A la tarde tomo [una taza de] té.",
+    "en": "In the afternoon I have a cup of tea.",
+    "p": "una taza de",
+    "set": 2
+   },
+   {
+    "id": "cu62",
+    "part": "medidas",
+    "es": "¿Me cortás [una porción de] torta?",
+    "en": "Can you cut me a slice of cake?",
+    "p": "una porción de",
+    "set": 2
+   },
+   {
+    "id": "cu63",
+    "part": "medidas",
+    "es": "Con [un litro de] leche alcanza.",
+    "en": "One liter of milk is enough.",
+    "p": "un litro de · alcanza = es suficiente",
+    "set": 2
+   },
+   {
+    "id": "cu64",
+    "part": "medidas",
+    "es": "Faltan [un par de] sillas.",
+    "en": "We're short a couple of chairs.",
+    "p": "un par de = dos, más o menos",
+    "set": 2
+   },
+   {
+    "id": "cu65",
+    "part": "medidas",
+    "es": "[Un cuarto de] helado, por favor: chocolate y limón.",
+    "en": "A quarter kilo of ice cream, please: chocolate and lemon.",
+    "p": "un cuarto de (kilo de) · en la heladería",
+    "set": 2
+   },
+   {
+    "id": "cu66",
+    "part": "otro",
+    "es": "¿Querés [otro] café?",
+    "en": "Do you want another coffee?",
+    "p": "otro, sin «un»",
+    "set": 2
+   },
+   {
+    "id": "cu67",
+    "part": "otro",
+    "es": "Necesito [otra] almohada.",
+    "en": "I need another pillow.",
+    "p": "otra, sin «una»",
+    "set": 2
+   },
+   {
+    "id": "cu68",
+    "part": "otro",
+    "es": "Los [otros] chicos están en el patio.",
+    "en": "The other kids are on the patio.",
+    "p": "los otros",
+    "set": 2
+   },
+   {
+    "id": "cu69",
+    "part": "otro",
+    "es": "[Cada] piso tiene dos departamentos.",
+    "en": "Each floor has two apartments.",
+    "p": "cada + singular · no cambia",
+    "set": 2
+   },
+   {
+    "id": "cu70",
+    "part": "otro",
+    "es": "Pago el alquiler [cada] mes.",
+    "en": "I pay the rent every month.",
+    "p": "cada mes · también: todos los meses",
+    "set": 2
+   },
+   {
+    "id": "cu71",
+    "part": "otro",
+    "es": "Somos del [mismo] barrio.",
+    "en": "We're from the same neighborhood.",
+    "p": "el mismo · masculino",
+    "set": 2
+   },
+   {
+    "id": "cu72",
+    "part": "otro",
+    "es": "Siempre pedimos la [misma] pizza.",
+    "en": "We always order the same pizza.",
+    "p": "la misma · femenino",
+    "set": 2
+   },
+   {
+    "id": "cu73",
+    "part": "otro",
+    "es": "[Todos] mis amigos viven lejos.",
+    "en": "All my friends live far away.",
+    "p": "todos mis, todos los…",
+    "set": 2
+   },
+   {
+    "id": "cu74",
+    "part": "otro",
+    "es": "Trabajo [todo] el día.",
+    "en": "I work all day.",
+    "p": "todo el día = el día entero",
+    "set": 2
+   },
+   {
+    "id": "cu75",
+    "part": "otro",
+    "es": "Voy al gimnasio [todos] los días.",
+    "en": "I go to the gym every day.",
+    "p": "todos los días = cada día",
+    "set": 2
+   },
+   {
+    "id": "cu76",
+    "part": "otro",
+    "es": "Tengo [varias] ideas.",
+    "en": "I have several ideas.",
+    "p": "varios, varias = más de dos",
+    "set": 2
+   },
+   {
+    "id": "cu77",
+    "part": "otro",
+    "es": "[Cualquier] colectivo va al centro.",
+    "en": "Any bus goes downtown.",
+    "p": "cualquier + sustantivo",
+    "set": 2
+   },
+   {
+    "id": "cu78",
+    "part": "otro",
+    "es": "Hay [otros] dos bares en la cuadra.",
+    "en": "There are two other bars on the block.",
+    "p": "otros dos, en ese orden",
+    "set": 2
    }
   ]
  },
@@ -4468,8 +4707,8 @@ window.VOSEA_TEMAS = [
    "en": "Your routine: I get up, I shower, first, then."
   },
   "intro": {
-   "es": "Muchos verbos de la rutina llevan un pronombre que vuelve a la misma persona: me levanto, te duchás, se acuesta. Sin el pronombre, la acción va a otra cosa o persona: «me lavo las manos», pero «lavo los platos». Para ordenar el día se usan primero, después y luego, y para la frecuencia siempre, a veces, nunca o soler.",
-   "en": "Many routine verbs carry a pronoun that points back to the same person: me levanto, te duchás, se acuesta. Without it, the action goes to something or someone else: “me lavo las manos,” but “lavo los platos.” To put your day in order you use primero, después, and luego, and for how often, siempre, a veces, nunca, or soler."
+   "es": "Muchos verbos de la rutina llevan un pronombre que vuelve a la misma persona: me levanto, te duchás, se acuesta. Sin el pronombre, la acción va a otra cosa o persona: «me lavo las manos», pero «lavo los platos». Para ordenar el día se usan primero, después y luego, y para la frecuencia siempre, a veces, nunca o soler. El mismo pronombre sirve para «el uno al otro»: «nos conocemos», «se quieren».",
+   "en": "Many routine verbs carry a pronoun that points back to the same person: me levanto, te duchás, se acuesta. Without it, the action goes to something or someone else: “me lavo las manos,” but “lavo los platos.” To put your day in order you use primero, después, and luego, and for how often, siempre, a veces, nunca, or soler. The same pronoun also means “each other”: “nos conocemos,” “se quieren.”"
   },
   "tag": {
    "es": "el día a día",
@@ -4507,6 +4746,14 @@ window.VOSEA_TEMAS = [
      "es": "primero, después, luego",
      "en": "first, then, after"
     }
+   },
+   {
+    "key": "recip",
+    "label": {
+     "es": "nos conocemos, se quieren",
+     "en": "we know each other"
+    },
+    "set": 2
    }
   ],
   "lesson": [
@@ -4525,6 +4772,10 @@ window.VOSEA_TEMAS = [
    {
     "f": "primero · después · luego · antes de / después de + infinitivo · mientras",
     "ex": "[Primero] me ducho y [después] desayuno."
+   },
+   {
+    "f": "nos, se = el uno al otro: vos y yo → nos · ellos, ustedes → se",
+    "ex": "[Nos vemos] los jueves. Mis viejos [se quieren] mucho."
    }
   ],
   "items": [
@@ -4898,6 +5149,110 @@ window.VOSEA_TEMAS = [
     "es": "[A la noche] miramos una serie.",
     "en": "At night we watch a show.",
     "p": "a la noche · de acá"
+   },
+   {
+    "id": "dd54",
+    "part": "recip",
+    "es": "[Nos vemos] todos los jueves.",
+    "en": "We see each other every Thursday.",
+    "p": "verse · nosotros",
+    "set": 2
+   },
+   {
+    "id": "dd55",
+    "part": "recip",
+    "es": "Mis viejos [se quieren] mucho.",
+    "en": "My parents love each other a lot.",
+    "p": "quererse · ellos",
+    "set": 2
+   },
+   {
+    "id": "dd56",
+    "part": "recip",
+    "es": "Ana y yo [nos conocemos] del colegio.",
+    "en": "Ana and I know each other from school.",
+    "p": "conocerse · nosotros",
+    "set": 2
+   },
+   {
+    "id": "dd57",
+    "part": "recip",
+    "es": "Los vecinos no [se saludan].",
+    "en": "The neighbors don't say hello to each other.",
+    "p": "saludarse · ellos",
+    "set": 2
+   },
+   {
+    "id": "dd58",
+    "part": "recip",
+    "es": "¿Ustedes [se conocen]?",
+    "en": "Do you two know each other?",
+    "p": "conocerse · ustedes",
+    "set": 2
+   },
+   {
+    "id": "dd59",
+    "part": "recip",
+    "es": "[Nos escribimos] todos los días.",
+    "en": "We text each other every day.",
+    "p": "escribirse · nosotros",
+    "set": 2
+   },
+   {
+    "id": "dd60",
+    "part": "recip",
+    "es": "Acá la gente [se saluda] con un beso.",
+    "en": "People here greet each other with a kiss.",
+    "p": "saludarse · la gente, singular",
+    "set": 2
+   },
+   {
+    "id": "dd61",
+    "part": "recip",
+    "es": "Mi hermano y yo [nos peleamos] por todo.",
+    "en": "My brother and I fight about everything.",
+    "p": "pelearse · nosotros",
+    "set": 2
+   },
+   {
+    "id": "dd62",
+    "part": "recip",
+    "es": "Las dos hermanas [se parecen] mucho.",
+    "en": "The two sisters look a lot alike.",
+    "p": "parecerse · ellas",
+    "set": 2
+   },
+   {
+    "id": "dd63",
+    "part": "recip",
+    "es": "Mi mujer y yo [nos turnamos] para cocinar.",
+    "en": "My wife and I take turns cooking.",
+    "p": "turnarse · nosotros",
+    "set": 2
+   },
+   {
+    "id": "dd64",
+    "part": "recip",
+    "es": "Los chicos [se ayudan] con la tarea.",
+    "en": "The kids help each other with their homework.",
+    "p": "ayudarse · ellos",
+    "set": 2
+   },
+   {
+    "id": "dd65",
+    "part": "recip",
+    "es": "Siempre [nos encontramos] en la misma esquina.",
+    "en": "We always meet on the same corner.",
+    "p": "encontrarse · nosotros",
+    "set": 2
+   },
+   {
+    "id": "dd66",
+    "part": "recip",
+    "es": "Los dos [se miran] y se ríen.",
+    "en": "The two of them look at each other and laugh.",
+    "p": "mirarse · ellos",
+    "set": 2
    }
   ]
  },
@@ -6714,8 +7069,8 @@ window.VOSEA_TEMAS = [
    "en": "What happened and is over: fui, hice, comiste."
   },
   "intro": {
-   "es": "El pretérito cuenta algo que pasó y terminó: ayer, el sábado, en 2019. En Buenos Aires se usa casi siempre donde en España dirían «he comido», también para lo que pasó recién: «¿Ya comiste?». Los verbos más comunes son irregulares: fui, hice, tuve, dije.",
-   "en": "The preterite tells something that happened and is over: yesterday, on Saturday, in 2019. In Buenos Aires it's used almost everywhere Spain would say “he comido,” even for what just happened: “¿Ya comiste?” The most common verbs are irregular: fui, hice, tuve, dije."
+   "es": "El pretérito cuenta algo que pasó y terminó: ayer, el sábado, en 2019. En Buenos Aires se usa casi siempre donde en España dirían «he comido», también para lo que pasó recién: «¿Ya comiste?». Los verbos más comunes son irregulares: fui, hice, tuve, dije. Otros cambian solo con él, ella y ellos: pidió, durmió, leyó.",
+   "en": "The preterite tells something that happened and is over: yesterday, on Saturday, in 2019. In Buenos Aires it's used almost everywhere Spain would say “he comido,” even for what just happened: “¿Ya comiste?” The most common verbs are irregular: fui, hice, tuve, dije. Others only change with él, ella, and ellos: pidió, durmió, leyó."
   },
   "tag": {
    "es": "pretérito",
@@ -6752,6 +7107,14 @@ window.VOSEA_TEMAS = [
      "es": "empezar a, dejar de, volver a",
      "en": "start, stop, do again"
     }
+   },
+   {
+    "key": "cambio",
+    "label": {
+     "es": "pidió, durmió, leyó",
+     "en": "pidió, durmió, leyó"
+    },
+    "set": 2
    }
   ],
   "lesson": [
@@ -6770,6 +7133,14 @@ window.VOSEA_TEMAS = [
    {
     "f": "empezar a · dejar de · volver a · terminar de · ponerse a + infinitivo · recién + pretérito",
     "ex": "[Empecé a] estudiar en marzo. [Dejé de] fumar."
+   },
+   {
+    "f": "pedir → pidió · dormir → durmió · leer → leyó: solo cambian él, ella, usted, ellos y ustedes",
+    "ex": "Yo [pedí] un té y Ana [pidió] un café."
+   },
+   {
+    "f": "tener que → tuve que · hay que → hubo que",
+    "ex": "[Tuve que] esperar una hora."
    }
   ],
   "items": [
@@ -7150,6 +7521,126 @@ window.VOSEA_TEMAS = [
     "es": "Mis viejos [recién] aterrizaron en Ezeiza.",
     "en": "My parents just landed at Ezeiza.",
     "p": "recién + pretérito"
+   },
+   {
+    "id": "pt55",
+    "part": "cambio",
+    "es": "Mi hijo [durmió] diez horas.",
+    "en": "My son slept for ten hours.",
+    "p": "dormir → durmió, o → u",
+    "set": 2
+   },
+   {
+    "id": "pt56",
+    "part": "cambio",
+    "es": "Ana [pidió] un cortado.",
+    "en": "Ana ordered a cortado.",
+    "p": "pedir → pidió, e → i",
+    "set": 2
+   },
+   {
+    "id": "pt57",
+    "part": "cambio",
+    "es": "¿Quién [leyó] el mail?",
+    "en": "Who read the email?",
+    "p": "leer → leyó, i → y",
+    "set": 2
+   },
+   {
+    "id": "pt58",
+    "part": "cambio",
+    "es": "Los chicos se [durmieron] en el auto.",
+    "en": "The kids fell asleep in the car.",
+    "p": "dormirse → se durmieron",
+    "set": 2
+   },
+   {
+    "id": "pt59",
+    "part": "cambio",
+    "es": "Vos [pediste] milanesa, ¿no?",
+    "en": "You ordered the milanesa, right?",
+    "p": "con vos no cambia: pediste",
+    "set": 2
+   },
+   {
+    "id": "pt60",
+    "part": "cambio",
+    "es": "El mozo nos [sirvió] el vino.",
+    "en": "The waiter poured us the wine.",
+    "p": "servir → sirvió, e → i",
+    "set": 2
+   },
+   {
+    "id": "pt61",
+    "part": "cambio",
+    "es": "Se [cayó] un árbol en la cuadra.",
+    "en": "A tree fell down on our block.",
+    "p": "caerse → se cayó, i → y",
+    "set": 2
+   },
+   {
+    "id": "pt62",
+    "part": "cambio",
+    "es": "¿[Oyeron] ese ruido?",
+    "en": "Did you guys hear that noise?",
+    "p": "oír → oyeron, i → y",
+    "set": 2
+   },
+   {
+    "id": "pt63",
+    "part": "cambio",
+    "es": "Mi mujer [prefirió] quedarse en casa.",
+    "en": "My wife preferred to stay home.",
+    "p": "preferir → prefirió, e → i",
+    "set": 2
+   },
+   {
+    "id": "pt64",
+    "part": "cambio",
+    "es": "Ellos [siguieron] derecho y se perdieron.",
+    "en": "They kept going straight and got lost.",
+    "p": "seguir → siguieron, e → i",
+    "set": 2
+   },
+   {
+    "id": "pt65",
+    "part": "cambio",
+    "es": "[Construyeron] un edificio enfrente.",
+    "en": "They put up a building across the street.",
+    "p": "construir → construyeron",
+    "set": 2
+   },
+   {
+    "id": "pt66",
+    "part": "cambio",
+    "es": "Me [sentí] mal toda la noche.",
+    "en": "I felt sick all night.",
+    "p": "con yo no cambia: sentí · él: sintió",
+    "set": 2
+   },
+   {
+    "id": "pt67",
+    "part": "cambio",
+    "es": "Mi hermano se [vistió] rapidísimo.",
+    "en": "My brother got dressed super fast.",
+    "p": "vestirse → se vistió, e → i",
+    "set": 2
+   },
+   {
+    "id": "pt68",
+    "part": "irreg",
+    "es": "[Tuve que] esperar una hora.",
+    "en": "I had to wait an hour.",
+    "p": "tener que → tuve que",
+    "set": 2
+   },
+   {
+    "id": "pt69",
+    "part": "irreg",
+    "es": "[Hubo que] cancelar la reunión.",
+    "en": "The meeting had to be canceled.",
+    "p": "hay que → hubo que",
+    "set": 2
    }
   ]
  },
@@ -7597,12 +8088,12 @@ window.VOSEA_TEMAS = [
    "en": "Ser and estar"
   },
   "desc": {
-   "es": "Qué es algo, y cómo o dónde está.",
-   "en": "What something is, and how or where it is."
+   "es": "Qué es algo, cómo o dónde está, y lo que va con tener: tengo hambre.",
+   "en": "What something is, how or where it is, and what goes with tener: tengo hambre."
   },
   "intro": {
-   "es": "Ser dice qué o cómo es algo de por sí: quién es, de dónde es, de qué está hecho, qué hora es. Estar dice cómo está en este momento o dónde está: «estoy cansado», «la sopa está fría». Algunos adjetivos cambian de sentido: «es aburrido» (aburre) y «está aburrido» (se aburre ahora).",
-   "en": "Ser says what something is or what it's like by nature: who it is, where it's from, what it's made of, what time it is. Estar says how it is right now or where it is: “estoy cansado,” “la sopa está fría.” Some adjectives change meaning: “es aburrido” (boring) and “está aburrido” (bored)."
+   "es": "Ser dice qué o cómo es algo de por sí: quién es, de dónde es, de qué está hecho, qué hora es. Estar dice cómo está en este momento o dónde está: «estoy cansado», «la sopa está fría». Algunos adjetivos cambian de sentido: «es aburrido» (aburre) y «está aburrido» (se aburre ahora). Y para el hambre, el frío o la razón va otro verbo, tener: «tengo hambre».",
+   "en": "Ser says what something is or what it's like by nature: who it is, where it's from, what it's made of, what time it is. Estar says how it is right now or where it is: “estoy cansado,” “la sopa está fría.” Some adjectives change meaning: “es aburrido” (boring) and “está aburrido” (bored). And for hunger, cold, or being right it's another verb, tener: “tengo hambre.”"
   },
   "tag": {
    "es": "ser · estar",
@@ -7643,6 +8134,15 @@ window.VOSEA_TEMAS = [
      "en": "where an event is"
     },
     "choice": "ser · estar"
+   },
+   {
+    "key": "tener",
+    "label": {
+     "es": "tengo hambre, tengo frío",
+     "en": "hungry, cold: that's tener"
+    },
+    "choice": "ser · estar · tener",
+    "set": 2
    }
   ],
   "lesson": [
@@ -7661,6 +8161,10 @@ window.VOSEA_TEMAS = [
    {
     "f": "un evento → es en / es a las… · una persona o un lugar → está",
     "ex": "La fiesta [es] en lo de Ana. Ana [está] en la fiesta."
+   },
+   {
+    "f": "hambre · sed · sueño · frío · calor · miedo · razón · ganas de → tener, ni ser ni estar",
+    "ex": "[Tengo] hambre. ¿[Tenés] frío?"
    }
   ],
   "items": [
@@ -8027,6 +8531,110 @@ window.VOSEA_TEMAS = [
     "es": "Ya [estamos] en lo de Sofi, ¿venís?",
     "en": "We're already at Sofi's place. Are you coming?",
     "p": "estar en · dónde está alguien"
+   },
+   {
+    "id": "se53",
+    "part": "tener",
+    "es": "[Tengo] hambre, ¿cenamos?",
+    "en": "I'm hungry. Should we have dinner?",
+    "p": "tener hambre",
+    "set": 2
+   },
+   {
+    "id": "se54",
+    "part": "tener",
+    "es": "¿[Tenés] frío? Cierro la ventana.",
+    "en": "Are you cold? I'll close the window.",
+    "p": "tener frío",
+    "set": 2
+   },
+   {
+    "id": "se55",
+    "part": "tener",
+    "es": "Los chicos [tienen] sueño.",
+    "en": "The kids are sleepy.",
+    "p": "tener sueño",
+    "set": 2
+   },
+   {
+    "id": "se56",
+    "part": "tener",
+    "es": "[Tenemos] mucha sed.",
+    "en": "We're really thirsty.",
+    "p": "tener sed · mucha, no «muy»",
+    "set": 2
+   },
+   {
+    "id": "se57",
+    "part": "tener",
+    "es": "Mi hija [tiene] miedo de los perros.",
+    "en": "My daughter is afraid of dogs.",
+    "p": "tener miedo de",
+    "set": 2
+   },
+   {
+    "id": "se58",
+    "part": "tener",
+    "es": "Mi mujer siempre [tiene] razón.",
+    "en": "My wife is always right.",
+    "p": "tener razón",
+    "set": 2
+   },
+   {
+    "id": "se59",
+    "part": "tener",
+    "es": "[Tengo] ganas de un helado.",
+    "en": "I feel like having an ice cream.",
+    "p": "tener ganas de",
+    "set": 2
+   },
+   {
+    "id": "se60",
+    "part": "tener",
+    "es": "¿No [tenés] calor con esa campera?",
+    "en": "Aren't you hot in that jacket?",
+    "p": "tener calor · una persona",
+    "set": 2
+   },
+   {
+    "id": "se61",
+    "part": "tener",
+    "es": "La sopa [está] caliente, cuidado.",
+    "en": "The soup is hot, careful.",
+    "p": "estar caliente · una cosa",
+    "set": 2
+   },
+   {
+    "id": "se62",
+    "part": "tener",
+    "es": "[Tengo] apuro, me voy.",
+    "en": "I'm in a hurry, I have to go.",
+    "p": "tener apuro, de acá",
+    "set": 2
+   },
+   {
+    "id": "se63",
+    "part": "tener",
+    "es": "[Estoy] cansada, pero no [tengo] sueño.",
+    "en": "I'm tired, but I'm not sleepy.",
+    "p": "estar cansada · tener sueño",
+    "set": 2
+   },
+   {
+    "id": "se64",
+    "part": "tener",
+    "es": "Mi suegro [tiene] mucha suerte.",
+    "en": "My father-in-law is very lucky.",
+    "p": "tener suerte",
+    "set": 2
+   },
+   {
+    "id": "se65",
+    "part": "tener",
+    "es": "El bebé [tiene] hambre, por eso llora.",
+    "en": "The baby is hungry, that's why he's crying.",
+    "p": "tener hambre",
+    "set": 2
    }
   ]
  },
@@ -9708,8 +10316,8 @@ window.VOSEA_TEMAS = [
    "en": "Mirá, vení, decime: asking, inviting, giving directions."
   },
   "intro": {
-   "es": "El imperativo con vos es fácil: es el infinitivo sin la r final y con tilde: mirá, comé, vení. Casi no tiene irregulares (ir es andá); los pronombres se pegan al final, y la tilde se va con uno (decime, sentate) y vuelve con dos (pasámelo). Para decir que no, se usa otra forma, la del subjuntivo: no vengas, no te olvides.",
-   "en": "The vos imperative is easy: it's the infinitive without the final r, with an accent mark: mirá, comé, vení. It has almost no irregulars (ir becomes andá); pronouns attach at the end, and the accent mark drops with one (decime, sentate) but comes back with two (pasámelo). To say don't, you use a different form, the subjunctive: no vengas, no te olvides."
+   "es": "El imperativo con vos es fácil: es el infinitivo sin la r final y con tilde: mirá, comé, vení. Casi no tiene irregulares (ir es andá); los pronombres se pegan al final, y la tilde se va con uno (decime, sentate) y vuelve con dos (pasámelo). Para decir que no, se usa otra forma, la del subjuntivo: no vengas, no te olvides. Con ustedes es la misma forma para sí y para no: «vengan», «no vengan».",
+   "en": "The vos imperative is easy: it's the infinitive without the final r, with an accent mark: mirá, comé, vení. It has almost no irregulars (ir becomes andá); pronouns attach at the end, and the accent mark drops with one (decime, sentate) but comes back with two (pasámelo). To say don't, you use a different form, the subjunctive: no vengas, no te olvides. With ustedes, it's the same form for do and don't: “vengan,” “no vengan.”"
   },
   "tag": {
    "es": "imperativo",
@@ -9753,6 +10361,14 @@ window.VOSEA_TEMAS = [
      "es": "con usted: pase, disculpe",
      "en": "with usted: pase, disculpe"
     }
+   },
+   {
+    "key": "ustedes",
+    "label": {
+     "es": "con ustedes: vengan, esperen",
+     "en": "with ustedes: vengan, esperen"
+    },
+    "set": 2
    }
   ],
   "lesson": [
@@ -9775,6 +10391,10 @@ window.VOSEA_TEMAS = [
    {
     "f": "usted: -ar → -e · -er, -ir → -a · el pronombre va pegado: siéntese · no se preocupe",
     "ex": "[Pase], por favor. [No se preocupe]."
+   },
+   {
+    "f": "ustedes: -ar → -en · -er, -ir → -an · el pronombre va pegado: siéntense, avísennos",
+    "ex": "[Vengan], ya está la comida. [Esperen] acá."
    }
   ],
   "items": [
@@ -10148,6 +10768,110 @@ window.VOSEA_TEMAS = [
     "es": "[Tenga], su vuelto.",
     "en": "Here's your change.",
     "p": "tener → tenga · al dar algo"
+   },
+   {
+    "id": "ip54",
+    "part": "ustedes",
+    "es": "Chicos, [vengan], ya está la comida.",
+    "en": "Come on, guys, the food's ready.",
+    "p": "venir → vengan",
+    "set": 2
+   },
+   {
+    "id": "ip55",
+    "part": "ustedes",
+    "es": "[Esperen] acá, ya vuelvo.",
+    "en": "Wait here, you guys, I'll be right back.",
+    "p": "esperar → esperen",
+    "set": 2
+   },
+   {
+    "id": "ip56",
+    "part": "ustedes",
+    "es": "Chicos, [lávense] las manos.",
+    "en": "Kids, wash your hands.",
+    "p": "lavarse → lávense, con tilde",
+    "set": 2
+   },
+   {
+    "id": "ip57",
+    "part": "ustedes",
+    "es": "[Pasen] y [siéntense].",
+    "en": "Come in and have a seat, everyone.",
+    "p": "pasar → pasen · sentarse → siéntense",
+    "set": 2
+   },
+   {
+    "id": "ip58",
+    "part": "ustedes",
+    "es": "[Miren] qué linda luna.",
+    "en": "Look at that beautiful moon, you guys.",
+    "p": "mirar → miren",
+    "set": 2
+   },
+   {
+    "id": "ip59",
+    "part": "ustedes",
+    "es": "Chicos, [no griten].",
+    "en": "Kids, don't yell.",
+    "p": "no + la misma forma · gritar → griten",
+    "set": 2
+   },
+   {
+    "id": "ip60",
+    "part": "ustedes",
+    "es": "[Sírvanse], hay un montón.",
+    "en": "Help yourselves, everyone, there's plenty.",
+    "p": "servirse → sírvanse",
+    "set": 2
+   },
+   {
+    "id": "ip61",
+    "part": "ustedes",
+    "es": "[No se vayan] todavía.",
+    "en": "Don't leave yet, you guys.",
+    "p": "irse → no se vayan",
+    "set": 2
+   },
+   {
+    "id": "ip62",
+    "part": "ustedes",
+    "es": "[Tengan] cuidado con el escalón.",
+    "en": "Watch the step, everyone.",
+    "p": "tener → tengan",
+    "set": 2
+   },
+   {
+    "id": "ip63",
+    "part": "ustedes",
+    "es": "[Avísennos] cuando lleguen.",
+    "en": "Let us know when you all get there.",
+    "p": "avisen + nos → avísennos",
+    "set": 2
+   },
+   {
+    "id": "ip64",
+    "part": "ustedes",
+    "es": "[Disculpen] la demora.",
+    "en": "Sorry for the delay, everyone.",
+    "p": "disculpar → disculpen",
+    "set": 2
+   },
+   {
+    "id": "ip65",
+    "part": "ustedes",
+    "es": "Señores pasajeros, [abróchense] los cinturones.",
+    "en": "Ladies and gentlemen, please fasten your seat belts.",
+    "p": "abrocharse → abróchense",
+    "set": 2
+   },
+   {
+    "id": "ip66",
+    "part": "ustedes",
+    "es": "[Cuéntenme] todo.",
+    "en": "Tell me everything, you two.",
+    "p": "contar → cuenten, o → ue · + me",
+    "set": 2
    }
   ]
  },
@@ -11459,8 +12183,8 @@ window.VOSEA_TEMAS = [
    "en": "Wanting, hoping, and asking for someone else to do something."
   },
   "intro": {
-   "es": "Cuando querés, esperás o pedís que otra persona haga algo, el segundo verbo va en subjuntivo: «quiero que vengas». Se forma desde la forma yo, cambiando la vocal: hablo → hable, tengo → tenga, como → coma. Si es la misma persona, va el infinitivo: «quiero ir», pero «quiero que vayas».",
-   "en": "When you want, hope, or ask for someone else to do something, the second verb goes in the subjunctive: “quiero que vengas.” It's built from the yo form by swapping the vowel: hablo → hable, tengo → tenga, como → coma. If it's the same person, you use the infinitive: “quiero ir,” but “quiero que vayas.”"
+   "es": "Cuando querés, esperás o pedís que otra persona haga algo, el segundo verbo va en subjuntivo: «quiero que vengas». Se forma desde la forma yo, cambiando la vocal: hablo → hable, tengo → tenga, como → coma. Si es la misma persona, va el infinitivo: «quiero ir», pero «quiero que vayas». Y sin otro verbo adelante es un deseo: «¡Que te vaya bien!».",
+   "en": "When you want, hope, or ask for someone else to do something, the second verb goes in the subjunctive: “quiero que vengas.” It's built from the yo form by swapping the vowel: hablo → hable, tengo → tenga, como → coma. If it's the same person, you use the infinitive: “quiero ir,” but “quiero que vayas.” And with no other verb in front, it's a wish: “¡Que te vaya bien!”"
   },
   "tag": {
    "es": "subjuntivo",
@@ -11498,6 +12222,14 @@ window.VOSEA_TEMAS = [
      "en": "same person or someone else"
     },
     "choice": "infinitivo · subjuntivo"
+   },
+   {
+    "key": "deseos",
+    "label": {
+     "es": "¡Que te vaya bien!",
+     "en": "wishes: ¡Que te vaya bien!"
+    },
+    "set": 2
    }
   ],
   "lesson": [
@@ -11516,6 +12248,10 @@ window.VOSEA_TEMAS = [
    {
     "f": "la misma persona → infinitivo · otra persona → que + subjuntivo",
     "ex": "Quiero [ir]. Quiero que [vayas]."
+   },
+   {
+    "f": "que + subjuntivo, sin otro verbo = un deseo: al despedirse, en un cumpleaños, antes de un viaje",
+    "ex": "¡Que [tengas] buen día! ¡Que te [vaya] bien!"
    }
   ],
   "items": [
@@ -11882,6 +12618,110 @@ window.VOSEA_TEMAS = [
     "es": "Ella espera [conseguir] laburo antes de fin de año.",
     "en": "She's hoping to find a job before the end of the year.",
     "p": "la misma persona → infinitivo"
+   },
+   {
+    "id": "sj53",
+    "part": "deseos",
+    "es": "¡Que [tengas] un buen día!",
+    "en": "Have a good day!",
+    "p": "al despedirse · tener → tengas",
+    "set": 2
+   },
+   {
+    "id": "sj54",
+    "part": "deseos",
+    "es": "¡Que te [vaya] bien!",
+    "en": "I hope it goes well for you!",
+    "p": "antes de algo importante, o al despedirse · ir → vaya",
+    "set": 2
+   },
+   {
+    "id": "sj55",
+    "part": "deseos",
+    "es": "¡Que te [mejores]!",
+    "en": "Get well soon!",
+    "p": "a alguien enfermo · mejorarse → te mejores",
+    "set": 2
+   },
+   {
+    "id": "sj56",
+    "part": "deseos",
+    "es": "¡Que [descanses]!",
+    "en": "Sleep well!",
+    "p": "a la noche, al despedirse · descansar → descanses",
+    "set": 2
+   },
+   {
+    "id": "sj57",
+    "part": "deseos",
+    "es": "¡Que la [pasen] lindo!",
+    "en": "Have a great time, you guys!",
+    "p": "pasarla bien, pasarla lindo, de acá · a ustedes",
+    "set": 2
+   },
+   {
+    "id": "sj58",
+    "part": "deseos",
+    "es": "¡Que [cumplas] muchos más!",
+    "en": "Many happy returns!",
+    "p": "en un cumpleaños · cumplir → cumplas",
+    "set": 2
+   },
+   {
+    "id": "sj59",
+    "part": "deseos",
+    "es": "Que [tenga] buen viaje, señora.",
+    "en": "Have a good trip, ma'am.",
+    "p": "a usted · tener → tenga",
+    "set": 2
+   },
+   {
+    "id": "sj60",
+    "part": "deseos",
+    "es": "¡Que te [diviertas]!",
+    "en": "Have fun!",
+    "p": "divertirse → te diviertas",
+    "set": 2
+   },
+   {
+    "id": "sj61",
+    "part": "deseos",
+    "es": "¡Que [sean] muy felices!",
+    "en": "I hope you'll both be very happy!",
+    "p": "en un casamiento · ser → sean",
+    "set": 2
+   },
+   {
+    "id": "sj62",
+    "part": "deseos",
+    "es": "Que [sueñes] con los angelitos.",
+    "en": "Sweet dreams.",
+    "p": "a un chico, al acostarlo · soñar → sueñes",
+    "set": 2
+   },
+   {
+    "id": "sj63",
+    "part": "deseos",
+    "es": "¡Que no [llueva]!",
+    "en": "I hope it doesn't rain!",
+    "p": "también se le desea algo al tiempo · llover → llueva",
+    "set": 2
+   },
+   {
+    "id": "sj64",
+    "part": "deseos",
+    "es": "¡Que [gane] el mejor!",
+    "en": "May the best team win!",
+    "p": "antes de un partido · ganar → gane",
+    "set": 2
+   },
+   {
+    "id": "sj65",
+    "part": "deseos",
+    "es": "¡Que te [salga] todo bien!",
+    "en": "I hope everything works out for you!",
+    "p": "antes de un examen, un trámite · salir → salga",
+    "set": 2
    }
   ]
  },
@@ -11896,8 +12736,8 @@ window.VOSEA_TEMAS = [
    "en": "I think / I don't think, I'm glad that, maybe."
   },
   "intro": {
-   "es": "Con creo que y me parece que va indicativo, porque afirmás algo: «creo que tiene razón». Si lo negás o lo dudás, va subjuntivo: «no creo que tenga razón». También llevan subjuntivo las emociones y las valoraciones sobre lo que hace otro («me alegra que vengas», «es importante que descanses») y quizás o tal vez cuando dudás.",
-   "en": "With creo que and me parece que you use the indicative, because you're stating something: “creo que tiene razón.” If you deny it or doubt it, you use the subjunctive: “no creo que tenga razón.” Feelings and judgments about what someone else does also take the subjunctive (“me alegra que vengas,” “es importante que descanses”), and so do quizás and tal vez when you're unsure."
+   "es": "Con creo que y me parece que va indicativo, porque afirmás algo: «creo que tiene razón». Si lo negás o lo dudás, va subjuntivo: «no creo que tenga razón». También llevan subjuntivo las emociones y las valoraciones sobre lo que hace otro («me alegra que vengas», «es importante que descanses») y quizás o tal vez cuando dudás. Y lo que suponés, casi seguro, va con debe: «debe estar en el subte».",
+   "en": "With creo que and me parece que you use the indicative, because you're stating something: “creo que tiene razón.” If you deny it or doubt it, you use the subjunctive: “no creo que tenga razón.” Feelings and judgments about what someone else does also take the subjunctive (“me alegra que vengas,” “es importante que descanses”), and so do quizás and tal vez when you're unsure. And what you're almost sure of goes with debe: “debe estar en el subte.”"
   },
   "tag": {
    "es": "opinión y emociones",
@@ -11935,6 +12775,14 @@ window.VOSEA_TEMAS = [
      "es": "quizás, tal vez",
      "en": "maybe"
     }
+   },
+   {
+    "key": "debe",
+    "label": {
+     "es": "debe estar, debe ser",
+     "en": "it must be, it's probably"
+    },
+    "set": 2
    }
   ],
   "lesson": [
@@ -11953,6 +12801,10 @@ window.VOSEA_TEMAS = [
    {
     "f": "quizás · tal vez · puede ser que · es posible que + subjuntivo · capaz que + indicativo (de acá)",
     "ex": "Quizás [llueva]. Tal vez [vengan]."
+   },
+   {
+    "f": "debe, deben + infinitivo = seguramente · debe haber + participio = seguramente ya pasó",
+    "ex": "[Debe estar] en el subte. [Deben ser] las tres."
    }
   ],
   "items": [
@@ -12319,6 +13171,110 @@ window.VOSEA_TEMAS = [
     "es": "Puede que el encargado no [esté] hoy.",
     "en": "The building super might not be in today.",
     "p": "puede que + subjuntivo"
+   },
+   {
+    "id": "op53",
+    "part": "debe",
+    "es": "No contesta: [debe estar] en el subte.",
+    "en": "He's not answering: he must be on the subway.",
+    "p": "debe + infinitivo = seguramente",
+    "set": 2
+   },
+   {
+    "id": "op54",
+    "part": "debe",
+    "es": "[Deben ser] las tres.",
+    "en": "It must be three o'clock.",
+    "p": "la hora, plural → deben ser",
+    "set": 2
+   },
+   {
+    "id": "op55",
+    "part": "debe",
+    "es": "Ese departamento [debe costar] una fortuna.",
+    "en": "That apartment must cost a fortune.",
+    "p": "debe + infinitivo · también: debe de costar",
+    "set": 2
+   },
+   {
+    "id": "op56",
+    "part": "debe",
+    "es": "[Debés estar] cansada, sentate.",
+    "en": "You must be tired, sit down.",
+    "p": "debés · vos",
+    "set": 2
+   },
+   {
+    "id": "op57",
+    "part": "debe",
+    "es": "[Debe hacer] frío en Ushuaia.",
+    "en": "It must be cold in Ushuaia.",
+    "p": "hace frío → debe hacer frío",
+    "set": 2
+   },
+   {
+    "id": "op58",
+    "part": "debe",
+    "es": "No atienden: [deben estar] durmiendo.",
+    "en": "They're not picking up: they must be sleeping.",
+    "p": "deben estar + gerundio",
+    "set": 2
+   },
+   {
+    "id": "op59",
+    "part": "debe",
+    "es": "[Tiene que ser] un error.",
+    "en": "It has to be a mistake.",
+    "p": "tiene que ser = casi seguro",
+    "set": 2
+   },
+   {
+    "id": "op60",
+    "part": "debe",
+    "es": "[Debe haber] otro camino.",
+    "en": "There must be another way.",
+    "p": "hay → debe haber",
+    "set": 2
+   },
+   {
+    "id": "op61",
+    "part": "debe",
+    "es": "Mi mamá [debe saber] la receta.",
+    "en": "My mom must know the recipe.",
+    "p": "debe + infinitivo = seguramente",
+    "set": 2
+   },
+   {
+    "id": "op62",
+    "part": "debe",
+    "es": "No vino: [se debe haber] quedado dormido.",
+    "en": "He didn't come: he must have overslept.",
+    "p": "debe haber + participio = seguramente ya pasó",
+    "set": 2
+   },
+   {
+    "id": "op63",
+    "part": "debe",
+    "es": "Los vecinos [deben tener] visitas.",
+    "en": "The neighbors must have company.",
+    "p": "deben + infinitivo · ellos",
+    "set": 2
+   },
+   {
+    "id": "op64",
+    "part": "debe",
+    "es": "—¿Quién será? —[Debe ser] el delivery.",
+    "en": "Who could that be? —It must be the delivery guy.",
+    "p": "¿quién será? = me pregunto quién es",
+    "set": 2
+   },
+   {
+    "id": "op65",
+    "part": "debe",
+    "es": "No [debe ser] fácil vivir tan lejos.",
+    "en": "It can't be easy to live so far away.",
+    "p": "no debe ser = seguro que no es",
+    "set": 2
    }
   ]
  },
@@ -13209,8 +14165,8 @@ window.VOSEA_TEMAS = [
    "en": "Joining sentences without repeating: the bar I told you about."
   },
   "intro": {
-   "es": "Que es el relativo más común y sirve para personas y cosas: «el bar que te dije», «la chica que vive al lado». Donde habla de un lugar y en que, de un momento: «el barrio donde vivo», «el día en que llegamos». Lo que significa «la cosa que»: «lo que más me gusta es caminar».",
-   "en": "Que is the most common relative and works for people and things: “el bar que te dije,” “la chica que vive al lado.” Donde refers to a place and en que to a moment: “el barrio donde vivo,” “el día en que llegamos.” Lo que means “the thing that”: “lo que más me gusta es caminar.”"
+   "es": "Que es el relativo más común y sirve para personas y cosas: «el bar que te dije», «la chica que vive al lado». Donde habla de un lugar y en que, de un momento: «el barrio donde vivo», «el día en que llegamos». Lo que significa «la cosa que»: «lo que más me gusta es caminar». Si todavía no lo encontraste, va subjuntivo: «busco un depto que tenga balcón».",
+   "en": "Que is the most common relative and works for people and things: “el bar que te dije,” “la chica que vive al lado.” Donde refers to a place and en que to a moment: “el barrio donde vivo,” “el día en que llegamos.” Lo que means “the thing that”: “lo que más me gusta es caminar.” If you haven't found it yet, you use the subjunctive: “busco un depto que tenga balcón.”"
   },
   "tag": {
    "es": "relativos",
@@ -13247,6 +14203,15 @@ window.VOSEA_TEMAS = [
      "es": "quien",
      "en": "who"
     }
+   },
+   {
+    "key": "que-tenga",
+    "label": {
+     "es": "busco uno que tenga…",
+     "en": "looking for one that has…"
+    },
+    "choice": "indicativo · subjuntivo",
+    "set": 2
    }
   ],
   "lesson": [
@@ -13265,6 +14230,10 @@ window.VOSEA_TEMAS = [
    {
     "f": "quien: solo personas · entre comas, después de preposición, o = el que (quien quiera…)",
     "ex": "Fue Juan [quien] me lo dijo. La persona con [quien] hablé…"
+   },
+   {
+    "f": "algo que conozco → indicativo · algo que busco, o que no hay → subjuntivo",
+    "ex": "Vivo en un depto que [tiene] balcón. Busco uno que [tenga] balcón."
    }
   ],
   "items": [
@@ -13631,6 +14600,110 @@ window.VOSEA_TEMAS = [
     "es": "Ella es la profesora de [quien] te hablé.",
     "en": "She's the teacher I told you about.",
     "p": "de quien"
+   },
+   {
+    "id": "re53",
+    "part": "que-tenga",
+    "es": "Busco un departamento que [tenga] balcón.",
+    "en": "I'm looking for an apartment that has a balcony.",
+    "p": "todavía no lo encontré → subjuntivo",
+    "set": 2
+   },
+   {
+    "id": "re54",
+    "part": "que-tenga",
+    "es": "Vivo en un departamento que [tiene] balcón.",
+    "en": "I live in an apartment that has a balcony.",
+    "p": "existe, lo conozco → indicativo",
+    "set": 2
+   },
+   {
+    "id": "re55",
+    "part": "que-tenga",
+    "es": "¿Conocés a alguien que [arregle] bicis?",
+    "en": "Do you know anyone who fixes bikes?",
+    "p": "pregunto si existe → subjuntivo",
+    "set": 2
+   },
+   {
+    "id": "re56",
+    "part": "que-tenga",
+    "es": "Conozco a un señor que [arregla] bicis.",
+    "en": "I know a man who fixes bikes.",
+    "p": "existe, lo conozco → indicativo",
+    "set": 2
+   },
+   {
+    "id": "re57",
+    "part": "que-tenga",
+    "es": "No hay nadie que [hable] inglés acá.",
+    "en": "There's nobody here who speaks English.",
+    "p": "no hay nadie que + subjuntivo",
+    "set": 2
+   },
+   {
+    "id": "re58",
+    "part": "que-tenga",
+    "es": "Quiero un celular que no [sea] tan caro.",
+    "en": "I want a phone that isn't so expensive.",
+    "p": "todavía no lo encontré → subjuntivo",
+    "set": 2
+   },
+   {
+    "id": "re59",
+    "part": "que-tenga",
+    "es": "¿Hay algún colectivo que [vaya] a Retiro?",
+    "en": "Is there a bus that goes to Retiro?",
+    "p": "pregunto si existe → subjuntivo",
+    "set": 2
+   },
+   {
+    "id": "re60",
+    "part": "que-tenga",
+    "es": "Hay un colectivo que [va] a Retiro.",
+    "en": "There's a bus that goes to Retiro.",
+    "p": "existe → indicativo",
+    "set": 2
+   },
+   {
+    "id": "re61",
+    "part": "que-tenga",
+    "es": "Necesito una mesa que [entre] en la cocina.",
+    "en": "I need a table that fits in the kitchen.",
+    "p": "entrar = caber, de acá · todavía no la encontré",
+    "set": 2
+   },
+   {
+    "id": "re62",
+    "part": "que-tenga",
+    "es": "No encuentro nada que me [guste].",
+    "en": "I can't find anything I like.",
+    "p": "nada que + subjuntivo",
+    "set": 2
+   },
+   {
+    "id": "re63",
+    "part": "que-tenga",
+    "es": "Compré unos zapatos que no [hacen] ruido.",
+    "en": "I bought some shoes that don't make noise.",
+    "p": "existen, los tengo → indicativo",
+    "set": 2
+   },
+   {
+    "id": "re64",
+    "part": "que-tenga",
+    "es": "Elegí la que más te [guste].",
+    "en": "Pick the one you like best.",
+    "p": "todavía no sé cuál es → subjuntivo",
+    "set": 2
+   },
+   {
+    "id": "re65",
+    "part": "que-tenga",
+    "es": "Buscamos un lugar donde [podamos] estacionar.",
+    "en": "We're looking for a place where we can park.",
+    "p": "también con donde · todavía no lo encontramos",
+    "set": 2
    }
   ]
  },
@@ -15397,6 +16470,3409 @@ window.VOSEA_TEMAS = [
     "es": "Te quiero [re] mucho.",
     "en": "I love you so much.",
     "p": "re + mucho = muchísimo"
+   }
+  ]
+ },
+ {
+  "id": "como-es",
+  "name": {
+   "es": "¿Cómo es?",
+   "en": "What's it like?"
+  },
+  "desc": {
+   "es": "Describir cosas y personas: lindo, linda, lindos; alta, simpático.",
+   "en": "Describing things and people: nice, tall, friendly, and how the word changes."
+  },
+  "intro": {
+   "es": "Un adjetivo dice cómo es algo o alguien, y cambia con lo que describe: un barrio lindo, una calle linda, unos bares lindos. Los que terminan en -e o en consonante solo cambian en plural: grande, grandes. Casi siempre va después del sustantivo («una casa vieja»); unos pocos van antes y se acortan: buen día, primer piso.",
+   "en": "An adjective says what something or someone is like, and it changes to match: un barrio lindo, una calle linda, unos bares lindos. The ones ending in -e or a consonant only change in the plural: grande, grandes. It almost always goes after the noun (“una casa vieja”); a few go before it and get shorter: buen día, primer piso."
+  },
+  "tag": {
+   "es": "adjetivos",
+   "en": "adjectives"
+  },
+  "fam": [
+   "articulos"
+  ],
+  "parts": [
+   {
+    "key": "genero",
+    "label": {
+     "es": "lindo, linda, lindos",
+     "en": "lindo, linda, lindos: it matches"
+    }
+   },
+   {
+    "key": "fijos",
+    "label": {
+     "es": "grande, azul, fácil",
+     "en": "grande, azul, fácil: only the plural"
+    }
+   },
+   {
+    "key": "aspecto",
+    "label": {
+     "es": "cómo es por fuera",
+     "en": "what someone looks like"
+    }
+   },
+   {
+    "key": "caracter",
+    "label": {
+     "es": "cómo es por dentro",
+     "en": "what someone is like"
+    }
+   },
+   {
+    "key": "antes",
+    "label": {
+     "es": "buen día, primer piso, gran idea",
+     "en": "before the noun"
+    }
+   }
+  ],
+  "lesson": [
+   {
+    "f": "cambia con el sustantivo: -o · -a · -os · -as",
+    "ex": "un barrio [lindo] · una calle [linda] · unos bares [lindos]"
+   },
+   {
+    "f": "-e o consonante: igual con masculino y femenino · plural con -s o -es",
+    "ex": "una valija [grande] · un bolso [grande] · ejercicios [fáciles]"
+   },
+   {
+    "f": "ser + alto, flaco, rubio, morocho · tener + el pelo largo, los ojos verdes, barba",
+    "ex": "Es [alta]. Tiene el pelo [largo]."
+   },
+   {
+    "f": "¿cómo es? = el aspecto o el carácter · ¿cómo está? = hoy, ahora",
+    "ex": "—¿Cómo es tu jefa? —Es [exigente], pero [simpática]."
+   },
+   {
+    "f": "antes de un masculino se acortan: buen · mal · primer · tercer · grande → gran, también con femenino",
+    "ex": "un [buen] día · el [primer] piso · una [gran] ciudad"
+   }
+  ],
+  "items": [
+   {
+    "id": "ce01",
+    "part": "genero",
+    "es": "Es un barrio [lindo].",
+    "en": "It's a nice neighborhood.",
+    "p": "barrio, masculino → lindo",
+    "choice": "lindo"
+   },
+   {
+    "id": "ce02",
+    "part": "genero",
+    "es": "¡Qué [linda] calle!",
+    "en": "What a pretty street!",
+    "p": "calle, femenino → linda",
+    "choice": "lindo"
+   },
+   {
+    "id": "ce03",
+    "part": "genero",
+    "es": "Mis zapatos [nuevos] son cómodos.",
+    "en": "My new shoes are comfortable.",
+    "p": "zapatos, plural → nuevos",
+    "choice": "nuevo"
+   },
+   {
+    "id": "ce04",
+    "part": "genero",
+    "es": "Las veredas de acá son [angostas].",
+    "en": "The sidewalks here are narrow.",
+    "p": "veredas, femenino plural → angostas",
+    "choice": "angosto"
+   },
+   {
+    "id": "ce05",
+    "part": "genero",
+    "es": "La sopa está [rica], pero le falta sal.",
+    "en": "The soup is good, but it needs salt.",
+    "p": "sopa → rica",
+    "choice": "rico"
+   },
+   {
+    "id": "ce06",
+    "part": "genero",
+    "es": "Los vecinos de arriba son muy [ruidosos].",
+    "en": "The upstairs neighbors are really loud.",
+    "p": "vecinos → ruidosos",
+    "choice": "ruidoso"
+   },
+   {
+    "id": "ce07",
+    "part": "genero",
+    "es": "Busco una mesa [chica] para la cocina.",
+    "en": "I'm looking for a small table for the kitchen.",
+    "p": "mesa → chica",
+    "choice": "chico"
+   },
+   {
+    "id": "ce08",
+    "part": "genero",
+    "es": "El café está [frío], ¿me lo calentás?",
+    "en": "The coffee is cold. Can you heat it up for me?",
+    "p": "café, masculino → frío: queda igual",
+    "choice": "frío"
+   },
+   {
+    "id": "ce09",
+    "part": "genero",
+    "es": "Esas camperas son muy [caras].",
+    "en": "Those jackets are really expensive.",
+    "p": "camperas → caras",
+    "choice": "caro"
+   },
+   {
+    "id": "ce10",
+    "part": "genero",
+    "es": "La heladera [vieja] hace un ruido raro.",
+    "en": "The old fridge makes a strange noise.",
+    "p": "heladera → vieja",
+    "choice": "viejo"
+   },
+   {
+    "id": "ce11",
+    "part": "genero",
+    "es": "Tengo las manos [sucias].",
+    "en": "My hands are dirty.",
+    "p": "la mano, femenino → sucias",
+    "choice": "sucio"
+   },
+   {
+    "id": "ce12",
+    "part": "genero",
+    "es": "Los tomates [baratos] están en la otra verdulería.",
+    "en": "The cheap tomatoes are at the other produce store.",
+    "p": "tomates → baratos",
+    "choice": "barato"
+   },
+   {
+    "id": "ce13",
+    "part": "fijos",
+    "es": "Necesito una valija más [grande].",
+    "en": "I need a bigger suitcase.",
+    "p": "-e: igual con masculino y femenino",
+    "choice": "grande"
+   },
+   {
+    "id": "ce14",
+    "part": "fijos",
+    "es": "Los ejercicios de hoy son [fáciles].",
+    "en": "Today's exercises are easy.",
+    "p": "consonante + -es en plural",
+    "choice": "fácil"
+   },
+   {
+    "id": "ce15",
+    "part": "fijos",
+    "es": "Quiero una bufanda [azul].",
+    "en": "I want a blue scarf.",
+    "p": "azul: igual con masculino y femenino",
+    "choice": "azul"
+   },
+   {
+    "id": "ce16",
+    "part": "fijos",
+    "es": "Prefiero las cortinas [grises].",
+    "en": "I prefer the gray curtains.",
+    "p": "gris → grises",
+    "choice": "gris"
+   },
+   {
+    "id": "ce17",
+    "part": "fijos",
+    "es": "Los sillones [marrones] son muy cómodos.",
+    "en": "The brown armchairs are really comfortable.",
+    "p": "marrón → marrones, sin tilde",
+    "choice": "marrón"
+   },
+   {
+    "id": "ce18",
+    "part": "fijos",
+    "es": "Es una pregunta [difícil].",
+    "en": "That's a hard question.",
+    "p": "difícil: igual con masculino y femenino",
+    "choice": "difícil"
+   },
+   {
+    "id": "ce19",
+    "part": "fijos",
+    "es": "Las clases de tu profe son [interesantes].",
+    "en": "Your teacher's classes are interesting.",
+    "p": "-e → -es en plural",
+    "choice": "interesante"
+   },
+   {
+    "id": "ce20",
+    "part": "fijos",
+    "es": "Mis suegros son [jóvenes].",
+    "en": "My in-laws are young.",
+    "p": "joven → jóvenes, con tilde",
+    "choice": "joven"
+   },
+   {
+    "id": "ce21",
+    "part": "fijos",
+    "es": "Los chicos están [felices] con el perro nuevo.",
+    "en": "The kids are happy with the new dog.",
+    "p": "feliz → felices, z → c",
+    "choice": "feliz"
+   },
+   {
+    "id": "ce22",
+    "part": "fijos",
+    "es": "La gente del barrio es muy [amable].",
+    "en": "The people in the neighborhood are very kind.",
+    "p": "la gente: en español, singular",
+    "choice": "amable"
+   },
+   {
+    "id": "ce23",
+    "part": "fijos",
+    "es": "Mañana tengo dos reuniones [importantes].",
+    "en": "I have two important meetings tomorrow.",
+    "p": "-e → -es en plural",
+    "choice": "importante"
+   },
+   {
+    "id": "ce24",
+    "part": "aspecto",
+    "es": "Mi hermana es muy [alta].",
+    "en": "My sister is really tall.",
+    "p": "ser alto, alta"
+   },
+   {
+    "id": "ce25",
+    "part": "aspecto",
+    "es": "Mi jefe es [bajo] y usa anteojos.",
+    "en": "My boss is short and wears glasses.",
+    "p": "ser bajo, baja · también: petiso, de acá"
+   },
+   {
+    "id": "ce26",
+    "part": "aspecto",
+    "es": "Tiene el pelo [largo] y oscuro.",
+    "en": "She has long, dark hair.",
+    "p": "tener el pelo largo, corto"
+   },
+   {
+    "id": "ce27",
+    "part": "aspecto",
+    "es": "Mi hija tiene los ojos [verdes].",
+    "en": "My daughter has green eyes.",
+    "p": "los ojos → verdes"
+   },
+   {
+    "id": "ce28",
+    "part": "aspecto",
+    "es": "El mozo [morocho] siempre nos atiende.",
+    "en": "The dark-haired waiter always serves us.",
+    "p": "morocho = de pelo oscuro, de acá"
+   },
+   {
+    "id": "ce29",
+    "part": "aspecto",
+    "es": "¿Quién es la chica [rubia]?",
+    "en": "Who's the blonde girl?",
+    "p": "rubio, rubia"
+   },
+   {
+    "id": "ce30",
+    "part": "aspecto",
+    "es": "Mi abuelo es [pelado].",
+    "en": "My grandpa is bald.",
+    "p": "pelado = sin pelo, de acá"
+   },
+   {
+    "id": "ce31",
+    "part": "aspecto",
+    "es": "Mi cuñado tiene [barba].",
+    "en": "My brother-in-law has a beard.",
+    "p": "tener barba, bigote · sin «una»"
+   },
+   {
+    "id": "ce32",
+    "part": "aspecto",
+    "es": "Mi hijo es [flaco], como yo.",
+    "en": "My son is skinny, like me.",
+    "p": "flaco, flaca"
+   },
+   {
+    "id": "ce33",
+    "part": "aspecto",
+    "es": "El bebé tiene el pelo [enrulado], como el papá.",
+    "en": "The baby has curly hair, like his dad.",
+    "p": "enrulado = con rulos, de acá"
+   },
+   {
+    "id": "ce34",
+    "part": "aspecto",
+    "es": "Las dos nenas son [pelirrojas].",
+    "en": "Both girls are redheads.",
+    "p": "pelirrojo, pelirroja"
+   },
+   {
+    "id": "ce35",
+    "part": "caracter",
+    "es": "Tu mujer es muy [simpática].",
+    "en": "Your wife is really nice.",
+    "p": "simpático, simpática"
+   },
+   {
+    "id": "ce36",
+    "part": "caracter",
+    "es": "Mi hijo es [tímido] con la gente nueva.",
+    "en": "My son is shy with new people.",
+    "p": "tímido, tímida"
+   },
+   {
+    "id": "ce37",
+    "part": "caracter",
+    "es": "La doctora es [seria], pero muy buena.",
+    "en": "The doctor is serious, but very good.",
+    "p": "serio, seria"
+   },
+   {
+    "id": "ce38",
+    "part": "caracter",
+    "es": "Las chicas de la oficina son [divertidas].",
+    "en": "The girls at the office are fun.",
+    "p": "divertido, divertida"
+   },
+   {
+    "id": "ce39",
+    "part": "caracter",
+    "es": "Pablo es un poco [vago]: nunca lava los platos.",
+    "en": "Pablo is a little lazy: he never does the dishes.",
+    "p": "vago = que no quiere trabajar, de acá"
+   },
+   {
+    "id": "ce40",
+    "part": "caracter",
+    "es": "Ana, sos muy [generosa].",
+    "en": "Ana, you're very generous.",
+    "p": "a una mujer → generosa"
+   },
+   {
+    "id": "ce41",
+    "part": "caracter",
+    "es": "Mi abuela es [terca]: no quiere usar bastón.",
+    "en": "My grandma is stubborn: she won't use a cane.",
+    "p": "terco, terca"
+   },
+   {
+    "id": "ce42",
+    "part": "caracter",
+    "es": "Mis sobrinos son muy [cariñosos].",
+    "en": "My nephews are very affectionate.",
+    "p": "cariñoso, cariñosa"
+   },
+   {
+    "id": "ce43",
+    "part": "caracter",
+    "es": "¿Tu jefa es [exigente]?",
+    "en": "Is your boss demanding?",
+    "p": "-e: igual con él y con ella"
+   },
+   {
+    "id": "ce44",
+    "part": "caracter",
+    "es": "Mi vecino es un poco [chusma].",
+    "en": "My neighbor is a bit of a gossip.",
+    "p": "chusma = que se mete en todo, de acá · igual con él y con ella"
+   },
+   {
+    "id": "ce45",
+    "part": "caracter",
+    "es": "Mi mujer es más [paciente] que yo.",
+    "en": "My wife is more patient than I am.",
+    "p": "-e: igual con él y con ella"
+   },
+   {
+    "id": "ce46",
+    "part": "antes",
+    "es": "Es un [buen] restaurante para ir con chicos.",
+    "en": "It's a good restaurant to go to with kids.",
+    "p": "bueno → buen antes de un masculino",
+    "choice": "bueno"
+   },
+   {
+    "id": "ce47",
+    "part": "antes",
+    "es": "Hoy es un [mal] día para viajar en subte.",
+    "en": "Today is a bad day to take the subway.",
+    "p": "malo → mal antes de un masculino",
+    "choice": "malo"
+   },
+   {
+    "id": "ce48",
+    "part": "antes",
+    "es": "Buenos Aires es una [gran] ciudad.",
+    "en": "Buenos Aires is a great city.",
+    "p": "gran + sustantivo = muy buena, importante",
+    "choice": "grande"
+   },
+   {
+    "id": "ce49",
+    "part": "antes",
+    "es": "Tienen una cocina [grande].",
+    "en": "They have a big kitchen.",
+    "p": "después del sustantivo = de tamaño",
+    "choice": "grande"
+   },
+   {
+    "id": "ce50",
+    "part": "antes",
+    "es": "Es mi [primer] invierno acá.",
+    "en": "It's my first winter here.",
+    "p": "primero → primer antes de un masculino",
+    "choice": "primero"
+   },
+   {
+    "id": "ce51",
+    "part": "antes",
+    "es": "Es el [tercer] café que tomo hoy.",
+    "en": "It's the third coffee I've had today.",
+    "p": "tercero → tercer antes de un masculino",
+    "choice": "tercero"
+   },
+   {
+    "id": "ce52",
+    "part": "antes",
+    "es": "Tengo una [buena] noticia.",
+    "en": "I have some good news.",
+    "p": "con femenino no se acorta: buena",
+    "choice": "bueno"
+   },
+   {
+    "id": "ce53",
+    "part": "antes",
+    "es": "Es una [mala] idea salir sin paraguas.",
+    "en": "It's a bad idea to go out without an umbrella.",
+    "p": "con femenino no se acorta: mala",
+    "choice": "malo"
+   },
+   {
+    "id": "ce54",
+    "part": "antes",
+    "es": "Es mi [primera] vez en una cancha.",
+    "en": "It's my first time at a soccer stadium.",
+    "p": "con femenino no se acorta: primera",
+    "choice": "primero"
+   },
+   {
+    "id": "ce55",
+    "part": "antes",
+    "es": "Mi viejo es un [gran] cocinero.",
+    "en": "My dad is a great cook.",
+    "p": "gran + sustantivo = muy bueno",
+    "choice": "grande"
+   }
+  ]
+ },
+ {
+  "id": "ir-venir",
+  "name": {
+   "es": "Ir y venir, llevar y traer",
+   "en": "Come and go, take and bring"
+  },
+  "desc": {
+   "es": "Verbos que el inglés mezcla: también saber o conocer, pedir o preguntar.",
+   "en": "Verbs English mixes up: also saber or conocer (to know), pedir or preguntar (to ask)."
+  },
+  "intro": {
+   "es": "En español importa dónde está quien habla: venir y traer son hacia mí, hacia acá; ir y llevar son hacia otro lado. Por eso, cuando te llaman, no contestás «ya vengo» sino «ya voy». También hay dos verbos para «know» (saber un dato, conocer a alguien o un lugar) y dos para «ask» (pedir algo, preguntar algo).",
+   "en": "In Spanish it matters where the speaker is: venir and traer are toward me, toward here; ir and llevar are toward somewhere else. That's why, when someone calls you, you don't answer “ya vengo” but “ya voy.” There are also two verbs for “know” (saber for a fact, conocer for a person or a place) and two for “ask” (pedir to ask for something, preguntar to ask a question)."
+  },
+  "tag": {
+   "es": "ir · venir, llevar · traer",
+   "en": "come · go, take · bring"
+  },
+  "fam": [
+   "presente"
+  ],
+  "parts": [
+   {
+    "key": "ir-venir",
+    "label": {
+     "es": "ir o venir",
+     "en": "ir or venir"
+    },
+    "choice": "ir · venir"
+   },
+   {
+    "key": "llevar-traer",
+    "label": {
+     "es": "llevar o traer",
+     "en": "llevar or traer"
+    },
+    "choice": "llevar · traer"
+   },
+   {
+    "key": "saber-conocer",
+    "label": {
+     "es": "saber o conocer",
+     "en": "saber or conocer"
+    },
+    "choice": "saber · conocer"
+   },
+   {
+    "key": "pedir-preguntar",
+    "label": {
+     "es": "pedir o preguntar",
+     "en": "pedir or preguntar"
+    },
+    "choice": "pedir · preguntar"
+   }
+  ],
+  "lesson": [
+   {
+    "f": "venir, traer = hacia mí, hacia acá · ir, llevar = hacia otro lado",
+    "ex": "—¿[Venís] a casa? —Sí, ya [voy]. ¿Qué [llevo]?"
+   },
+   {
+    "f": "ya voy = estoy yendo para allá · ya vengo = salgo un minuto y vuelvo",
+    "ex": "¡Ya [voy]! · Ya [vengo], voy al kiosco."
+   },
+   {
+    "f": "saber = un dato, o cómo se hace algo · conocer = a una persona, un lugar",
+    "ex": "¿[Sabés] dónde vive? ¿[Conocés] a Ana?"
+   },
+   {
+    "f": "pedir = querer que te den algo · preguntar = querer saber algo",
+    "ex": "[Pedí] la cuenta. [Preguntá] cuánto es."
+   }
+  ],
+  "items": [
+   {
+    "id": "iv01",
+    "part": "ir-venir",
+    "es": "¡Ya [voy]! Estoy bajando.",
+    "en": "I'm coming! I'm on my way down.",
+    "p": "hacia donde estás vos → ir"
+   },
+   {
+    "id": "iv02",
+    "part": "ir-venir",
+    "es": "¿[Venís] a casa esta noche?",
+    "en": "Are you coming over to my place tonight?",
+    "p": "hacia donde estoy yo → venir"
+   },
+   {
+    "id": "iv03",
+    "part": "ir-venir",
+    "es": "Esta noche [voy] a tu casa.",
+    "en": "I'm coming over to your place tonight.",
+    "p": "yo no estoy ahí → ir, aunque en inglés sea «coming»"
+   },
+   {
+    "id": "iv04",
+    "part": "ir-venir",
+    "es": "[Vení], que te muestro algo.",
+    "en": "Come here, I'll show you something.",
+    "p": "hacia mí → venir"
+   },
+   {
+    "id": "iv05",
+    "part": "ir-venir",
+    "es": "Mañana mi hermana [viene] a Buenos Aires.",
+    "en": "My sister is coming to Buenos Aires tomorrow.",
+    "p": "hacia acá → venir"
+   },
+   {
+    "id": "iv06",
+    "part": "ir-venir",
+    "es": "¿Querés [ir] al río el domingo?",
+    "en": "Do you want to go to the river on Sunday?",
+    "p": "a otro lugar → ir"
+   },
+   {
+    "id": "iv07",
+    "part": "ir-venir",
+    "es": "Ya [vengo], voy a comprar hielo.",
+    "en": "I'll be right back. I'm going to buy ice.",
+    "p": "ya vengo = salgo un minuto y vuelvo"
+   },
+   {
+    "id": "iv08",
+    "part": "ir-venir",
+    "es": "¿A qué hora [vienen] los chicos a cenar?",
+    "en": "What time are the kids coming over for dinner?",
+    "p": "hacia acá → venir"
+   },
+   {
+    "id": "iv09",
+    "part": "ir-venir",
+    "es": "Los sábados mis viejos [vienen] a almorzar.",
+    "en": "My parents come over for lunch on Saturdays.",
+    "p": "a mi casa → venir"
+   },
+   {
+    "id": "iv10",
+    "part": "ir-venir",
+    "es": "Esperame, que [voy] con vos.",
+    "en": "Wait for me, I'm coming with you.",
+    "p": "a otro lugar → ir, aunque en inglés sea «coming»"
+   },
+   {
+    "id": "iv11",
+    "part": "ir-venir",
+    "es": "¿[Van] en auto o en colectivo?",
+    "en": "Are you guys going by car or by bus?",
+    "p": "a otro lugar → ir"
+   },
+   {
+    "id": "iv12",
+    "part": "ir-venir",
+    "es": "El plomero [viene] entre las dos y las cinco.",
+    "en": "The plumber is coming between two and five.",
+    "p": "hacia acá → venir"
+   },
+   {
+    "id": "iv13",
+    "part": "ir-venir",
+    "es": "—Chicos, ¡a comer! —¡Ya [vamos]!",
+    "en": "Kids, dinner's ready! —We're coming!",
+    "p": "hacia donde está el otro → ir"
+   },
+   {
+    "id": "iv14",
+    "part": "llevar-traer",
+    "es": "¿Me [traés] un vaso de agua?",
+    "en": "Can you bring me a glass of water?",
+    "p": "hacia mí → traer"
+   },
+   {
+    "id": "iv15",
+    "part": "llevar-traer",
+    "es": "Mañana te [llevo] el libro a tu casa.",
+    "en": "I'll bring the book over to your place tomorrow.",
+    "p": "hacia donde estás vos → llevar, aunque en inglés sea «bring»"
+   },
+   {
+    "id": "iv16",
+    "part": "llevar-traer",
+    "es": "[Llevate] un sándwich para el viaje.",
+    "en": "Take a sandwich for the trip.",
+    "p": "llevarse = irse con algo"
+   },
+   {
+    "id": "iv17",
+    "part": "llevar-traer",
+    "es": "¿Qué [llevamos] al cumple de Sofi?",
+    "en": "What should we bring to Sofi's birthday?",
+    "p": "a otro lugar → llevar"
+   },
+   {
+    "id": "iv18",
+    "part": "llevar-traer",
+    "es": "Hacemos el asado en casa: los invitados [traen] el vino.",
+    "en": "We're having the asado at our place: the guests are bringing the wine.",
+    "p": "hacia acá → traer"
+   },
+   {
+    "id": "iv19",
+    "part": "llevar-traer",
+    "es": "¿Me [llevás] a Ezeiza el jueves?",
+    "en": "Can you take me to Ezeiza on Thursday?",
+    "p": "a otro lugar → llevar"
+   },
+   {
+    "id": "iv20",
+    "part": "llevar-traer",
+    "es": "El delivery [trae] la comida en media hora.",
+    "en": "The delivery guy is bringing the food in half an hour.",
+    "p": "hacia acá → traer"
+   },
+   {
+    "id": "iv21",
+    "part": "llevar-traer",
+    "es": "Todas las mañanas [llevo] a mi hija al colegio.",
+    "en": "I take my daughter to school every morning.",
+    "p": "a otro lugar → llevar"
+   },
+   {
+    "id": "iv22",
+    "part": "llevar-traer",
+    "es": "Si venís en auto, [traé] un par de sillas.",
+    "en": "If you're coming by car, bring a couple of chairs.",
+    "p": "hacia acá → traer"
+   },
+   {
+    "id": "iv23",
+    "part": "llevar-traer",
+    "es": "Este colectivo te [lleva] hasta el centro.",
+    "en": "This bus takes you downtown.",
+    "p": "a otro lugar → llevar"
+   },
+   {
+    "id": "iv24",
+    "part": "llevar-traer",
+    "es": "¿[Llevás] la ropa al lavadero o la lavás en casa?",
+    "en": "Do you take your clothes to the laundromat or wash them at home?",
+    "p": "a otro lugar → llevar"
+   },
+   {
+    "id": "iv25",
+    "part": "llevar-traer",
+    "es": "Mi suegra siempre nos [trae] dulce de leche.",
+    "en": "My mother-in-law always brings us dulce de leche.",
+    "p": "hacia nosotros → traer"
+   },
+   {
+    "id": "iv26",
+    "part": "llevar-traer",
+    "es": "¿Me [traés] el cargador, que está en la pieza?",
+    "en": "Can you bring me the charger? It's in the bedroom.",
+    "p": "hacia mí → traer"
+   },
+   {
+    "id": "iv27",
+    "part": "saber-conocer",
+    "es": "¿[Conocés] a mi prima Lucía?",
+    "en": "Do you know my cousin Lucía?",
+    "p": "a una persona → conocer a"
+   },
+   {
+    "id": "iv28",
+    "part": "saber-conocer",
+    "es": "No [sé] cómo se llama esa calle.",
+    "en": "I don't know what that street is called.",
+    "p": "un dato → saber"
+   },
+   {
+    "id": "iv29",
+    "part": "saber-conocer",
+    "es": "¿[Sabés] cuánto sale el pasaje?",
+    "en": "Do you know how much the ticket costs?",
+    "p": "un dato → saber"
+   },
+   {
+    "id": "iv30",
+    "part": "saber-conocer",
+    "es": "[Conozco] un lugar tranquilo para charlar.",
+    "en": "I know a quiet place to talk.",
+    "p": "un lugar → conocer"
+   },
+   {
+    "id": "iv31",
+    "part": "saber-conocer",
+    "es": "Mi hijo todavía no [conoce] el mar.",
+    "en": "My son has never been to the ocean.",
+    "p": "conocer un lugar = haber estado ahí"
+   },
+   {
+    "id": "iv32",
+    "part": "saber-conocer",
+    "es": "¿Alguien [sabe] la clave del wifi?",
+    "en": "Does anyone know the Wi-Fi password?",
+    "p": "un dato → saber"
+   },
+   {
+    "id": "iv33",
+    "part": "saber-conocer",
+    "es": "[Sé] que no es fácil.",
+    "en": "I know it's not easy.",
+    "p": "saber que…"
+   },
+   {
+    "id": "iv34",
+    "part": "saber-conocer",
+    "es": "Ellos se [conocen] del trabajo.",
+    "en": "They know each other from work.",
+    "p": "a una persona → conocer"
+   },
+   {
+    "id": "iv35",
+    "part": "saber-conocer",
+    "es": "¿[Sabés] hacer locro?",
+    "en": "Do you know how to make locro?",
+    "p": "saber + infinitivo = saber cómo"
+   },
+   {
+    "id": "iv36",
+    "part": "saber-conocer",
+    "es": "Todavía no [conocemos] a los vecinos nuevos.",
+    "en": "We haven't met the new neighbors yet.",
+    "p": "a una persona → conocer a"
+   },
+   {
+    "id": "iv37",
+    "part": "saber-conocer",
+    "es": "Nadie [sabe] cuándo vuelve la luz.",
+    "en": "Nobody knows when the power is coming back.",
+    "p": "un dato → saber"
+   },
+   {
+    "id": "iv38",
+    "part": "saber-conocer",
+    "es": "¿[Conocen] Colonia? Queda acá nomás, en barco.",
+    "en": "Have you guys been to Colonia? It's really close, by boat.",
+    "p": "un lugar → conocer"
+   },
+   {
+    "id": "iv39",
+    "part": "saber-conocer",
+    "es": "No [sé] nada de fútbol.",
+    "en": "I don't know anything about soccer.",
+    "p": "saber de un tema"
+   },
+   {
+    "id": "iv40",
+    "part": "pedir-preguntar",
+    "es": "¿[Pedimos] la cuenta?",
+    "en": "Should we ask for the check?",
+    "p": "querer que te den algo → pedir"
+   },
+   {
+    "id": "iv41",
+    "part": "pedir-preguntar",
+    "es": "[Preguntale] al mozo si tienen wifi.",
+    "en": "Ask the waiter if they have Wi-Fi.",
+    "p": "querer saber → preguntar"
+   },
+   {
+    "id": "iv42",
+    "part": "pedir-preguntar",
+    "es": "¿Te puedo [pedir] un favor?",
+    "en": "Can I ask you a favor?",
+    "p": "pedir un favor"
+   },
+   {
+    "id": "iv43",
+    "part": "pedir-preguntar",
+    "es": "¿Te puedo [preguntar] algo?",
+    "en": "Can I ask you something?",
+    "p": "querer saber → preguntar"
+   },
+   {
+    "id": "iv44",
+    "part": "pedir-preguntar",
+    "es": "Los chicos [preguntan] todo.",
+    "en": "The kids ask about everything.",
+    "p": "querer saber → preguntar"
+   },
+   {
+    "id": "iv45",
+    "part": "pedir-preguntar",
+    "es": "Mi hija siempre [pide] helado de postre.",
+    "en": "My daughter always asks for ice cream for dessert.",
+    "p": "querer que te den algo → pedir"
+   },
+   {
+    "id": "iv46",
+    "part": "pedir-preguntar",
+    "es": "Voy a [preguntar] cuánto sale.",
+    "en": "I'm going to ask how much it is.",
+    "p": "querer saber → preguntar"
+   },
+   {
+    "id": "iv47",
+    "part": "pedir-preguntar",
+    "es": "Voy a [pedir] un descuento.",
+    "en": "I'm going to ask for a discount.",
+    "p": "querer que te den algo → pedir"
+   },
+   {
+    "id": "iv48",
+    "part": "pedir-preguntar",
+    "es": "En la aduana te [preguntan] qué traés.",
+    "en": "At customs they ask you what you're bringing in.",
+    "p": "querer saber → preguntar"
+   },
+   {
+    "id": "iv49",
+    "part": "pedir-preguntar",
+    "es": "En la entrada te [piden] el documento.",
+    "en": "At the entrance they ask you for ID.",
+    "p": "querer que les des algo → pedir"
+   },
+   {
+    "id": "iv50",
+    "part": "pedir-preguntar",
+    "es": "[Pedile] perdón a tu hermano.",
+    "en": "Tell your brother you're sorry.",
+    "p": "pedir perdón, pedir permiso"
+   },
+   {
+    "id": "iv51",
+    "part": "pedir-preguntar",
+    "es": "Si no entendés, [preguntá].",
+    "en": "If you don't understand, ask.",
+    "p": "querer saber → preguntar"
+   },
+   {
+    "id": "iv52",
+    "part": "pedir-preguntar",
+    "es": "Siempre me [preguntan] de dónde soy.",
+    "en": "People always ask me where I'm from.",
+    "p": "querer saber → preguntar"
+   }
+  ]
+ },
+ {
+  "id": "participios",
+  "name": {
+   "es": "Abierto, cerrado, roto",
+   "en": "Open, closed, broken"
+  },
+  "desc": {
+   "es": "Cómo quedó algo: está abierto, está roto, me quedé dormido.",
+   "en": "The state something is in: está abierto, está roto, me quedé dormido."
+  },
+  "intro": {
+   "es": "El participio cuenta cómo quedó algo después de una acción: cerraron el banco, y ahora el banco está cerrado. Se forma con -ado (cerrar → cerrado) o -ido (perder → perdido) y cambia como un adjetivo: la puerta está cerrada. Unos pocos son irregulares, y se usan muchísimo: abierto, roto, hecho, escrito, puesto.",
+   "en": "A participle says how something ended up after an action: they closed the bank, and now the bank is closed. You form it with -ado (cerrar → cerrado) or -ido (perder → perdido), and it changes like an adjective: la puerta está cerrada. A few are irregular, and they come up all the time: abierto, roto, hecho, escrito, puesto."
+  },
+  "tag": {
+   "es": "participios",
+   "en": "participles"
+  },
+  "fam": [
+   "ser-estar",
+   "pasado"
+  ],
+  "parts": [
+   {
+    "key": "regulares",
+    "label": {
+     "es": "-ado, -ido: cerrado, perdido",
+     "en": "-ado, -ido: closed, lost"
+    }
+   },
+   {
+    "key": "irregulares",
+    "label": {
+     "es": "abierto, roto, hecho, escrito",
+     "en": "irregular: open, broken, done"
+    }
+   },
+   {
+    "key": "accion",
+    "label": {
+     "es": "está cerrando / está cerrado",
+     "en": "closing / closed"
+    },
+    "choice": "gerundio · participio"
+   },
+   {
+    "key": "quedar",
+    "label": {
+     "es": "me quedé dormido, quedó listo",
+     "en": "how it ended up: quedar"
+    }
+   }
+  ],
+  "lesson": [
+   {
+    "f": "-ar → -ado · -er, -ir → -ido · cambia como un adjetivo",
+    "ex": "El banco está [cerrado]. Las luces están [prendidas]."
+   },
+   {
+    "f": "abrir → abierto · romper → roto · hacer → hecho · escribir → escrito · poner → puesto · ver → visto · morir → muerto",
+    "ex": "El ascensor está [roto]. La mesa está [puesta]."
+   },
+   {
+    "f": "pasa ahora → está cerrando · ya pasó → está cerrado · una posición → sentado, parado, acostado",
+    "ex": "El súper [está cerrando]. El museo [está cerrado]."
+   },
+   {
+    "f": "quedar, quedarse + participio o adjetivo = cómo terminó",
+    "ex": "Me quedé [dormido]. La torta [quedó] riquísima."
+   }
+  ],
+  "items": [
+   {
+    "id": "pa01",
+    "part": "regulares",
+    "es": "El banco está [cerrado] hoy.",
+    "en": "The bank is closed today.",
+    "p": "cerrar → cerrado",
+    "choice": "cerrar"
+   },
+   {
+    "id": "pa02",
+    "part": "regulares",
+    "es": "La luz del baño está [prendida].",
+    "en": "The bathroom light is on.",
+    "p": "prender → prendida · la luz",
+    "choice": "prender"
+   },
+   {
+    "id": "pa03",
+    "part": "regulares",
+    "es": "Los platos ya están [lavados].",
+    "en": "The dishes are already washed.",
+    "p": "lavar → lavados · los platos",
+    "choice": "lavar"
+   },
+   {
+    "id": "pa04",
+    "part": "regulares",
+    "es": "Estamos [perdidos], ¿nos ayudás?",
+    "en": "We're lost. Can you help us?",
+    "p": "perder → perdidos · nosotros",
+    "choice": "perder"
+   },
+   {
+    "id": "pa05",
+    "part": "regulares",
+    "es": "La calle está [cortada] por una marcha.",
+    "en": "The street is blocked off because of a protest march.",
+    "p": "cortar → cortada · una calle cortada = no se puede pasar",
+    "choice": "cortar"
+   },
+   {
+    "id": "pa06",
+    "part": "regulares",
+    "es": "Este asiento está [ocupado].",
+    "en": "This seat is taken.",
+    "p": "ocupar → ocupado",
+    "choice": "ocupar"
+   },
+   {
+    "id": "pa07",
+    "part": "regulares",
+    "es": "La cuenta ya está [pagada].",
+    "en": "The check is already paid.",
+    "p": "pagar → pagada",
+    "choice": "pagar"
+   },
+   {
+    "id": "pa08",
+    "part": "regulares",
+    "es": "Tu celular está [apagado].",
+    "en": "Your phone is off.",
+    "p": "apagar → apagado",
+    "choice": "apagar"
+   },
+   {
+    "id": "pa09",
+    "part": "regulares",
+    "es": "Quiero medio kilo de carne [picada].",
+    "en": "I'd like half a kilo of ground beef.",
+    "p": "picar → picada · carne picada",
+    "choice": "picar"
+   },
+   {
+    "id": "pa10",
+    "part": "regulares",
+    "es": "Las entradas están [agotadas].",
+    "en": "The tickets are sold out.",
+    "p": "agotar → agotadas",
+    "choice": "agotar"
+   },
+   {
+    "id": "pa11",
+    "part": "regulares",
+    "es": "Mi hija está [resfriada].",
+    "en": "My daughter has a cold.",
+    "p": "resfriarse → resfriada",
+    "choice": "resfriarse"
+   },
+   {
+    "id": "pa12",
+    "part": "regulares",
+    "es": "El vuelo está [demorado].",
+    "en": "The flight is delayed.",
+    "p": "demorar → demorado",
+    "choice": "demorar"
+   },
+   {
+    "id": "pa13",
+    "part": "regulares",
+    "es": "¿Esta mesa está [reservada]?",
+    "en": "Is this table reserved?",
+    "p": "reservar → reservada",
+    "choice": "reservar"
+   },
+   {
+    "id": "pa14",
+    "part": "irregulares",
+    "es": "La farmacia está [abierta] toda la noche.",
+    "en": "The pharmacy is open all night.",
+    "p": "abrir → abierta",
+    "choice": "abrir"
+   },
+   {
+    "id": "pa15",
+    "part": "irregulares",
+    "es": "El ascensor está [roto] otra vez.",
+    "en": "The elevator is broken again.",
+    "p": "romper → roto",
+    "choice": "romper"
+   },
+   {
+    "id": "pa16",
+    "part": "irregulares",
+    "es": "La cama no está [hecha].",
+    "en": "The bed isn't made.",
+    "p": "hacer → hecha",
+    "choice": "hacer"
+   },
+   {
+    "id": "pa17",
+    "part": "irregulares",
+    "es": "La dirección está [escrita] en el papel.",
+    "en": "The address is written on the paper.",
+    "p": "escribir → escrita",
+    "choice": "escribir"
+   },
+   {
+    "id": "pa18",
+    "part": "irregulares",
+    "es": "La mesa ya está [puesta].",
+    "en": "The table is already set.",
+    "p": "poner → puesta · poner la mesa",
+    "choice": "poner"
+   },
+   {
+    "id": "pa19",
+    "part": "irregulares",
+    "es": "Las plantas están [muertas]: nadie las regó.",
+    "en": "The plants are dead: nobody watered them.",
+    "p": "morir → muertas",
+    "choice": "morir"
+   },
+   {
+    "id": "pa20",
+    "part": "irregulares",
+    "es": "El problema está [resuelto].",
+    "en": "The problem is solved.",
+    "p": "resolver → resuelto",
+    "choice": "resolver"
+   },
+   {
+    "id": "pa21",
+    "part": "irregulares",
+    "es": "Cuidado, hay un vaso [roto] en el piso.",
+    "en": "Careful, there's a broken glass on the floor.",
+    "p": "romper → roto",
+    "choice": "romper"
+   },
+   {
+    "id": "pa22",
+    "part": "irregulares",
+    "es": "Los ravioles están [hechos] a mano.",
+    "en": "The ravioli are handmade.",
+    "p": "hacer → hechos · hechos a mano",
+    "choice": "hacer"
+   },
+   {
+    "id": "pa23",
+    "part": "irregulares",
+    "es": "Hay un perro [suelto] en la plaza.",
+    "en": "There's a loose dog in the park.",
+    "p": "soltar → suelto",
+    "choice": "soltar"
+   },
+   {
+    "id": "pa24",
+    "part": "irregulares",
+    "es": "¿Las empanadas son [fritas] o al horno?",
+    "en": "Are the empanadas fried or baked?",
+    "p": "freír → fritas",
+    "choice": "freír"
+   },
+   {
+    "id": "pa25",
+    "part": "irregulares",
+    "es": "El auto está [cubierto] de hojas.",
+    "en": "The car is covered in leaves.",
+    "p": "cubrir → cubierto",
+    "choice": "cubrir"
+   },
+   {
+    "id": "pa26",
+    "part": "irregulares",
+    "es": "Dejaste la heladera [abierta].",
+    "en": "You left the fridge open.",
+    "p": "dejar algo abierto",
+    "choice": "abrir"
+   },
+   {
+    "id": "pa27",
+    "part": "accion",
+    "es": "Apurate, el súper [está cerrando].",
+    "en": "Hurry up, the supermarket is closing.",
+    "p": "pasa ahora → gerundio"
+   },
+   {
+    "id": "pa28",
+    "part": "accion",
+    "es": "Es tarde, el museo ya [está cerrado].",
+    "en": "It's late. The museum is already closed.",
+    "p": "el resultado → participio"
+   },
+   {
+    "id": "pa29",
+    "part": "accion",
+    "es": "[Están arreglando] el ascensor.",
+    "en": "They're fixing the elevator.",
+    "p": "pasa ahora → gerundio"
+   },
+   {
+    "id": "pa30",
+    "part": "accion",
+    "es": "El ascensor ya [está arreglado].",
+    "en": "The elevator is fixed now.",
+    "p": "el resultado → participio"
+   },
+   {
+    "id": "pa31",
+    "part": "accion",
+    "es": "[Estoy escribiendo] un mail.",
+    "en": "I'm writing an email.",
+    "p": "pasa ahora → gerundio"
+   },
+   {
+    "id": "pa32",
+    "part": "accion",
+    "es": "El cartel [está escrito] en inglés.",
+    "en": "The sign is written in English.",
+    "p": "el resultado → participio"
+   },
+   {
+    "id": "pa33",
+    "part": "accion",
+    "es": "[Están pintando] la casa de al lado.",
+    "en": "They're painting the house next door.",
+    "p": "pasa ahora → gerundio"
+   },
+   {
+    "id": "pa34",
+    "part": "accion",
+    "es": "La puerta [está pintada] de rojo.",
+    "en": "The door is painted red.",
+    "p": "el resultado → participio"
+   },
+   {
+    "id": "pa35",
+    "part": "accion",
+    "es": "Mi hermano [está sentado] en la última mesa.",
+    "en": "My brother is sitting at the last table.",
+    "p": "una posición → participio, aunque en inglés sea «sitting»"
+   },
+   {
+    "id": "pa36",
+    "part": "accion",
+    "es": "Hay un señor [parado] en la puerta.",
+    "en": "There's a man standing at the door.",
+    "p": "una posición → participio · parado = de pie, de acá"
+   },
+   {
+    "id": "pa37",
+    "part": "accion",
+    "es": "Estoy [acostada], me duele la cabeza.",
+    "en": "I'm lying down. My head hurts.",
+    "p": "una posición → participio"
+   },
+   {
+    "id": "pa38",
+    "part": "accion",
+    "es": "El gato [está escondido] atrás del sillón.",
+    "en": "The cat is hiding behind the couch.",
+    "p": "una posición → participio"
+   },
+   {
+    "id": "pa39",
+    "part": "accion",
+    "es": "La cena [está servida].",
+    "en": "Dinner is served.",
+    "p": "el resultado → participio"
+   },
+   {
+    "id": "pa40",
+    "part": "quedar",
+    "es": "Me quedé [dormido] en el colectivo.",
+    "en": "I fell asleep on the bus.",
+    "p": "quedarse dormido = dormirse sin querer",
+    "choice": "dormir"
+   },
+   {
+    "id": "pa41",
+    "part": "quedar",
+    "es": "El departamento [quedó] hermoso con esa pintura.",
+    "en": "The apartment turned out beautiful with that paint.",
+    "p": "quedar + cómo = el resultado",
+    "choice": "quedar"
+   },
+   {
+    "id": "pa42",
+    "part": "quedar",
+    "es": "La torta me [quedó] un poco seca.",
+    "en": "My cake came out a little dry.",
+    "p": "me quedó = así salió lo que hice",
+    "choice": "quedar"
+   },
+   {
+    "id": "pa43",
+    "part": "quedar",
+    "es": "Quedamos [agotados] después de la mudanza.",
+    "en": "We ended up exhausted after the move.",
+    "p": "quedar agotado = terminar muy cansado",
+    "choice": "agotar"
+   },
+   {
+    "id": "pa44",
+    "part": "quedar",
+    "es": "La reunión quedó [confirmada] para el jueves.",
+    "en": "The meeting is confirmed for Thursday.",
+    "p": "quedar confirmado · la reunión",
+    "choice": "confirmar"
+   },
+   {
+    "id": "pa45",
+    "part": "quedar",
+    "es": "El auto quedó mal [estacionado].",
+    "en": "The car was left badly parked.",
+    "p": "quedar mal estacionado",
+    "choice": "estacionar"
+   },
+   {
+    "id": "pa46",
+    "part": "quedar",
+    "es": "La ventana quedó mal [cerrada].",
+    "en": "The window wasn't closed properly.",
+    "p": "quedar mal cerrada = no del todo",
+    "choice": "cerrar"
+   },
+   {
+    "id": "pa47",
+    "part": "quedar",
+    "es": "Quedé [encantada] con el curso.",
+    "en": "I was delighted with the course.",
+    "p": "quedar encantado, encantada",
+    "choice": "encantar"
+   },
+   {
+    "id": "pa48",
+    "part": "quedar",
+    "es": "¿[Quedó] claro o lo explico de nuevo?",
+    "en": "Is that clear, or should I explain it again?",
+    "p": "quedó claro = se entendió",
+    "choice": "quedar"
+   },
+   {
+    "id": "pa49",
+    "part": "quedar",
+    "es": "El ascensor quedó [trabado] entre dos pisos.",
+    "en": "The elevator got stuck between two floors.",
+    "p": "trabar → trabado",
+    "choice": "trabar"
+   },
+   {
+    "id": "pa50",
+    "part": "quedar",
+    "es": "Mi hijo se quedó [callado] toda la cena.",
+    "en": "My son stayed quiet all through dinner.",
+    "p": "quedarse callado = no hablar",
+    "choice": "callar"
+   },
+   {
+    "id": "pa51",
+    "part": "quedar",
+    "es": "Nos quedamos [parados] todo el recital.",
+    "en": "We stayed standing for the whole concert.",
+    "p": "quedarse parado = de pie, de acá",
+    "choice": "parar"
+   },
+   {
+    "id": "pa52",
+    "part": "quedar",
+    "es": "Todo quedó [anotado] en el cuaderno.",
+    "en": "It's all written down in the notebook.",
+    "p": "anotar → anotado",
+    "choice": "anotar"
+   }
+  ]
+ },
+ {
+  "id": "vamos-dale",
+  "name": {
+   "es": "¿Vamos? Dale",
+   "en": "Shall we? Sure!"
+  },
+  "desc": {
+   "es": "Proponer, aceptar, decir que no y estar de acuerdo.",
+   "en": "Suggesting, accepting, saying no, and agreeing."
+  },
+  "intro": {
+   "es": "Para proponer algo alcanza con una pregunta en presente: «¿Y si pedimos una pizza?», «¿Te parece si vamos mañana?». Para decir que sí, lo más porteño es «dale». Para decir que no, acá rara vez va un «no» solo: primero algo amable («me encantaría, pero…») y después el motivo («es que trabajo hasta tarde»).",
+   "en": "To suggest something, a question in the present is enough: “¿Y si pedimos una pizza?”, “¿Te parece si vamos mañana?” To say yes, the most porteño answer is “dale.” To say no, people here rarely say just “no”: first something kind (“me encantaría, pero…”), then the reason (“es que trabajo hasta tarde”)."
+  },
+  "tag": {
+   "es": "proponer y responder",
+   "en": "suggesting and replying"
+  },
+  "fam": [
+   "futuro",
+   "conectores"
+  ],
+  "parts": [
+   {
+    "key": "proponer",
+    "label": {
+     "es": "¿y si…?, ¿te parece si…?",
+     "en": "suggesting"
+    }
+   },
+   {
+    "key": "aceptar",
+    "label": {
+     "es": "dale, de una, buenísimo",
+     "en": "saying yes"
+    }
+   },
+   {
+    "key": "negarse",
+    "label": {
+     "es": "me encantaría, pero…",
+     "en": "saying no nicely"
+    }
+   },
+   {
+    "key": "acuerdo",
+    "label": {
+     "es": "tenés razón, para nada, depende",
+     "en": "agreeing and disagreeing"
+    }
+   }
+  ],
+  "lesson": [
+   {
+    "f": "¿y si…? · ¿por qué no…? · ¿te parece si…? + presente",
+    "ex": "¿[Y si] pedimos una pizza? ¿[Te parece si] vamos mañana?"
+   },
+   {
+    "f": "sí: dale · de una · buenísimo · obvio · bueno",
+    "ex": "—¿Vamos al río? —[Dale], ¿a qué hora?"
+   },
+   {
+    "f": "no: primero lo amable, después el motivo · me encantaría, pero… · es que…",
+    "ex": "[Me encantaría], pero trabajo hasta tarde."
+   },
+   {
+    "f": "tenés razón · estoy de acuerdo · para nada · depende",
+    "ex": "[Estoy de acuerdo] con vos. —¿Te molesta? —[Para nada]."
+   }
+  ],
+  "items": [
+   {
+    "id": "vd01",
+    "part": "proponer",
+    "es": "¿[Y si] pedimos una pizza?",
+    "en": "How about we order a pizza?",
+    "p": "¿y si + presente?"
+   },
+   {
+    "id": "vd02",
+    "part": "proponer",
+    "es": "¿[Por qué no] vamos caminando?",
+    "en": "Why don't we walk?",
+    "p": "¿por qué no + presente?"
+   },
+   {
+    "id": "vd03",
+    "part": "proponer",
+    "es": "¿[Te parece si] lo dejamos para mañana?",
+    "en": "Is it OK with you if we leave it for tomorrow?",
+    "p": "¿te parece si + presente?"
+   },
+   {
+    "id": "vd04",
+    "part": "proponer",
+    "es": "¿[Vamos a] tomar algo después del laburo?",
+    "en": "Should we go get a drink after work?",
+    "p": "¿vamos a + infinitivo?"
+   },
+   {
+    "id": "vd05",
+    "part": "proponer",
+    "es": "¿[Tenés ganas de] ir al cine el viernes?",
+    "en": "Do you feel like going to the movies on Friday?",
+    "p": "tener ganas de + infinitivo"
+   },
+   {
+    "id": "vd06",
+    "part": "proponer",
+    "es": "¿[Qué te parece si] invitamos a los vecinos?",
+    "en": "What do you think about inviting the neighbors?",
+    "p": "¿qué te parece si + presente?"
+   },
+   {
+    "id": "vd07",
+    "part": "proponer",
+    "es": "¿[Y si] nos vemos en la esquina?",
+    "en": "How about we meet on the corner?",
+    "p": "¿y si + presente?"
+   },
+   {
+    "id": "vd08",
+    "part": "proponer",
+    "es": "¿[Por qué no] le preguntás al encargado?",
+    "en": "Why don't you ask the super?",
+    "p": "¿por qué no…? · también para aconsejar"
+   },
+   {
+    "id": "vd09",
+    "part": "proponer",
+    "es": "¿[Nos juntamos] el domingo a la tarde?",
+    "en": "Should we get together on Sunday afternoon?",
+    "p": "juntarse = verse con amigos, de acá"
+   },
+   {
+    "id": "vd10",
+    "part": "proponer",
+    "es": "¿[Te copa] ir a un recital?",
+    "en": "Are you up for going to a concert?",
+    "p": "te copa = te gusta la idea, de acá, informal"
+   },
+   {
+    "id": "vd11",
+    "part": "proponer",
+    "es": "¿[Les parece bien] a las nueve?",
+    "en": "Does nine o'clock work for you guys?",
+    "p": "¿les parece bien…? · a ustedes"
+   },
+   {
+    "id": "vd12",
+    "part": "proponer",
+    "es": "[Te invito] a tomar un helado.",
+    "en": "Let me treat you to an ice cream.",
+    "p": "te invito = pago yo"
+   },
+   {
+    "id": "vd13",
+    "part": "proponer",
+    "es": "¿Y si [mejor] nos quedamos en casa?",
+    "en": "How about we stay home instead?",
+    "p": "mejor = en vez de eso"
+   },
+   {
+    "id": "vd14",
+    "part": "aceptar",
+    "es": "—¿Vamos al río? —[Dale], ¿a qué hora?",
+    "en": "Should we go to the river? —Sure, what time?",
+    "p": "dale = sí, de acuerdo, de acá"
+   },
+   {
+    "id": "vd15",
+    "part": "aceptar",
+    "es": "—¿Pedimos empanadas? —¡[De una]!",
+    "en": "Should we order empanadas? —Absolutely!",
+    "p": "de una = sí, con ganas, de acá, informal"
+   },
+   {
+    "id": "vd16",
+    "part": "aceptar",
+    "es": "—Te paso a buscar a las ocho. —[Buenísimo], te espero abajo.",
+    "en": "I'll pick you up at eight. —Great, I'll wait for you downstairs.",
+    "p": "buenísimo = perfecto, genial"
+   },
+   {
+    "id": "vd17",
+    "part": "aceptar",
+    "es": "—¿Me ayudás con la mudanza? —[Obvio], contá conmigo.",
+    "en": "Will you help me with the move? —Of course, count on me.",
+    "p": "obvio = claro que sí, informal"
+   },
+   {
+    "id": "vd18",
+    "part": "aceptar",
+    "es": "—¿Querés más café? —[Bueno], gracias.",
+    "en": "Do you want more coffee? —OK, thanks.",
+    "p": "bueno = sí, está bien"
+   },
+   {
+    "id": "vd19",
+    "part": "aceptar",
+    "es": "—¿Te parece el martes? —[Me parece bien].",
+    "en": "How does Tuesday sound? —Sounds good to me.",
+    "p": "me parece bien"
+   },
+   {
+    "id": "vd20",
+    "part": "aceptar",
+    "es": "—¿Puedo abrir la ventana? —[Sí, claro].",
+    "en": "Can I open the window? —Yes, of course.",
+    "p": "sí, claro · para dar permiso"
+   },
+   {
+    "id": "vd21",
+    "part": "aceptar",
+    "es": "—¿Nos acompañan al museo? —[Con mucho gusto].",
+    "en": "Will you come to the museum with us? —With pleasure.",
+    "p": "con mucho gusto · más formal"
+   },
+   {
+    "id": "vd22",
+    "part": "aceptar",
+    "es": "¿Van a la plaza? [Me sumo].",
+    "en": "Are you going to the park? I'm in.",
+    "p": "sumarse = ir también, de acá"
+   },
+   {
+    "id": "vd23",
+    "part": "aceptar",
+    "es": "—¿Vas a ver el partido? —¡[Más vale]!",
+    "en": "Are you going to watch the game? —You bet!",
+    "p": "más vale = claro que sí, de acá"
+   },
+   {
+    "id": "vd24",
+    "part": "aceptar",
+    "es": "—Yo llevo el postre. —[Perfecto], nosotros el vino.",
+    "en": "I'll bring dessert. —Perfect, we'll bring the wine.",
+    "p": "perfecto"
+   },
+   {
+    "id": "vd25",
+    "part": "aceptar",
+    "es": "[Listo], quedamos así.",
+    "en": "All set, that's the plan.",
+    "p": "listo, quedamos así = el plan está hecho"
+   },
+   {
+    "id": "vd26",
+    "part": "aceptar",
+    "es": "—¿Vamos en bici? —[Buena idea], hay sol.",
+    "en": "Should we go by bike? —Good idea, it's sunny.",
+    "p": "buena idea"
+   },
+   {
+    "id": "vd27",
+    "part": "negarse",
+    "es": "[Me encantaría], pero trabajo hasta tarde.",
+    "en": "I'd love to, but I'm working late.",
+    "p": "me encantaría, pero… · primero lo amable"
+   },
+   {
+    "id": "vd28",
+    "part": "negarse",
+    "es": "No puedo, [es que] tengo turno con el médico.",
+    "en": "I can't. It's just that I have a doctor's appointment.",
+    "p": "es que + el motivo"
+   },
+   {
+    "id": "vd29",
+    "part": "negarse",
+    "es": "Gracias por invitarme, pero [hoy no puedo].",
+    "en": "Thanks for inviting me, but I can't today.",
+    "p": "hoy no puedo"
+   },
+   {
+    "id": "vd30",
+    "part": "negarse",
+    "es": "Estoy cansada, [mejor] lo dejamos para otro día.",
+    "en": "I'm tired. Let's leave it for another day instead.",
+    "p": "mejor + presente = otra propuesta"
+   },
+   {
+    "id": "vd31",
+    "part": "negarse",
+    "es": "¡Qué pena! [Justo] ese día viajo a Córdoba.",
+    "en": "What a shame! That's the exact day I'm going to Córdoba.",
+    "p": "justo = exactamente ese día"
+   },
+   {
+    "id": "vd32",
+    "part": "negarse",
+    "es": "No, gracias, [estoy bien] así.",
+    "en": "No thanks, I'm good.",
+    "p": "estoy bien así = no quiero más"
+   },
+   {
+    "id": "vd33",
+    "part": "negarse",
+    "es": "Esta vez no puedo, pero [la próxima] voy seguro.",
+    "en": "I can't this time, but next time I'll be there for sure.",
+    "p": "la próxima = la próxima vez"
+   },
+   {
+    "id": "vd34",
+    "part": "negarse",
+    "es": "[Perdoná], me olvidé de que hoy tengo clase.",
+    "en": "Sorry, I forgot I have class today.",
+    "p": "perdoná · también: perdón, disculpá"
+   },
+   {
+    "id": "vd35",
+    "part": "negarse",
+    "es": "Los lunes [se me complica], ¿puede ser el martes?",
+    "en": "Mondays are tricky for me. Could it be Tuesday?",
+    "p": "se me complica = casi no puedo, de acá"
+   },
+   {
+    "id": "vd36",
+    "part": "negarse",
+    "es": "[Te agradezco], pero no como carne.",
+    "en": "I appreciate it, but I don't eat meat.",
+    "p": "te agradezco = gracias, más formal"
+   },
+   {
+    "id": "vd37",
+    "part": "negarse",
+    "es": "Hoy [paso], estoy muerta.",
+    "en": "I'll pass today. I'm beat.",
+    "p": "paso = esta vez no, informal"
+   },
+   {
+    "id": "vd38",
+    "part": "negarse",
+    "es": "[No sé si] voy a poder, te aviso.",
+    "en": "I don't know if I'll be able to. I'll let you know.",
+    "p": "no sé si… · ni sí ni no"
+   },
+   {
+    "id": "vd39",
+    "part": "negarse",
+    "es": "¿Lo podemos [dejar para] la semana que viene?",
+    "en": "Can we leave it for next week?",
+    "p": "dejar para = cambiar la fecha"
+   },
+   {
+    "id": "vd40",
+    "part": "acuerdo",
+    "es": "[Tenés razón], es más rápido en subte.",
+    "en": "You're right, it's faster by subway.",
+    "p": "tener razón"
+   },
+   {
+    "id": "vd41",
+    "part": "acuerdo",
+    "es": "[Estoy de acuerdo] con vos.",
+    "en": "I agree with you.",
+    "p": "estar de acuerdo con"
+   },
+   {
+    "id": "vd42",
+    "part": "acuerdo",
+    "es": "[No estoy de acuerdo]: para mí es caro.",
+    "en": "I don't agree. I think it's expensive.",
+    "p": "no estar de acuerdo"
+   },
+   {
+    "id": "vd43",
+    "part": "acuerdo",
+    "es": "—¿Te molesta el ruido? —[Para nada].",
+    "en": "Does the noise bother you? —Not at all.",
+    "p": "para nada = no, nada"
+   },
+   {
+    "id": "vd44",
+    "part": "acuerdo",
+    "es": "—¿Es mejor alquilar o comprar? —[Depende].",
+    "en": "Is it better to rent or to buy? —It depends.",
+    "p": "depende · depende de…"
+   },
+   {
+    "id": "vd45",
+    "part": "acuerdo",
+    "es": "[Para mí], el mejor helado es el de acá a la vuelta.",
+    "en": "If you ask me, the best ice cream is the one around the corner.",
+    "p": "para mí = en mi opinión"
+   },
+   {
+    "id": "vd46",
+    "part": "acuerdo",
+    "es": "¿[Qué opinás] del plan?",
+    "en": "What's your opinion of the plan?",
+    "p": "¿qué opinás de…? · también: ¿qué pensás de…?"
+   },
+   {
+    "id": "vd47",
+    "part": "acuerdo",
+    "es": "—Este barrio es muy tranquilo. —[Es verdad], no se escucha nada.",
+    "en": "This neighborhood is really quiet. —It's true, you can't hear a thing.",
+    "p": "es verdad · también: es cierto"
+   },
+   {
+    "id": "vd48",
+    "part": "acuerdo",
+    "es": "—Es carísimo. —[Sí, pero] queda cerca de todo.",
+    "en": "It's really expensive. —Yes, but it's close to everything.",
+    "p": "sí, pero… = de acuerdo en parte"
+   },
+   {
+    "id": "vd49",
+    "part": "acuerdo",
+    "es": "[Me parece que] no hace falta.",
+    "en": "It seems to me there's no need.",
+    "p": "me parece que… · un «no» más suave"
+   },
+   {
+    "id": "vd50",
+    "part": "acuerdo",
+    "es": "[Ni loco] manejo en el centro.",
+    "en": "No way am I driving downtown.",
+    "p": "ni loco, ni loca = de ninguna manera, de acá"
+   },
+   {
+    "id": "vd51",
+    "part": "acuerdo",
+    "es": "—El de la esquina es mejor. —¿[Te parece]?",
+    "en": "The one on the corner is better. —You think so?",
+    "p": "¿te parece? = no estoy tan seguro"
+   },
+   {
+    "id": "vd52",
+    "part": "acuerdo",
+    "es": "Yo [pienso lo mismo].",
+    "en": "I think the same thing.",
+    "p": "pensar lo mismo = estar de acuerdo"
+   }
+  ]
+ },
+ {
+  "id": "anecdota",
+  "name": {
+   "es": "Contar una anécdota",
+   "en": "Telling what happened to you"
+  },
+  "desc": {
+   "es": "Los tres pasados juntos: llegué, llovía, se había ido.",
+   "en": "The three past tenses together: llegué, llovía, se había ido."
+  },
+  "intro": {
+   "es": "Una anécdota usa tres pasados: el pretérito cuenta lo que pasó (llegué), el imperfecto pinta la escena (llovía) y el pluscuamperfecto va más atrás (el tren ya se había ido). «Iba a…» cuenta los planes que no salieron. Y para que te sigan escuchando: «resulta que…», «justo», «menos mal».",
+   "en": "An anecdote uses three past tenses: the preterite says what happened (llegué), the imperfect paints the scene (llovía), and the pluperfect goes further back (el tren ya se había ido). “Iba a…” tells the plans that fell through. And to keep people listening: “resulta que…,” “justo,” “menos mal.”"
+  },
+  "tag": {
+   "es": "anécdotas",
+   "en": "anecdotes"
+  },
+  "fam": [
+   "pasado"
+  ],
+  "parts": [
+   {
+    "key": "tres",
+    "label": {
+     "es": "llegué, llovía, se había ido",
+     "en": "the three past tenses"
+    },
+    "choice": "pretérito · imperfecto · había…"
+   },
+   {
+    "key": "planes",
+    "label": {
+     "es": "iba a…, pero",
+     "en": "plans that fell through"
+    }
+   },
+   {
+    "key": "cambia",
+    "label": {
+     "es": "sabía / supe, conocía / conocí",
+     "en": "verbs that change meaning"
+    }
+   },
+   {
+    "key": "contar",
+    "label": {
+     "es": "resulta que, justo, menos mal",
+     "en": "keeping them listening"
+    }
+   }
+  ],
+  "lesson": [
+   {
+    "f": "llegué = lo que pasó · llovía = la escena · se había ido = antes de eso",
+    "ex": "Cuando [llegué], [llovía] y el tren ya [se había ido]."
+   },
+   {
+    "f": "iba a · quería · pensaba · tenía que + infinitivo, pero… = el plan que no salió",
+    "ex": "[Iba a] llamarte, pero me quedé dormida."
+   },
+   {
+    "f": "casi + presente = no pasó por poco",
+    "ex": "Casi [pierdo] el avión."
+   },
+   {
+    "f": "supe = me enteré · conocí = la primera vez · quise = lo intenté · no quise = dije que no · pude = lo logré",
+    "ex": "Yo no [sabía] nada: lo [supe] ayer."
+   },
+   {
+    "f": "resulta que · justo · menos mal que · de golpe · la cuestión es que",
+    "ex": "[Resulta que] el señor era mi vecino."
+   }
+  ],
+  "items": [
+   {
+    "id": "an01",
+    "part": "tres",
+    "es": "[Perdí] el celular que me habían regalado para mi cumple.",
+    "en": "I lost the phone they'd given me for my birthday.",
+    "p": "lo que pasó",
+    "chips": [
+     {
+      "es": "perdí: pretérito",
+      "en": "perdí: preterite"
+     },
+     {
+      "es": "habían regalado: pluscuamperfecto",
+      "en": "habían regalado: pluperfect"
+     }
+    ]
+   },
+   {
+    "id": "an02",
+    "part": "tres",
+    "es": "Abrí la heladera y alguien [se había comido] mi postre.",
+    "en": "I opened the fridge, and someone had eaten my dessert.",
+    "p": "antes de abrirla",
+    "chips": [
+     {
+      "es": "abrí: pretérito",
+      "en": "abrí: preterite"
+     },
+     {
+      "es": "se había comido: pluscuamperfecto",
+      "en": "se había comido: pluperfect"
+     }
+    ]
+   },
+   {
+    "id": "an03",
+    "part": "tres",
+    "es": "Todos [dormían] cuando empezó a sonar la alarma.",
+    "en": "Everyone was sleeping when the alarm started going off.",
+    "p": "la escena",
+    "chips": [
+     {
+      "es": "dormían: imperfecto",
+      "en": "dormían: imperfect"
+     },
+     {
+      "es": "empezó: pretérito",
+      "en": "empezó: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an04",
+    "part": "tres",
+    "es": "Estábamos por salir cuando [se cortó] la luz.",
+    "en": "We were about to leave when the power went out.",
+    "p": "lo que pasó",
+    "chips": [
+     {
+      "es": "estábamos: imperfecto",
+      "en": "estábamos: imperfect"
+     },
+     {
+      "es": "se cortó: pretérito",
+      "en": "se cortó: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an05",
+    "part": "tres",
+    "es": "Le mostré la foto que [había sacado] en Salta.",
+    "en": "I showed her the photo I'd taken in Salta.",
+    "p": "antes de mostrársela",
+    "chips": [
+     {
+      "es": "mostré: pretérito",
+      "en": "mostré: preterite"
+     },
+     {
+      "es": "había sacado: pluscuamperfecto",
+      "en": "había sacado: pluperfect"
+     }
+    ]
+   },
+   {
+    "id": "an06",
+    "part": "tres",
+    "es": "El bar [estaba] vacío y el mozo dormía en una silla.",
+    "en": "The bar was empty, and the waiter was sleeping in a chair.",
+    "p": "la escena",
+    "chips": [
+     {
+      "es": "estaba: imperfecto",
+      "en": "estaba: imperfect"
+     },
+     {
+      "es": "dormía: imperfecto",
+      "en": "dormía: imperfect"
+     }
+    ]
+   },
+   {
+    "id": "an07",
+    "part": "tres",
+    "es": "Nos sentamos y el mozo nos [trajo] la carta en inglés.",
+    "en": "We sat down, and the waiter brought us the menu in English.",
+    "p": "lo que pasó",
+    "chips": [
+     {
+      "es": "nos sentamos: pretérito",
+      "en": "nos sentamos: preterite"
+     },
+     {
+      "es": "trajo: pretérito",
+      "en": "trajo: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an08",
+    "part": "tres",
+    "es": "No lo reconocí: [se había afeitado] la barba.",
+    "en": "I didn't recognize him: he had shaved off his beard.",
+    "p": "antes de verlo",
+    "chips": [
+     {
+      "es": "reconocí: pretérito",
+      "en": "reconocí: preterite"
+     },
+     {
+      "es": "se había afeitado: pluscuamperfecto",
+      "en": "se había afeitado: pluperfect"
+     }
+    ]
+   },
+   {
+    "id": "an09",
+    "part": "tres",
+    "es": "Era de noche y [hacía] un frío tremendo.",
+    "en": "It was nighttime, and it was freezing.",
+    "p": "la escena",
+    "chips": [
+     {
+      "es": "era: imperfecto",
+      "en": "era: imperfect"
+     },
+     {
+      "es": "hacía: imperfecto",
+      "en": "hacía: imperfect"
+     }
+    ]
+   },
+   {
+    "id": "an10",
+    "part": "tres",
+    "es": "Cuando volvimos, los chicos ya [se habían dormido].",
+    "en": "When we got back, the kids had already fallen asleep.",
+    "p": "antes de volver",
+    "chips": [
+     {
+      "es": "volvimos: pretérito",
+      "en": "volvimos: preterite"
+     },
+     {
+      "es": "se habían dormido: pluscuamperfecto",
+      "en": "se habían dormido: pluperfect"
+     }
+    ]
+   },
+   {
+    "id": "an11",
+    "part": "tres",
+    "es": "Ese día [me levanté] temprano, me bañé y salí.",
+    "en": "That day I got up early, took a shower, and went out.",
+    "p": "una cosa después de la otra",
+    "chips": [
+     {
+      "es": "me levanté: pretérito",
+      "en": "me levanté: preterite"
+     },
+     {
+      "es": "me bañé: pretérito",
+      "en": "me bañé: preterite"
+     },
+     {
+      "es": "salí: pretérito",
+      "en": "salí: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an12",
+    "part": "tres",
+    "es": "Llegué a la oficina y no había nadie: nadie me [había avisado] del feriado.",
+    "en": "I got to the office and nobody was there: nobody had told me about the holiday.",
+    "p": "antes de llegar",
+    "chips": [
+     {
+      "es": "llegué: pretérito",
+      "en": "llegué: preterite"
+     },
+     {
+      "es": "había: imperfecto",
+      "en": "había: imperfect"
+     },
+     {
+      "es": "había avisado: pluscuamperfecto",
+      "en": "había avisado: pluperfect"
+     }
+    ]
+   },
+   {
+    "id": "an13",
+    "part": "tres",
+    "es": "Mientras [buscaba] las llaves, escuché un ruido.",
+    "en": "While I was looking for my keys, I heard a noise.",
+    "p": "lo que estaba pasando",
+    "chips": [
+     {
+      "es": "buscaba: imperfecto",
+      "en": "buscaba: imperfect"
+     },
+     {
+      "es": "escuché: pretérito",
+      "en": "escuché: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an14",
+    "part": "planes",
+    "es": "[Iba a] llamarte, pero me quedé dormida.",
+    "en": "I was going to call you, but I fell asleep.",
+    "p": "iba a + infinitivo = el plan"
+   },
+   {
+    "id": "an15",
+    "part": "planes",
+    "es": "[Íbamos a] ir a la playa, pero llovió.",
+    "en": "We were going to go to the beach, but it rained.",
+    "p": "íbamos a + infinitivo = el plan"
+   },
+   {
+    "id": "an16",
+    "part": "planes",
+    "es": "[Quería] contarte algo, pero me olvidé qué era.",
+    "en": "I wanted to tell you something, but I forgot what it was.",
+    "p": "quería + infinitivo"
+   },
+   {
+    "id": "an17",
+    "part": "planes",
+    "es": "[Pensaba] ir, pero al final no pude.",
+    "en": "I was planning to go, but in the end I couldn't.",
+    "p": "pensaba + infinitivo = el plan"
+   },
+   {
+    "id": "an18",
+    "part": "planes",
+    "es": "¿No [ibas a] venir a las ocho?",
+    "en": "Weren't you going to come at eight?",
+    "p": "ibas a + infinitivo"
+   },
+   {
+    "id": "an19",
+    "part": "planes",
+    "es": "[Estaba por] salir cuando llegaste.",
+    "en": "I was about to leave when you got here.",
+    "p": "estaba por + infinitivo = a punto de"
+   },
+   {
+    "id": "an20",
+    "part": "planes",
+    "es": "[Tenía que] entregar el trabajo el lunes, pero no llegué.",
+    "en": "I was supposed to turn in the paper on Monday, but I didn't make it.",
+    "p": "tenía que · no dice si lo hice"
+   },
+   {
+    "id": "an21",
+    "part": "planes",
+    "es": "Mis viejos [iban a] mudarse, pero cambiaron de idea.",
+    "en": "My parents were going to move, but they changed their minds.",
+    "p": "iban a + infinitivo"
+   },
+   {
+    "id": "an22",
+    "part": "planes",
+    "es": "Justo te [iba a] escribir.",
+    "en": "I was just about to text you.",
+    "p": "justo te iba a…, de acá"
+   },
+   {
+    "id": "an23",
+    "part": "planes",
+    "es": "Casi [pierdo] el avión.",
+    "en": "I almost missed the plane.",
+    "p": "casi + presente, aunque sea pasado"
+   },
+   {
+    "id": "an24",
+    "part": "planes",
+    "es": "Casi me [caigo] de la bici.",
+    "en": "I almost fell off my bike.",
+    "p": "casi + presente, aunque sea pasado"
+   },
+   {
+    "id": "an25",
+    "part": "planes",
+    "es": "[Queríamos] alquilar ahí, pero era carísimo.",
+    "en": "We wanted to rent there, but it was really expensive.",
+    "p": "queríamos + infinitivo"
+   },
+   {
+    "id": "an26",
+    "part": "planes",
+    "es": "[Íbamos a] pedir un taxi, pero justo pasó el colectivo.",
+    "en": "We were going to get a taxi, but right then the bus came by.",
+    "p": "íbamos a + infinitivo"
+   },
+   {
+    "id": "an27",
+    "part": "cambia",
+    "es": "No [sabía] que eras vegetariana.",
+    "en": "I didn't know you were a vegetarian.",
+    "p": "no sabía = no tenía el dato",
+    "choice": "sabía · supe",
+    "chips": [
+     {
+      "es": "sabía: imperfecto",
+      "en": "sabía: imperfect"
+     }
+    ]
+   },
+   {
+    "id": "an28",
+    "part": "cambia",
+    "es": "Ayer [supe] que se casan.",
+    "en": "Yesterday I found out they're getting married.",
+    "p": "supe = me enteré",
+    "choice": "sabía · supe",
+    "chips": [
+     {
+      "es": "supe: pretérito",
+      "en": "supe: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an29",
+    "part": "cambia",
+    "es": "[Conocí] a mi marido en un colectivo.",
+    "en": "I met my husband on a bus.",
+    "p": "conocí = la primera vez",
+    "choice": "conocía · conocí",
+    "chips": [
+     {
+      "es": "conocí: pretérito",
+      "en": "conocí: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an30",
+    "part": "cambia",
+    "es": "Ya [conocía] el barrio, así que no me perdí.",
+    "en": "I already knew the neighborhood, so I didn't get lost.",
+    "p": "conocía = de antes",
+    "choice": "conocía · conocí",
+    "chips": [
+     {
+      "es": "conocía: imperfecto",
+      "en": "conocía: imperfect"
+     }
+    ]
+   },
+   {
+    "id": "an31",
+    "part": "cambia",
+    "es": "[Quise] abrir la ventana y se rompió.",
+    "en": "I tried to open the window, and it broke.",
+    "p": "quise = lo intenté",
+    "choice": "quería · quise",
+    "chips": [
+     {
+      "es": "quise: pretérito",
+      "en": "quise: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an32",
+    "part": "cambia",
+    "es": "El nene no [quiso] probar la sopa.",
+    "en": "The little boy refused to try the soup.",
+    "p": "no quiso = dijo que no",
+    "choice": "quería · quiso",
+    "chips": [
+     {
+      "es": "quiso: pretérito",
+      "en": "quiso: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an33",
+    "part": "cambia",
+    "es": "[Quería] un café, pero la máquina no andaba.",
+    "en": "I wanted a coffee, but the machine wasn't working.",
+    "p": "quería = tenía ganas",
+    "choice": "quería · quise",
+    "chips": [
+     {
+      "es": "quería: imperfecto",
+      "en": "quería: imperfect"
+     }
+    ]
+   },
+   {
+    "id": "an34",
+    "part": "cambia",
+    "es": "Al final [pude] arreglar la canilla.",
+    "en": "In the end, I managed to fix the faucet.",
+    "p": "pude = lo logré",
+    "choice": "podía · pude",
+    "chips": [
+     {
+      "es": "pude: pretérito",
+      "en": "pude: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an35",
+    "part": "cambia",
+    "es": "De chica no [podía] dormir sin luz.",
+    "en": "As a little girl, I couldn't sleep without a light on.",
+    "p": "podía = en general",
+    "choice": "podía · pude",
+    "chips": [
+     {
+      "es": "podía: imperfecto",
+      "en": "podía: imperfect"
+     }
+    ]
+   },
+   {
+    "id": "an36",
+    "part": "cambia",
+    "es": "[Tuve] una idea en la ducha.",
+    "en": "I had an idea in the shower.",
+    "p": "tuve = me vino en ese momento",
+    "choice": "tenía · tuve",
+    "chips": [
+     {
+      "es": "tuve: pretérito",
+      "en": "tuve: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an37",
+    "part": "cambia",
+    "es": "[Tenía] fiebre y no fui a trabajar.",
+    "en": "I had a fever and didn't go to work.",
+    "p": "tenía = cómo estaba",
+    "choice": "tenía · tuve",
+    "chips": [
+     {
+      "es": "tenía: imperfecto",
+      "en": "tenía: imperfect"
+     }
+    ]
+   },
+   {
+    "id": "an38",
+    "part": "cambia",
+    "es": "No [pudimos] entrar: había demasiada gente.",
+    "en": "We couldn't get in: there were too many people.",
+    "p": "no pudimos = probamos y no",
+    "choice": "podíamos · pudimos",
+    "chips": [
+     {
+      "es": "pudimos: pretérito",
+      "en": "pudimos: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an39",
+    "part": "cambia",
+    "es": "¿Cuándo [supiste] que querías ser médica?",
+    "en": "When did you realize you wanted to be a doctor?",
+    "p": "supiste = te diste cuenta",
+    "choice": "sabías · supiste",
+    "chips": [
+     {
+      "es": "supiste: pretérito",
+      "en": "supiste: preterite"
+     }
+    ]
+   },
+   {
+    "id": "an40",
+    "part": "contar",
+    "es": "[Resulta que] el señor era mi vecino.",
+    "en": "It turns out the man was my neighbor.",
+    "p": "resulta que = la sorpresa"
+   },
+   {
+    "id": "an41",
+    "part": "contar",
+    "es": "¿[A que no sabés] a quién vi?",
+    "en": "Guess who I saw!",
+    "p": "a que no sabés… = adiviná"
+   },
+   {
+    "id": "an42",
+    "part": "contar",
+    "es": "[Justo] en ese momento empezó a llover.",
+    "en": "Right at that moment, it started to rain.",
+    "p": "justo = exactamente"
+   },
+   {
+    "id": "an43",
+    "part": "contar",
+    "es": "[Menos mal que] tenía otra remera.",
+    "en": "Good thing I had another T-shirt.",
+    "p": "menos mal que = por suerte"
+   },
+   {
+    "id": "an44",
+    "part": "contar",
+    "es": "[No sabés] lo que me pasó.",
+    "en": "You won't believe what happened to me.",
+    "p": "no sabés lo que… = para empezar, de acá"
+   },
+   {
+    "id": "an45",
+    "part": "contar",
+    "es": "Y [de golpe] se abrió la puerta.",
+    "en": "And all of a sudden, the door opened.",
+    "p": "de golpe · también: de repente"
+   },
+   {
+    "id": "an46",
+    "part": "contar",
+    "es": "[La cuestión es que] perdimos el vuelo.",
+    "en": "The point is, we missed the flight.",
+    "p": "la cuestión es que = volver a lo importante"
+   },
+   {
+    "id": "an47",
+    "part": "contar",
+    "es": "¿[Y entonces] qué hiciste?",
+    "en": "So then what did you do?",
+    "p": "¿y entonces…? = para que el otro siga"
+   },
+   {
+    "id": "an48",
+    "part": "contar",
+    "es": "¿[En serio]? ¡No te puedo creer!",
+    "en": "Seriously? I can't believe it!",
+    "p": "¿en serio? = para reaccionar"
+   },
+   {
+    "id": "an49",
+    "part": "contar",
+    "es": "[Al principio] no entendía nada.",
+    "en": "At first, I didn't understand a thing.",
+    "p": "al principio… después…"
+   },
+   {
+    "id": "an50",
+    "part": "contar",
+    "es": "[Por suerte], alguien encontró la billetera.",
+    "en": "Luckily, someone found the wallet.",
+    "p": "por suerte · también: menos mal que"
+   },
+   {
+    "id": "an51",
+    "part": "contar",
+    "es": "[Desde ese día], siempre llevo una copia de las llaves.",
+    "en": "Ever since that day, I always carry a spare set of keys.",
+    "p": "desde ese día + presente = cómo terminó"
+   },
+   {
+    "id": "an52",
+    "part": "contar",
+    "es": "¡Qué [papelón]! Le dije «mamá» a la profe.",
+    "en": "How embarrassing! I called the teacher “Mom.”",
+    "p": "papelón = algo que da vergüenza, de acá"
+   }
+  ]
+ },
+ {
+  "id": "se-me-cayo",
+  "name": {
+   "es": "Se me cayó",
+   "en": "I dropped it (by accident)"
+  },
+  "desc": {
+   "es": "Cosas que pasan sin querer: se me rompió, me quedé sin luz, me puse nervioso.",
+   "en": "Things that just happen: it broke, I lost power, I got nervous."
+  },
+  "intro": {
+   "es": "Cuando algo pasa sin querer, no se dice «rompí el vaso» sino «se me rompió el vaso»: se + a quién le pasó (me, te, le, nos, les) + el verbo, que va con la cosa: «se me cayeron las llaves». Para contar cómo cambió alguien hay otros verbos: ponerse (me puse nervioso), quedarse (me quedé sin luz), hacerse y volverse.",
+   "en": "When something happens by accident, you don't say “rompí el vaso” but “se me rompió el vaso”: se + who it happened to (me, te, le, nos, les) + the verb, which agrees with the thing: “se me cayeron las llaves.” To say how someone changed there are other verbs: ponerse (me puse nervioso), quedarse (me quedé sin luz), hacerse, and volverse."
+  },
+  "tag": {
+   "es": "sin querer",
+   "en": "by accident"
+  },
+  "fam": [
+   "pasado",
+   "pronombres"
+  ],
+  "parts": [
+   {
+    "key": "cosas",
+    "label": {
+     "es": "se me cayó, se me rompió",
+     "en": "I dropped it, it broke"
+    }
+   },
+   {
+    "key": "cabeza",
+    "label": {
+     "es": "se me ocurrió, se me hizo tarde",
+     "en": "it occurred to me, it got late"
+    }
+   },
+   {
+    "key": "quedarse",
+    "label": {
+     "es": "me quedé sin, me quedé con",
+     "en": "how you end up: quedarse"
+    }
+   },
+   {
+    "key": "cambios",
+    "label": {
+     "es": "ponerse, volverse, hacerse",
+     "en": "to get, to go, to become"
+    },
+    "choice": "ponerse · volverse · hacerse"
+   }
+  ],
+  "lesson": [
+   {
+    "f": "se + me, te, le, nos, les + verbo · el verbo va con la cosa",
+    "ex": "[Se me cayó] la llave. [Se me cayeron] las llaves."
+   },
+   {
+    "f": "a quién le pasó: a mi hijo se le… · a los vecinos se les…",
+    "ex": "A mi hijo [se le perdió] la mochila."
+   },
+   {
+    "f": "se me olvidó · se me ocurrió · se me pasó · se me hizo tarde",
+    "ex": "[Se me ocurrió] una idea. [Se me hizo tarde]."
+   },
+   {
+    "f": "quedarse sin = no tener más · quedarse con = elegir · quedarse + adjetivo = cómo terminás",
+    "ex": "[Me quedé sin] batería. [Me quedé] helada."
+   },
+   {
+    "f": "ponerse = por un rato · hacerse = lo que uno elige · volverse = un cambio de fondo",
+    "ex": "[Me puse] nervioso. [Se hizo] vegetariano. [Se volvió] carísimo."
+   }
+  ],
+  "items": [
+   {
+    "id": "sm01",
+    "part": "cosas",
+    "es": "[Se me cayó] el celular al agua.",
+    "en": "I dropped my phone in the water.",
+    "p": "se + me + cayó · una cosa"
+   },
+   {
+    "id": "sm02",
+    "part": "cosas",
+    "es": "[Se me cayeron] las monedas en el colectivo.",
+    "en": "I dropped my coins on the bus.",
+    "p": "se + me + cayeron · varias cosas"
+   },
+   {
+    "id": "sm03",
+    "part": "cosas",
+    "es": "¿[Se te rompió] la pantalla?",
+    "en": "Did your screen break?",
+    "p": "se + te + rompió"
+   },
+   {
+    "id": "sm04",
+    "part": "cosas",
+    "es": "[Se nos terminó] la yerba.",
+    "en": "We ran out of yerba.",
+    "p": "se nos terminó · también: se nos acabó"
+   },
+   {
+    "id": "sm05",
+    "part": "cosas",
+    "es": "A mi hijo [se le perdió] la mochila.",
+    "en": "My son lost his backpack.",
+    "p": "a mi hijo → se le"
+   },
+   {
+    "id": "sm06",
+    "part": "cosas",
+    "es": "[Se me descargó] el celular.",
+    "en": "My phone died.",
+    "p": "descargarse = quedarse sin batería"
+   },
+   {
+    "id": "sm07",
+    "part": "cosas",
+    "es": "A los vecinos [se les inundó] la cocina.",
+    "en": "The neighbors' kitchen flooded.",
+    "p": "a los vecinos → se les"
+   },
+   {
+    "id": "sm08",
+    "part": "cosas",
+    "es": "Perdón, [se me cortó] la llamada.",
+    "en": "Sorry, my call dropped.",
+    "p": "se + me + cortó"
+   },
+   {
+    "id": "sm09",
+    "part": "cosas",
+    "es": "[Se me quemó] la tarta.",
+    "en": "I burned the pie.",
+    "p": "sin querer · «quemé la tarta» = lo hice yo"
+   },
+   {
+    "id": "sm10",
+    "part": "cosas",
+    "es": "Disculpe, ¿[se le cayó] esto?",
+    "en": "Excuse me, did you drop this?",
+    "p": "a usted → se le · para devolver algo"
+   },
+   {
+    "id": "sm11",
+    "part": "cosas",
+    "es": "[Se nos rompió] el lavarropas.",
+    "en": "Our washing machine broke.",
+    "p": "se + nos + rompió"
+   },
+   {
+    "id": "sm12",
+    "part": "cosas",
+    "es": "A la bici [se le pinchó] una goma.",
+    "en": "The bike got a flat tire.",
+    "p": "a la bici → se le · pinchar una goma, de acá"
+   },
+   {
+    "id": "sm13",
+    "part": "cosas",
+    "es": "[Se me mojaron] los zapatos.",
+    "en": "My shoes got wet.",
+    "p": "se + me + mojaron · varias cosas"
+   },
+   {
+    "id": "sm14",
+    "part": "cabeza",
+    "es": "[Se me olvidó] tu nombre, perdoname.",
+    "en": "I forgot your name, I'm sorry.",
+    "p": "se me olvidó · también: me olvidé de"
+   },
+   {
+    "id": "sm15",
+    "part": "cabeza",
+    "es": "[Se me ocurrió] una idea.",
+    "en": "I had an idea.",
+    "p": "ocurrirse = aparecer una idea"
+   },
+   {
+    "id": "sm16",
+    "part": "cabeza",
+    "es": "¿[Se te ocurre] algún regalo para Ana?",
+    "en": "Can you think of a present for Ana?",
+    "p": "en presente: se te ocurre"
+   },
+   {
+    "id": "sm17",
+    "part": "cabeza",
+    "es": "[Se me hizo tarde], me voy.",
+    "en": "It's gotten late, I have to go.",
+    "p": "se me hizo tarde = el tiempo pasó sin darme cuenta"
+   },
+   {
+    "id": "sm18",
+    "part": "cabeza",
+    "es": "Perdón, [se me pasó] la hora.",
+    "en": "Sorry, I lost track of time.",
+    "p": "se me pasó la hora = no miré el reloj"
+   },
+   {
+    "id": "sm19",
+    "part": "cabeza",
+    "es": "El viaje [se me hizo] larguísimo.",
+    "en": "The trip felt endless to me.",
+    "p": "se me hizo = me pareció"
+   },
+   {
+    "id": "sm20",
+    "part": "cabeza",
+    "es": "No [se me ocurre] nada.",
+    "en": "I can't think of anything.",
+    "p": "en presente: se me ocurre"
+   },
+   {
+    "id": "sm21",
+    "part": "cabeza",
+    "es": "Ya [se me pasó] el dolor de cabeza.",
+    "en": "My headache is gone now.",
+    "p": "se me pasó = ya no lo tengo"
+   },
+   {
+    "id": "sm22",
+    "part": "cabeza",
+    "es": "¿[Se te pasó] el enojo?",
+    "en": "Are you done being mad?",
+    "p": "se te pasó = ya no lo tenés"
+   },
+   {
+    "id": "sm23",
+    "part": "cabeza",
+    "es": "A mi mujer [se le ocurrió] pintar la cocina de verde.",
+    "en": "My wife came up with the idea of painting the kitchen green.",
+    "p": "se le ocurrió + infinitivo"
+   },
+   {
+    "id": "sm24",
+    "part": "cabeza",
+    "es": "[Se nos pasó] el cumpleaños de tu mamá.",
+    "en": "Your mom's birthday slipped our minds.",
+    "p": "se nos pasó = nos olvidamos"
+   },
+   {
+    "id": "sm25",
+    "part": "cabeza",
+    "es": "[Se me fue] el colectivo en la cara.",
+    "en": "The bus pulled away right in front of me.",
+    "p": "se me fue = se fue sin mí"
+   },
+   {
+    "id": "sm26",
+    "part": "cabeza",
+    "es": "No [se me ocurrió] preguntar.",
+    "en": "It didn't occur to me to ask.",
+    "p": "se me ocurrió + infinitivo"
+   },
+   {
+    "id": "sm27",
+    "part": "quedarse",
+    "es": "[Me quedé sin] saldo en la SUBE.",
+    "en": "I ran out of money on my SUBE card.",
+    "p": "quedarse sin + sustantivo"
+   },
+   {
+    "id": "sm28",
+    "part": "quedarse",
+    "es": "[Nos quedamos sin] luz dos horas.",
+    "en": "We were left without power for two hours.",
+    "p": "quedarse sin + sustantivo"
+   },
+   {
+    "id": "sm29",
+    "part": "quedarse",
+    "es": "¿[Te quedaste sin] batería?",
+    "en": "Did you run out of battery?",
+    "p": "quedarse sin + sustantivo"
+   },
+   {
+    "id": "sm30",
+    "part": "quedarse",
+    "es": "[Me quedé] afuera, dejé las llaves adentro.",
+    "en": "I got locked out. I left my keys inside.",
+    "p": "quedarse afuera = no poder entrar"
+   },
+   {
+    "id": "sm31",
+    "part": "quedarse",
+    "es": "Mi jefe [se quedó] con la boca abierta.",
+    "en": "My boss's jaw dropped.",
+    "p": "quedarse con la boca abierta = sorprenderse mucho"
+   },
+   {
+    "id": "sm32",
+    "part": "quedarse",
+    "es": "Mucha gente [se quedó sin] trabajo.",
+    "en": "A lot of people were left without a job.",
+    "p": "mucha gente, singular → se quedó"
+   },
+   {
+    "id": "sm33",
+    "part": "quedarse",
+    "es": "[Me quedé con] ganas de ir.",
+    "en": "I really wanted to go, but I never got to.",
+    "p": "quedarse con ganas = querer y no poder"
+   },
+   {
+    "id": "sm34",
+    "part": "quedarse",
+    "es": "[Nos quedamos con] el más barato.",
+    "en": "We went with the cheapest one.",
+    "p": "quedarse con = elegir"
+   },
+   {
+    "id": "sm35",
+    "part": "quedarse",
+    "es": "¿[Te quedaste] preocupada por lo que te dije?",
+    "en": "Did what I told you leave you worried?",
+    "p": "quedarse + adjetivo"
+   },
+   {
+    "id": "sm36",
+    "part": "quedarse",
+    "es": "Cuando lo vi, [me quedé] helada.",
+    "en": "When I saw him, I froze.",
+    "p": "quedarse helado, helada = de la sorpresa"
+   },
+   {
+    "id": "sm37",
+    "part": "quedarse",
+    "es": "El auto [se quedó] en la ruta.",
+    "en": "The car broke down on the highway.",
+    "p": "quedarse = dejar de andar, de acá"
+   },
+   {
+    "id": "sm38",
+    "part": "quedarse",
+    "es": "Mi abuelo [se quedó] sordo.",
+    "en": "My grandpa went deaf.",
+    "p": "quedarse + un cambio que dura: sordo, solo, pelado"
+   },
+   {
+    "id": "sm39",
+    "part": "quedarse",
+    "es": "No [te quedes con] la duda, preguntá.",
+    "en": "Don't be left wondering. Ask.",
+    "p": "quedarse con la duda"
+   },
+   {
+    "id": "sm40",
+    "part": "cambios",
+    "es": "[Me puse] nervioso en la entrevista.",
+    "en": "I got nervous at the interview.",
+    "p": "ponerse = un ánimo, por un rato"
+   },
+   {
+    "id": "sm41",
+    "part": "cambios",
+    "es": "Mi hija [se puso] contenta con el regalo.",
+    "en": "My daughter got really happy about the present.",
+    "p": "ponerse = un ánimo, por un rato"
+   },
+   {
+    "id": "sm42",
+    "part": "cambios",
+    "es": "No [te pongas] así, no es para tanto.",
+    "en": "Don't get like that. It's not such a big deal.",
+    "p": "no te pongas así, de acá"
+   },
+   {
+    "id": "sm43",
+    "part": "cambios",
+    "es": "Juan [se hizo] vegetariano.",
+    "en": "Juan became a vegetarian.",
+    "p": "hacerse = lo que uno elige"
+   },
+   {
+    "id": "sm44",
+    "part": "cambios",
+    "es": "[Nos hicimos] amigos en el gimnasio.",
+    "en": "We became friends at the gym.",
+    "p": "hacerse amigos, socio, fanático"
+   },
+   {
+    "id": "sm45",
+    "part": "cambios",
+    "es": "El barrio [se volvió] carísimo.",
+    "en": "The neighborhood has gotten really expensive.",
+    "p": "volverse = un cambio de fondo"
+   },
+   {
+    "id": "sm46",
+    "part": "cambios",
+    "es": "Con los años, mi viejo [se volvió] más tranquilo.",
+    "en": "Over the years, my dad has become calmer.",
+    "p": "volverse = un cambio de fondo"
+   },
+   {
+    "id": "sm47",
+    "part": "cambios",
+    "es": "De golpe el día [se puso] feo.",
+    "en": "All of a sudden, the weather turned bad.",
+    "p": "ponerse · también para el tiempo"
+   },
+   {
+    "id": "sm48",
+    "part": "cambios",
+    "es": "Siempre [me pongo] colorada cuando hablo en público.",
+    "en": "I always turn red when I speak in public.",
+    "p": "ponerse colorado, colorada = ponerse rojo, de acá"
+   },
+   {
+    "id": "sm49",
+    "part": "cambios",
+    "es": "Mi hermana [se hizo] socia del club.",
+    "en": "My sister became a member of the club.",
+    "p": "hacerse = lo que uno elige"
+   },
+   {
+    "id": "sm50",
+    "part": "cambios",
+    "es": "Casi [me vuelvo] loca buscando las llaves.",
+    "en": "I almost went crazy looking for my keys.",
+    "p": "volverse loco, loca"
+   },
+   {
+    "id": "sm51",
+    "part": "cambios",
+    "es": "Al final, la cosa [se puso] difícil.",
+    "en": "In the end, things got tough.",
+    "p": "ponerse difícil, lindo, feo"
+   },
+   {
+    "id": "sm52",
+    "part": "cambios",
+    "es": "Ese ruido me [vuelve] loco.",
+    "en": "That noise drives me crazy.",
+    "p": "volver loco a alguien, sin se"
+   }
+  ]
+ },
+ {
+  "id": "sin-embargo",
+  "name": {
+   "es": "Sin embargo, encima, igual",
+   "en": "However, on top of that, anyway"
+  },
+  "desc": {
+   "es": "Conectores para opinar, explicar y charlar.",
+   "en": "Connectors for giving opinions, explaining, and chatting."
+  },
+  "intro": {
+   "es": "Con y, pero y porque decís casi todo; con estos podés discutir una idea. Sin embargo y en cambio marcan un contraste, encima y sobre todo suman, ya que y por lo tanto explican causa y consecuencia. Y en la charla porteña vas a escuchar otros todo el tiempo: igual («de todas formas»), la verdad que, o sea, en realidad.",
+   "en": "With y, pero, and porque you can say almost anything; with these you can argue a point. Sin embargo and en cambio mark a contrast, encima and sobre todo add to it, and ya que and por lo tanto explain cause and result. And in porteño conversation you'll hear others all the time: igual (“anyway”), la verdad que, o sea, en realidad."
+  },
+  "tag": {
+   "es": "conectores para opinar",
+   "en": "opinion connectors"
+  },
+  "fam": [
+   "conectores"
+  ],
+  "parts": [
+   {
+    "key": "contraste",
+    "label": {
+     "es": "sin embargo, en cambio, a pesar de",
+     "en": "contrast"
+    }
+   },
+   {
+    "key": "sumar",
+    "label": {
+     "es": "encima, sobre todo, ni… ni",
+     "en": "adding to it"
+    }
+   },
+   {
+    "key": "causa",
+    "label": {
+     "es": "ya que, por lo tanto, tan… que",
+     "en": "cause and result"
+    }
+   },
+   {
+    "key": "charla",
+    "label": {
+     "es": "igual, la verdad que, en realidad",
+     "en": "in conversation"
+    }
+   }
+  ],
+  "lesson": [
+   {
+    "f": "sin embargo · en cambio · a pesar de + sustantivo o infinitivo · a pesar de que + verbo",
+    "ex": "Es caro; [sin embargo], siempre está lleno. [A pesar de] la lluvia, fuimos."
+   },
+   {
+    "f": "encima · aparte · sobre todo · incluso, hasta · ni… ni",
+    "ex": "Llegó tarde y, [encima], se olvidó el vino."
+   },
+   {
+    "f": "ya que · por lo tanto · gracias a · por culpa de · tan… que · tanto… que",
+    "ex": "Estaba tan cansada [que] me dormí. [Ya que] estás levantado, ¿me traés agua?"
+   },
+   {
+    "f": "igual = de todas formas · la verdad que · o sea · en realidad (no es «actualmente», que es «ahora»)",
+    "ex": "Gracias [igual]. Parece serio, pero [en realidad] es muy gracioso."
+   }
+  ],
+  "items": [
+   {
+    "id": "sb01",
+    "part": "contraste",
+    "es": "Es caro; [sin embargo], siempre está lleno.",
+    "en": "It's expensive; however, it's always full.",
+    "p": "sin embargo = pero, más formal"
+   },
+   {
+    "id": "sb02",
+    "part": "contraste",
+    "es": "Mi mujer madruga; yo, [en cambio], duermo hasta tarde.",
+    "en": "My wife gets up early; I, on the other hand, sleep in.",
+    "p": "en cambio = el contraste entre dos"
+   },
+   {
+    "id": "sb03",
+    "part": "contraste",
+    "es": "[A pesar de] la lluvia, fuimos a la cancha.",
+    "en": "Despite the rain, we went to the game.",
+    "p": "a pesar de + sustantivo"
+   },
+   {
+    "id": "sb04",
+    "part": "contraste",
+    "es": "Fuimos igual, [a pesar de que] llovía.",
+    "en": "We went anyway, even though it was raining.",
+    "p": "a pesar de que + verbo · también: aunque"
+   },
+   {
+    "id": "sb05",
+    "part": "contraste",
+    "es": "[En vez de] manejar, fuimos en tren.",
+    "en": "Instead of driving, we took the train.",
+    "p": "en vez de + infinitivo"
+   },
+   {
+    "id": "sb06",
+    "part": "contraste",
+    "es": "[Por un lado] me gusta el centro; [por el otro], extraño el silencio.",
+    "en": "On the one hand, I like it downtown; on the other, I miss the quiet.",
+    "p": "por un lado… por el otro"
+   },
+   {
+    "id": "sb07",
+    "part": "contraste",
+    "es": "No llamó Ana, [sino] su hermana.",
+    "en": "It wasn't Ana who called, but her sister.",
+    "p": "no… sino = para corregir"
+   },
+   {
+    "id": "sb08",
+    "part": "contraste",
+    "es": "El subte es rápido. El colectivo, [en cambio], te deja en la puerta.",
+    "en": "The subway is fast. The bus, on the other hand, drops you right at the door.",
+    "p": "en cambio = el contraste entre dos"
+   },
+   {
+    "id": "sb09",
+    "part": "contraste",
+    "es": "Estudió muchísimo y, [sin embargo], no aprobó.",
+    "en": "She studied really hard, and yet she didn't pass.",
+    "p": "y, sin embargo = y a pesar de eso"
+   },
+   {
+    "id": "sb10",
+    "part": "contraste",
+    "es": "Perdimos, pero [aun así] fue un buen partido.",
+    "en": "We lost, but even so, it was a good game.",
+    "p": "aun así = a pesar de eso · aun va sin tilde"
+   },
+   {
+    "id": "sb11",
+    "part": "contraste",
+    "es": "Sigue trabajando [a pesar de] estar enferma.",
+    "en": "She keeps working despite being sick.",
+    "p": "a pesar de + infinitivo"
+   },
+   {
+    "id": "sb12",
+    "part": "contraste",
+    "es": "A mi hijo le gusta el calor; a mí, [al revés], me gusta el frío.",
+    "en": "My son likes the heat; I'm the opposite, I like the cold.",
+    "p": "al revés = lo contrario"
+   },
+   {
+    "id": "sb13",
+    "part": "contraste",
+    "es": "El departamento es chico, pero [al menos] tiene balcón.",
+    "en": "The apartment is small, but at least it has a balcony.",
+    "p": "al menos · también: por lo menos"
+   },
+   {
+    "id": "sb14",
+    "part": "sumar",
+    "es": "Llegó tarde y, [encima], se olvidó el vino.",
+    "en": "He got there late and, on top of that, he forgot the wine.",
+    "p": "encima = además, y es peor, de acá"
+   },
+   {
+    "id": "sb15",
+    "part": "sumar",
+    "es": "Me gusta todo el barrio, [sobre todo] la plaza.",
+    "en": "I like the whole neighborhood, especially the park.",
+    "p": "sobre todo = más que nada"
+   },
+   {
+    "id": "sb16",
+    "part": "sumar",
+    "es": "Vinieron todos, [incluso] mi suegra.",
+    "en": "Everyone came, even my mother-in-law.",
+    "p": "incluso · también: hasta"
+   },
+   {
+    "id": "sb17",
+    "part": "sumar",
+    "es": "[Hasta] mi abuelo bailó.",
+    "en": "Even my grandpa danced.",
+    "p": "hasta + alguien = incluso"
+   },
+   {
+    "id": "sb18",
+    "part": "sumar",
+    "es": "Se cortó la luz y, [para colmo], me quedé sin batería.",
+    "en": "The power went out and, to top it all off, my battery died.",
+    "p": "para colmo = lo último que faltaba"
+   },
+   {
+    "id": "sb19",
+    "part": "sumar",
+    "es": "No solo es rico, [sino que también] es sano.",
+    "en": "It's not only tasty but also healthy.",
+    "p": "no solo… sino que también + verbo"
+   },
+   {
+    "id": "sb20",
+    "part": "sumar",
+    "es": "Queda lejos y, [aparte], no hay colectivo.",
+    "en": "It's far and, besides, there's no bus.",
+    "p": "aparte = además, de acá"
+   },
+   {
+    "id": "sb21",
+    "part": "sumar",
+    "es": "[Tanto] a mí [como] a mi mujer nos encanta el mar.",
+    "en": "Both my wife and I love the ocean.",
+    "p": "tanto… como… = los dos"
+   },
+   {
+    "id": "sb22",
+    "part": "sumar",
+    "es": "No tengo auto [ni] quiero tener.",
+    "en": "I don't have a car, nor do I want one.",
+    "p": "ni = y tampoco"
+   },
+   {
+    "id": "sb23",
+    "part": "sumar",
+    "es": "No probó [ni] el postre.",
+    "en": "He didn't even try the dessert.",
+    "p": "ni = ni siquiera"
+   },
+   {
+    "id": "sb24",
+    "part": "sumar",
+    "es": "No me gusta [ni] el frío [ni] el calor.",
+    "en": "I like neither the cold nor the heat.",
+    "p": "ni… ni…"
+   },
+   {
+    "id": "sb25",
+    "part": "sumar",
+    "es": "El alquiler es alto, y a eso [sumale] las expensas.",
+    "en": "The rent is high, and add the building fees on top of that.",
+    "p": "sumale = agregale, de acá"
+   },
+   {
+    "id": "sb26",
+    "part": "sumar",
+    "es": "Extraño a mis amigos [más que nada].",
+    "en": "I miss my friends more than anything.",
+    "p": "más que nada = sobre todo"
+   },
+   {
+    "id": "sb27",
+    "part": "causa",
+    "es": "[Ya que] estás levantado, ¿me traés un vaso de agua?",
+    "en": "Since you're up, can you bring me a glass of water?",
+    "p": "ya que = aprovecho que"
+   },
+   {
+    "id": "sb28",
+    "part": "causa",
+    "es": "Hoy no hay clases; [por lo tanto], los chicos se quedan en casa.",
+    "en": "There's no school today; therefore, the kids are staying home.",
+    "p": "por lo tanto = así que, más formal"
+   },
+   {
+    "id": "sb29",
+    "part": "causa",
+    "es": "Llegamos tarde [por culpa del] tránsito.",
+    "en": "We got there late because of the traffic.",
+    "p": "por culpa de = la causa, algo malo · también: por el"
+   },
+   {
+    "id": "sb30",
+    "part": "causa",
+    "es": "[Gracias a] tu consejo, conseguí trabajo.",
+    "en": "Thanks to your advice, I got a job.",
+    "p": "gracias a = la causa, algo bueno"
+   },
+   {
+    "id": "sb31",
+    "part": "causa",
+    "es": "[Por esa razón] cambiaron el horario.",
+    "en": "For that reason, they changed the schedule.",
+    "p": "por esa razón = por eso, más formal"
+   },
+   {
+    "id": "sb32",
+    "part": "causa",
+    "es": "Me retaron [por] llegar tarde.",
+    "en": "I got scolded for being late.",
+    "p": "por + infinitivo = la causa · retar, de acá"
+   },
+   {
+    "id": "sb33",
+    "part": "causa",
+    "es": "Estaba tan cansada [que] me dormí en el sillón.",
+    "en": "I was so tired that I fell asleep on the couch.",
+    "p": "tan + adjetivo + que"
+   },
+   {
+    "id": "sb34",
+    "part": "causa",
+    "es": "Hacía [tanto] calor [que] no pudimos dormir.",
+    "en": "It was so hot that we couldn't sleep.",
+    "p": "tanto + sustantivo + que"
+   },
+   {
+    "id": "sb35",
+    "part": "causa",
+    "es": "El aeropuerto está cerrado [debido a] la niebla.",
+    "en": "The airport is closed due to fog.",
+    "p": "debido a = por, más formal, de los avisos"
+   },
+   {
+    "id": "sb36",
+    "part": "causa",
+    "es": "Vivimos cerca, [de modo que] podemos ir a pie.",
+    "en": "We live nearby, so we can walk there.",
+    "p": "de modo que = así que, más formal"
+   },
+   {
+    "id": "sb37",
+    "part": "causa",
+    "es": "El vuelo salió tarde y, [como consecuencia], perdimos la conexión.",
+    "en": "The flight left late and, as a result, we missed our connection.",
+    "p": "como consecuencia = por eso, más formal"
+   },
+   {
+    "id": "sb38",
+    "part": "causa",
+    "es": "Guardá el ticket, [por las dudas].",
+    "en": "Keep the receipt, just in case.",
+    "p": "por las dudas = por si pasa algo, de acá"
+   },
+   {
+    "id": "sb39",
+    "part": "causa",
+    "es": "Llevo paraguas [por si] llueve.",
+    "en": "I'm taking an umbrella in case it rains.",
+    "p": "por si + presente"
+   },
+   {
+    "id": "sb40",
+    "part": "charla",
+    "es": "No pude ir, pero gracias [igual].",
+    "en": "I couldn't go, but thanks anyway.",
+    "p": "igual = de todas formas, de acá"
+   },
+   {
+    "id": "sb41",
+    "part": "charla",
+    "es": "[Igual], no te preocupes, hay tiempo.",
+    "en": "Anyway, don't worry, there's time.",
+    "p": "igual, al principio = de todas formas"
+   },
+   {
+    "id": "sb42",
+    "part": "charla",
+    "es": "[La verdad que] no tengo hambre.",
+    "en": "To be honest, I'm not hungry.",
+    "p": "la verdad que… = la verdad es que…, de acá"
+   },
+   {
+    "id": "sb43",
+    "part": "charla",
+    "es": "Parece serio, pero [en realidad] es muy gracioso.",
+    "en": "He seems serious, but he's actually really funny.",
+    "p": "en realidad · ojo: «actualmente» es «ahora»"
+   },
+   {
+    "id": "sb44",
+    "part": "charla",
+    "es": "No vino nadie, [o sea], fue un desastre.",
+    "en": "Nobody came. I mean, it was a disaster.",
+    "p": "o sea = quiero decir"
+   },
+   {
+    "id": "sb45",
+    "part": "charla",
+    "es": "[De todas formas], mañana te llamo.",
+    "en": "In any case, I'll call you tomorrow.",
+    "p": "de todas formas · también: de todos modos, igual"
+   },
+   {
+    "id": "sb46",
+    "part": "charla",
+    "es": "[Ponele que] son veinte cuadras: tardás media hora.",
+    "en": "Let's say it's twenty blocks: it takes you half an hour.",
+    "p": "ponele que = supongamos que, de acá"
+   },
+   {
+    "id": "sb47",
+    "part": "charla",
+    "es": "Es lindo, ¿[viste]?, pero muy ruidoso.",
+    "en": "It's nice, you know? But really noisy.",
+    "p": "¿viste? = ¿me entendés?, de acá"
+   },
+   {
+    "id": "sb48",
+    "part": "charla",
+    "es": "[A ver], mostrame la foto.",
+    "en": "Let's see, show me the photo.",
+    "p": "a ver = para mirar o pensar"
+   },
+   {
+    "id": "sb49",
+    "part": "charla",
+    "es": "[Digamos que] no fue mi mejor día.",
+    "en": "Let's just say it wasn't my best day.",
+    "p": "digamos que = para decirlo más suave"
+   },
+   {
+    "id": "sb50",
+    "part": "charla",
+    "es": "[En fin], así es la vida.",
+    "en": "Oh well, that's life.",
+    "p": "en fin = para cerrar el tema"
+   },
+   {
+    "id": "sb51",
+    "part": "charla",
+    "es": "[Hablando de] comida, ¿cenamos?",
+    "en": "Speaking of food, should we have dinner?",
+    "p": "hablando de = para cambiar de tema"
+   },
+   {
+    "id": "sb52",
+    "part": "charla",
+    "es": "[Después de todo], es tu casa.",
+    "en": "After all, it's your house.",
+    "p": "después de todo · también: al fin y al cabo"
    }
   ]
  }

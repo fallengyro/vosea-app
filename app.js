@@ -5070,8 +5070,11 @@
     });
     var ul = uNode("ul", "el-units el-temas");
     order.forEach(function (id) {
-      var r = rows[id], ready = 0, n = 0, chars = 0;
-      r.units.forEach(function (u) { if (elevenUnitsReady[u.vk + "|" + u.sc.id + "|" + u.role] === u.sig) ready++; else { chars += u.chars; } n = u.texts.length; });
+      var r = rows[id], ready = 0, n = 0, chars = 0, left = {};
+      r.units.forEach(function (u) {
+        if (elevenUnitsReady[u.vk + "|" + u.sc.id + "|" + u.role] === u.sig) { ready++; return; }
+        chars += u.chars; left[u.vk] = (left[u.vk] || 0) + u.texts.length; n = Math.max(n, left[u.vk]);
+      });
       var all = ready === r.units.length;
       if (!all) { todoN++; todoChars += chars; }
       var li = uNode("li", "el-unit" + (all ? " is-ready" : "") + (run && run.cur === "tema|" + id ? " is-now" : ""));
@@ -7031,7 +7034,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "263";
+  var VOSEA_BUILD = "264";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -9568,23 +9571,38 @@
     TOPICS.forEach(function (tp) { if (!seen[tp.id]) { seen[tp.id] = true; order.push(tp.id); } });
     return order.map(topicById).filter(function (tp) { return tp && tp.type === "pack" && (tp.items || []).length; });
   }
+  // What's added to a Tema later (`set`: 2, or a sentence that changed, with
+  // the one it was in `was`) is a unit of its own, role "es2" (2026-12-25):
+  // the first one's sig stays the same, so its recordings go on playing and
+  // only the new sentences are left to make.
+  function temaSets(tp) {
+    var n = 1;
+    tp.items.forEach(function (it) { n = Math.max(n, it.set || (it.was ? 2 : 1)); });
+    return n;
+  }
   var temaUnitMemo = {};
-  function temaUnit(tp, vk) {
-    var mk = vk + "|" + tp.id;
+  function temaUnit(tp, vk, set) {
+    var mk = vk + "|" + tp.id + "|" + set;
     if (temaUnitMemo[mk]) return temaUnitMemo[mk];
     var seen = {}, texts = [];
-    tp.items.forEach(function (it) { var tx = topicPlain(String(it.es || "")).trim(); if (tx && tx.length <= 480 && !seen[tx]) { seen[tx] = true; texts.push(tx); } });
+    tp.items.forEach(function (it) {
+      var es = (it.set || 1) === set ? it.was || it.es : it.was && set === 2 ? it.es : "";
+      var tx = topicPlain(String(es || "")).trim();
+      if (tx && tx.length <= 480 && !seen[tx]) { seen[tx] = true; texts.push(tx); }
+    });
     var chars = 0;
     texts.forEach(function (tx) { chars += elevenSpoken(tx, "").length; });
     return (temaUnitMemo[mk] = {
-      vk: vk, sc: { id: "tema-" + tp.id }, role: "es", tag: "", texts: texts, chars: chars, lang: "es", tema: tp.id,
+      vk: vk, sc: { id: "tema-" + tp.id }, role: set > 1 ? "es" + set : "es", tag: "", texts: texts, chars: chars, lang: "es", tema: tp.id,
       name: topicText(tp.name) + " · " + ELEVEN_VOICES[vk].label,
       sig: elevenFnv(ELEVEN_VER + "\n" + vk + "\n\ntema\n" + texts.join("\n"))
     });
   }
   function temaUnits() {
     var out = [];
-    temaPremiumTopics().forEach(function (tp) { PREMIUM_ES_VOICES.forEach(function (vk) { if (ELEVEN_VOICES[vk]) out.push(temaUnit(tp, vk)); }); });
+    temaPremiumTopics().forEach(function (tp) {
+      for (var set = 1; set <= temaSets(tp); set++) PREMIUM_ES_VOICES.forEach(function (vk) { if (ELEVEN_VOICES[vk]) out.push(temaUnit(tp, vk, set)); });
+    });
     return out;
   }
   window.voseaTemaUnits = function () { return temaUnits().map(function (u) { return u.vk + "|" + u.sc.id + "|" + u.texts.length + "|" + u.chars; }); }; // tests
@@ -15598,7 +15616,6 @@
       lesson: [
         { f: "hay que + infinitivo → en general, nadie en particular", ex: "[Hay que] sacar turno." },
         { f: "tener que + infinitivo → una persona", ex: "[Tengo que] llamar a mi mamá." },
-        { f: "pasado: hubo que / había que · tuve que / tenía que", ex: "[Tuve que] esperar una hora." },
         { f: "«Tenés que…» también recomienda", ex: "[Tenés que] probar el choripán." },
         { f: "necesitar · querer · preferir + infinitivo", ex: "[Necesito] cambiar plata. [Prefiero] ir caminando." }
       ],
@@ -15614,8 +15631,10 @@
         { id: "h09", part: "obligacion", es: "[Hay que] reservar con tiempo.", en: "You have to book ahead of time.", p: "hay que · en general" },
         { id: "h10", part: "obligacion", es: "Mi hermano [tiene que] estudiar para el examen.", en: "My brother has to study for the exam.", p: "tener que · él" },
         { id: "h11", part: "obligacion", es: "No [hay que] pagar para entrar.", en: "You don't have to pay to get in.", p: "no hay que" },
-        { id: "h12", part: "obligacion", es: "[Tuve que] esperar una hora.", en: "I had to wait an hour.", p: "tener que · pasado" },
-        { id: "h13", part: "obligacion", es: "[Hubo que] cancelar la reunión.", en: "The meeting had to be canceled.", p: "hay que · pasado" },
+        // (2026-12-25) these two were in the past, which comes in A2: they're in
+        // «El pretérito» now. `was` is the sentence recorded before (temaUnit)
+        { id: "h12", part: "obligacion", es: "El turno es a las seis: [tengo que] esperar una hora.", en: "The appointment is at six: I have to wait an hour.", p: "tener que · yo", was: "Tuve que esperar una hora." },
+        { id: "h13", part: "obligacion", es: "El lunes no puede nadie: [hay que] cancelar la reunión.", en: "Nobody can make it on Monday: the meeting has to be canceled.", p: "hay que · en general", was: "Hubo que cancelar la reunión." },
         { id: "h14", part: "obligacion", es: "¿Qué [hay que] hacer para sacar la residencia?", en: "What do you have to do to get residency?", p: "hay que · en general" },
         { id: "h15", part: "obligacion", es: "[Tenés que] probar el choripán.", en: "You have to try the choripán.", p: "tener que · recomendación" },
         { id: "h16", part: "obligacion", es: "[Vamos a tener que] tomar un taxi.", en: "We're going to have to take a taxi.", p: "ir a + tener que" },
@@ -16317,9 +16336,17 @@
     },
     {
       id: "objeto-directo", type: "pack", name: L("Objeto directo", "Direct object pronouns"),
-      desc: L("lo, la, los, las, me, te, nos: «Sí, lo vi».", "lo, la, los, las, me, te, nos: “Sí, lo vi.”"),
+      desc: L("«Vi a Juan», «Sí, lo vi»: la «a» de persona, y lo, la, los, las, me, te, nos.", "“Vi a Juan,” “Sí, lo vi”: the a before a person, and lo, la, los, las, me, te, nos."),
       tag: L("objeto directo", "direct object"),
+      // (2026-12-25) parts, and the «a» before a person
+      parts: [
+        { key: "persona", label: L("veo a Juan: la «a» de persona", "veo a Juan: the a before a person"), choice: "con a · sin a" },
+        { key: "lo", label: L("lo, la, los, las", "him, her, it, them") },
+        { key: "me", label: L("me, te, nos", "me, you, us") },
+        { key: "lugar", label: L("lo llamo, llamarlo: dónde va", "lo llamo, llamarlo: where it goes") }
+      ],
       lesson: [
+        { f: "una persona → con a · una cosa → sin a", ex: "Busco [a mi hermana]. Busco [mis llaves]." },
         { f: "me · te · lo / la · nos · los / las", ex: "¿Viste a Juan? Sí, [lo] vi." },
         { f: "antes del verbo conjugado", ex: "[La] conozco." },
         { f: "o pegado al infinitivo", ex: "Voy a llamar[lo]." },
@@ -16327,58 +16354,71 @@
       ],
       tip: L("En Argentina se usa «lo» para él: «lo vi», no «le vi».", "In Argentina “lo” is used for him: “lo vi,” not “le vi.”"),
       items: [
-        { id: "d01", es: "¿Viste a Juan? Sí, [lo] vi ayer.", en: "Did you see Juan? Yes, I saw him yesterday.", p: "lo = a Juan" },
-        { id: "d02", es: "¿Tenés las llaves? Sí, [las] tengo.", en: "Do you have the keys? Yes, I have them.", p: "las = las llaves" },
-        { id: "d03", es: "Compré pan y [lo] dejé en la mesa.", en: "I bought bread and left it on the table.", p: "lo = el pan" },
-        { id: "d04", es: "¿Me escuchás? Sí, [te] escucho.", en: "Can you hear me? Yes, I can hear you.", p: "te = a vos" },
-        { id: "d05", es: "¿Dónde está el auto? [Lo] estacioné en la esquina.", en: "Where's the car? I parked it on the corner.", p: "lo = el auto" },
-        { id: "d06", es: "Las empanadas [las] compré en la esquina.", en: "I bought the empanadas on the corner.", p: "las = las empanadas" },
-        { id: "d07", es: "¿Conocés a María? Sí, [la] conozco.", en: "Do you know María? Yes, I know her.", p: "la = a María" },
-        { id: "d08", es: "Voy a llamar[lo] mañana.", en: "I'm going to call him tomorrow.", p: "pegado al infinitivo" },
-        { id: "d09", es: "¿[Nos] esperás? Ya salimos.", en: "Will you wait for us? We're just leaving.", p: "nos = a nosotros" },
-        { id: "d10", es: "Estos zapatos [los] compré en Once.", en: "I bought these shoes in Once.", p: "los = los zapatos" },
-        { id: "d11", es: "¿La cuenta? Ya [la] pagué.", en: "The check? I already paid it.", p: "la = la cuenta" },
-        { id: "d12", es: "¿[Me] llamás después?", en: "Will you call me later?", p: "me = a mí" },
-        { id: "d13", es: "La película está buena: quiero ver[la] otra vez.", en: "The movie is good: I want to see it again.", p: "pegado al infinitivo" },
-        { id: "d14", es: "No [lo] sé.", en: "I don't know.", p: "lo = eso" },
-        { id: "d15", es: "¿El mate? [Lo] preparo yo.", en: "The mate? I'll make it.", p: "lo = el mate" },
-        { id: "d16", es: "Se terminó la yerba: [la] anoto en la lista.", en: "We're out of yerba: I'll put it on the list.", p: "la = la yerba" },
-        { id: "d17", es: "Ayer [la] vi a tu prima en el subte.", en: "I saw your cousin on the subway yesterday.", p: "la + a tu prima · muy de acá" },
-        { id: "d18", es: "[Lo] conozco a tu jefe, es muy buena onda.", en: "I know your boss; he's really nice.", p: "lo + a tu jefe · muy de acá" },
-        { id: "d19", es: "¿[Me] acompañás a la verdulería?", en: "Will you come with me to the produce store?", p: "me = a mí" },
-        { id: "d20", es: "El encargado [nos] ayudó con la mudanza.", en: "The super helped us with the move.", p: "nos = a nosotros" },
-        { id: "d21", es: "[Te] invito a cenar el viernes.", en: "I'm inviting you to dinner on Friday.", p: "te = a vos" },
-        { id: "d22", es: "¿[Los] llevo a Ezeiza?", en: "Should I drive you guys to Ezeiza?", p: "los = a ustedes" },
-        { id: "d23", es: "Chicas, [las] espero en la plaza.", en: "Girls, I'll wait for you in the plaza.", p: "las = a ustedes" },
-        { id: "d24", es: "Señora, ¿[la] atienden?", en: "Ma'am, is someone helping you?", p: "la = a usted" },
-        { id: "d25", es: "Señor, ¿[lo] ayudo con las bolsas?", en: "Sir, can I help you with your bags?", p: "lo = a usted" },
-        { id: "d26", es: "El colectivo [lo] tomo en la esquina de casa.", en: "I catch the bus on the corner by my place.", p: "lo = el colectivo" },
-        { id: "d27", es: "Esta camisa [la] lavo a mano.", en: "I wash this shirt by hand.", p: "la = la camisa" },
-        { id: "d28", es: "¿Las facturas? [Las] trae mi suegra.", en: "The pastries? My mother-in-law is bringing them.", p: "las = las facturas" },
-        { id: "d29", es: "¿Querés el diario? Ya [lo] leí.", en: "Do you want the paper? I already read it.", p: "lo = el diario" },
-        { id: "d30", es: "Los platos están sucios: tengo que lavar[los].", en: "The dishes are dirty: I have to wash them.", p: "pegado al infinitivo" },
-        { id: "d31", es: "Mi amiga llega hoy y voy a buscar[la] a Retiro.", en: "My friend arrives today and I'm going to pick her up at Retiro.", p: "pegado al infinitivo" },
-        { id: "d32", es: "Las plantas [las] tenés que regar todos los días.", en: "You have to water the plants every day.", p: "antes del verbo conjugado" },
-        { id: "d33", es: "¿El informe? Estoy terminándo[lo].", en: "The report? I'm finishing it.", p: "pegado al gerundio, con tilde" },
-        { id: "d34", es: "¿Y el celular? [Lo] estoy buscando hace una hora.", en: "And my phone? I've been looking for it for an hour.", p: "antes de estar + gerundio" },
-        { id: "d35", es: "La puerta está abierta: cerra[la], por favor.", en: "The door is open: close it, please.", p: "pegado al imperativo · cerrá + la" },
-        { id: "d36", es: "Si ves a Pablo, saluda[lo] de mi parte.", en: "If you see Pablo, say hi to him for me.", p: "pegado al imperativo · saludá + lo" },
-        { id: "d37", es: "¿El ventilador? No [lo] apagues, hace calor.", en: "The fan? Don't turn it off, it's hot.", p: "no + pronombre + verbo" },
-        { id: "d38", es: "Esa serie no [la] vi todavía.", en: "I haven't watched that show yet.", p: "la = la serie" },
-        { id: "d39", es: "Un perro [me] mordió en la plaza.", en: "A dog bit me in the plaza.", p: "me = a mí" },
-        { id: "d40", es: "[Te] vi ayer en el colectivo.", en: "I saw you on the bus yesterday.", p: "te = a vos" },
-        { id: "d41", es: "Los vecinos [nos] invitaron a un asado.", en: "The neighbors invited us to an asado.", p: "nos = a nosotros" },
-        { id: "d42", es: "A tus viejos [los] quiero mucho.", en: "I really love your parents.", p: "los = a tus viejos" },
-        { id: "d43", es: "La plata [la] guardo en el cajón.", en: "I keep the money in the drawer.", p: "la = la plata" },
-        { id: "d44", es: "¿El vino? [Lo] elegís vos.", en: "The wine? You pick it.", p: "lo = el vino" },
-        { id: "d45", es: "A los chicos [los] busco yo en el colegio.", en: "I'll pick up the kids at school.", p: "los = a los chicos" },
-        { id: "d46", es: "Mi abuela hace ñoquis y [los] comemos el veintinueve.", en: "My grandma makes gnocchi and we eat them on the twenty-ninth.", p: "los = los ñoquis" },
-        { id: "d47", es: "Ese departamento es lindo, pero no [lo] podemos pagar.", en: "That apartment is nice, but we can't afford it.", p: "antes del verbo conjugado" },
-        { id: "d48", es: "¿Las empanadas? Hay que calentar[las] un poco.", en: "The empanadas? They need to be heated up a little.", p: "pegado al infinitivo" },
-        { id: "d49", es: "Mañana es el cumple de Lucía y quiero sorprender[la].", en: "Tomorrow is Lucía's birthday and I want to surprise her.", p: "pegado al infinitivo" },
-        { id: "d50", es: "No [te] entiendo, hablá más despacio.", en: "I don't understand you; talk slower.", p: "te = a vos" },
-        { id: "d51", es: "El ascensor no anda: están arreglándo[lo].", en: "The elevator is out: they're fixing it.", p: "pegado al gerundio, con tilde" },
-        { id: "d52", es: "La leche está vencida: tira[la].", en: "The milk is past its date: throw it out.", p: "pegado al imperativo · tirá + la" }
+        { id: "d01", part: "lo", es: "¿Viste a Juan? Sí, [lo] vi ayer.", en: "Did you see Juan? Yes, I saw him yesterday.", p: "lo = a Juan" },
+        { id: "d02", part: "lo", es: "¿Tenés las llaves? Sí, [las] tengo.", en: "Do you have the keys? Yes, I have them.", p: "las = las llaves" },
+        { id: "d03", part: "lo", es: "Compré pan y [lo] dejé en la mesa.", en: "I bought bread and left it on the table.", p: "lo = el pan" },
+        { id: "d04", part: "me", es: "¿Me escuchás? Sí, [te] escucho.", en: "Can you hear me? Yes, I can hear you.", p: "te = a vos" },
+        { id: "d05", part: "lo", es: "¿Dónde está el auto? [Lo] estacioné en la esquina.", en: "Where's the car? I parked it on the corner.", p: "lo = el auto" },
+        { id: "d06", part: "lo", es: "Las empanadas [las] compré en la esquina.", en: "I bought the empanadas on the corner.", p: "las = las empanadas" },
+        { id: "d07", part: "lo", es: "¿Conocés a María? Sí, [la] conozco.", en: "Do you know María? Yes, I know her.", p: "la = a María" },
+        { id: "d08", part: "lugar", es: "Voy a llamar[lo] mañana.", en: "I'm going to call him tomorrow.", p: "pegado al infinitivo" },
+        { id: "d09", part: "me", es: "¿[Nos] esperás? Ya salimos.", en: "Will you wait for us? We're just leaving.", p: "nos = a nosotros" },
+        { id: "d10", part: "lo", es: "Estos zapatos [los] compré en Once.", en: "I bought these shoes in Once.", p: "los = los zapatos" },
+        { id: "d11", part: "lo", es: "¿La cuenta? Ya [la] pagué.", en: "The check? I already paid it.", p: "la = la cuenta" },
+        { id: "d12", part: "me", es: "¿[Me] llamás después?", en: "Will you call me later?", p: "me = a mí" },
+        { id: "d13", part: "lugar", es: "La película está buena: quiero ver[la] otra vez.", en: "The movie is good: I want to see it again.", p: "pegado al infinitivo" },
+        { id: "d14", part: "lo", es: "No [lo] sé.", en: "I don't know.", p: "lo = eso" },
+        { id: "d15", part: "lo", es: "¿El mate? [Lo] preparo yo.", en: "The mate? I'll make it.", p: "lo = el mate" },
+        { id: "d16", part: "lo", es: "Se terminó la yerba: [la] anoto en la lista.", en: "We're out of yerba: I'll put it on the list.", p: "la = la yerba" },
+        { id: "d17", part: "lo", es: "Ayer [la] vi a tu prima en el subte.", en: "I saw your cousin on the subway yesterday.", p: "la + a tu prima · muy de acá" },
+        { id: "d18", part: "lo", es: "[Lo] conozco a tu jefe, es muy buena onda.", en: "I know your boss; he's really nice.", p: "lo + a tu jefe · muy de acá" },
+        { id: "d19", part: "me", es: "¿[Me] acompañás a la verdulería?", en: "Will you come with me to the produce store?", p: "me = a mí" },
+        { id: "d20", part: "me", es: "El encargado [nos] ayudó con la mudanza.", en: "The super helped us with the move.", p: "nos = a nosotros" },
+        { id: "d21", part: "me", es: "[Te] invito a cenar el viernes.", en: "I'm inviting you to dinner on Friday.", p: "te = a vos" },
+        { id: "d22", part: "lo", es: "¿[Los] llevo a Ezeiza?", en: "Should I drive you guys to Ezeiza?", p: "los = a ustedes" },
+        { id: "d23", part: "lo", es: "Chicas, [las] espero en la plaza.", en: "Girls, I'll wait for you in the plaza.", p: "las = a ustedes" },
+        { id: "d24", part: "lo", es: "Señora, ¿[la] atienden?", en: "Ma'am, is someone helping you?", p: "la = a usted" },
+        { id: "d25", part: "lo", es: "Señor, ¿[lo] ayudo con las bolsas?", en: "Sir, can I help you with your bags?", p: "lo = a usted" },
+        { id: "d26", part: "lo", es: "El colectivo [lo] tomo en la esquina de casa.", en: "I catch the bus on the corner by my place.", p: "lo = el colectivo" },
+        { id: "d27", part: "lo", es: "Esta camisa [la] lavo a mano.", en: "I wash this shirt by hand.", p: "la = la camisa" },
+        { id: "d28", part: "lo", es: "¿Las facturas? [Las] trae mi suegra.", en: "The pastries? My mother-in-law is bringing them.", p: "las = las facturas" },
+        { id: "d29", part: "lo", es: "¿Querés el diario? Ya [lo] leí.", en: "Do you want the paper? I already read it.", p: "lo = el diario" },
+        { id: "d30", part: "lugar", es: "Los platos están sucios: tengo que lavar[los].", en: "The dishes are dirty: I have to wash them.", p: "pegado al infinitivo" },
+        { id: "d31", part: "lugar", es: "Mi amiga llega hoy y voy a buscar[la] a Retiro.", en: "My friend arrives today and I'm going to pick her up at Retiro.", p: "pegado al infinitivo" },
+        { id: "d32", part: "lugar", es: "Las plantas [las] tenés que regar todos los días.", en: "You have to water the plants every day.", p: "antes del verbo conjugado" },
+        { id: "d33", part: "lugar", es: "¿El informe? Estoy terminándo[lo].", en: "The report? I'm finishing it.", p: "pegado al gerundio, con tilde" },
+        { id: "d34", part: "lugar", es: "¿Y el celular? [Lo] estoy buscando hace una hora.", en: "And my phone? I've been looking for it for an hour.", p: "antes de estar + gerundio" },
+        { id: "d35", part: "lugar", es: "La puerta está abierta: cerra[la], por favor.", en: "The door is open: close it, please.", p: "pegado al imperativo · cerrá + la" },
+        { id: "d36", part: "lugar", es: "Si ves a Pablo, saluda[lo] de mi parte.", en: "If you see Pablo, say hi to him for me.", p: "pegado al imperativo · saludá + lo" },
+        { id: "d37", part: "lugar", es: "¿El ventilador? No [lo] apagues, hace calor.", en: "The fan? Don't turn it off, it's hot.", p: "no + pronombre + verbo" },
+        { id: "d38", part: "lo", es: "Esa serie no [la] vi todavía.", en: "I haven't watched that show yet.", p: "la = la serie" },
+        { id: "d39", part: "me", es: "Un perro [me] mordió en la plaza.", en: "A dog bit me in the plaza.", p: "me = a mí" },
+        { id: "d40", part: "me", es: "[Te] vi ayer en el colectivo.", en: "I saw you on the bus yesterday.", p: "te = a vos" },
+        { id: "d41", part: "me", es: "Los vecinos [nos] invitaron a un asado.", en: "The neighbors invited us to an asado.", p: "nos = a nosotros" },
+        { id: "d42", part: "lo", es: "A tus viejos [los] quiero mucho.", en: "I really love your parents.", p: "los = a tus viejos" },
+        { id: "d43", part: "lo", es: "La plata [la] guardo en el cajón.", en: "I keep the money in the drawer.", p: "la = la plata" },
+        { id: "d44", part: "lo", es: "¿El vino? [Lo] elegís vos.", en: "The wine? You pick it.", p: "lo = el vino" },
+        { id: "d45", part: "lo", es: "A los chicos [los] busco yo en el colegio.", en: "I'll pick up the kids at school.", p: "los = a los chicos" },
+        { id: "d46", part: "lo", es: "Mi abuela hace ñoquis y [los] comemos el veintinueve.", en: "My grandma makes gnocchi and we eat them on the twenty-ninth.", p: "los = los ñoquis" },
+        { id: "d47", part: "lugar", es: "Ese departamento es lindo, pero no [lo] podemos pagar.", en: "That apartment is nice, but we can't afford it.", p: "antes del verbo conjugado" },
+        { id: "d48", part: "lugar", es: "¿Las empanadas? Hay que calentar[las] un poco.", en: "The empanadas? They need to be heated up a little.", p: "pegado al infinitivo" },
+        { id: "d49", part: "lugar", es: "Mañana es el cumple de Lucía y quiero sorprender[la].", en: "Tomorrow is Lucía's birthday and I want to surprise her.", p: "pegado al infinitivo" },
+        { id: "d50", part: "me", es: "No [te] entiendo, hablá más despacio.", en: "I don't understand you; talk slower.", p: "te = a vos" },
+        { id: "d51", part: "lugar", es: "El ascensor no anda: están arreglándo[lo].", en: "The elevator is out: they're fixing it.", p: "pegado al gerundio, con tilde" },
+        { id: "d52", part: "lugar", es: "La leche está vencida: tira[la].", en: "The milk is past its date: throw it out.", p: "pegado al imperativo · tirá + la" },
+        { id: "d53", part: "persona", es: "¿Ves [a Juan]? Está en la otra mesa.", en: "Do you see Juan? He's at the other table.", p: "una persona → con a", set: 2 },
+        { id: "d54", part: "persona", es: "Busco [a mi hermana], ¿la viste?", en: "I'm looking for my sister. Have you seen her?", p: "una persona → con a", set: 2 },
+        { id: "d55", part: "persona", es: "Busco [mis llaves], ¿las viste?", en: "I'm looking for my keys. Have you seen them?", p: "una cosa → sin a", set: 2 },
+        { id: "d56", part: "persona", es: "Espero [al plomero].", en: "I'm waiting for the plumber.", p: "una persona · a + el = al", set: 2 },
+        { id: "d57", part: "persona", es: "Espero [el colectivo].", en: "I'm waiting for the bus.", p: "una cosa → sin a", set: 2 },
+        { id: "d58", part: "persona", es: "El domingo visitamos [a mis suegros].", en: "On Sunday we're visiting my in-laws.", p: "una persona → con a", set: 2 },
+        { id: "d59", part: "persona", es: "¿Conocés [a alguien] en el barrio?", en: "Do you know anyone in the neighborhood?", p: "alguien, nadie → también con a", set: 2 },
+        { id: "d60", part: "persona", es: "No veo [a nadie].", en: "I don't see anybody.", p: "alguien, nadie → también con a", set: 2 },
+        { id: "d61", part: "persona", es: "Extraño [a mi familia].", en: "I miss my family.", p: "una persona → con a", set: 2 },
+        { id: "d62", part: "persona", es: "Miro [una serie] antes de dormir.", en: "I watch a show before going to sleep.", p: "una cosa → sin a", set: 2 },
+        { id: "d63", part: "persona", es: "Paseo [al perro] dos veces por día.", en: "I walk the dog twice a day.", p: "una mascota → también con a", set: 2 },
+        { id: "d64", part: "persona", es: "¿[A quién] buscás?", en: "Who are you looking for?", p: "en la pregunta también: ¿a quién?", set: 2 },
+        { id: "d65", part: "persona", es: "Tengo [dos hermanos].", en: "I have two brothers.", p: "con tener no va a", set: 2 }
       ]
     },
     {
@@ -16537,18 +16577,20 @@
     ["presentarse", "A1"], ["pronombres", "A1"], ["articulos", "A1"], ["verbos", "A1"], ["irregulares", "A1"], ["presente", "A1"],
     // ser y estar moved to A1 (2026-10-29: among the first verbs you
     // learn), just before hay / estar
-    ["ser-estar", "A1"], ["hay-estar", "A1"],
+    ["ser-estar", "A1"], ["hay-estar", "A1"], ["como-es", "A1"],
     ["preguntas", "A1"], ["demostrativos", "A1"], ["gustar", "A1"], ["cuantos", "A1"], ["hay-que", "A1"],
     ["ir-a", "A1"], ["dia-a-dia", "A1"], ["comparativos", "A1"], ["se-impersonal", "A1"], ["ciudad", "A1"],
-    ["saber-poder", "A2"], ["gerundio", "A2"], ["preterito", "A2"], ["ya-todavia", "A2"], ["empezar-terminar", "A2"],
+    // 2026-12-25: «¿Cómo es?» above; «Ir y venir…», «Abierto, cerrado, roto»
+    // and «¿Vamos? Dale» in A2; three in B1
+    ["saber-poder", "A2"], ["ir-venir", "A2"], ["gerundio", "A2"], ["preterito", "A2"], ["participios", "A2"], ["ya-todavia", "A2"], ["empezar-terminar", "A2"],
     ["objeto-directo", "A2"], ["lo-que", "A2"], ["prefijos", "A2"], // «Prefijos» (2026-12-13)
     ["imperfecto", "A2"], ["historia", "A2"], ["ser-estar-pasado", "A2"],
     // Objeto indirecto and Me lo · se lo sit next to the imperative, as in
     // Aula del Sur 2, U11 (2026-10-11, the new flow)
     ["objeto-indirecto", "A2"], ["dobles", "A2"], ["imperativo", "A2"], ["futuro", "A2"], ["condicional", "A2"],
-    ["conectores", "A2"],
-    ["subjuntivo", "B1"], ["opinion", "B1"], ["cuando-subj", "B1"], ["lo-que-dijo", "B1"], ["relativos", "B1"],
-    ["por-para", "B1"], ["si-tuviera", "B1"]
+    ["vamos-dale", "A2"], ["conectores", "A2"],
+    ["subjuntivo", "B1"], ["opinion", "B1"], ["cuando-subj", "B1"], ["lo-que-dijo", "B1"], ["anecdota", "B1"], ["se-me-cayo", "B1"],
+    ["relativos", "B1"], ["por-para", "B1"], ["sin-embargo", "B1"], ["si-tuviera", "B1"]
   ];
   // Familia chips on the Temas tab (2026-10-09); a Tema can be in
   // more than one. The new Temas carry their own (fam in temas.js).
@@ -16590,8 +16632,8 @@
       "To compare, you use más… que, menos… que, and tan… como. A few have their own forms: mejor, peor, mayor, menor. For “the most” you say el más… de, and to exaggerate, -ísimo: carísimo, lindísima."),
     "ya-todavia": L("Ya mira lo que pasó o cambió: «Ya comí», «Ya no trabajo ahí». Todavía mira lo que sigue igual: «Todavía vivo acá», «Todavía no llegó». En Buenos Aires van con el pretérito («¿Ya comiste?»); el «he comido» se entiende, pero se usa poco.",
       "Ya looks at what has happened or changed: “Ya comí,” “Ya no trabajo ahí.” Todavía looks at what's still the same: “Todavía vivo acá,” “Todavía no llegó.” In Buenos Aires they go with the preterite (“¿Ya comiste?”); “he comido” is understood but rarely used."),
-    "objeto-directo": L("El objeto directo es lo que recibe la acción: ¿qué compraste?, ¿a quién viste? Para no repetirlo se usa lo, la, los, las (y me, te, nos). Va antes del verbo conjugado o pegado al infinitivo: «Lo compré», «Voy a comprarlo».",
-      "The direct object is what receives the action: what did you buy? who did you see? To avoid repeating it you use lo, la, los, las (and me, te, nos). It goes before the conjugated verb or attached to the infinitive: “Lo compré,” “Voy a comprarlo.”"),
+    "objeto-directo": L("El objeto directo es lo que recibe la acción: ¿qué compraste?, ¿a quién viste? Para no repetirlo se usa lo, la, los, las (y me, te, nos). Va antes del verbo conjugado o pegado al infinitivo: «Lo compré», «Voy a comprarlo». Y si es una persona, adelante va «a»: «Vi a Juan», pero «Vi la película».",
+      "The direct object is what receives the action: what did you buy? who did you see? To avoid repeating it you use lo, la, los, las (and me, te, nos). It goes before the conjugated verb or attached to the infinitive: “Lo compré,” “Voy a comprarlo.” And if it's a person, “a” goes in front: “Vi a Juan,” but “Vi la película.”"),
     "objeto-indirecto": L("El objeto indirecto dice a quién o para quién: «Le di el libro a Juan». Las formas son me, te, le, nos, les, y muchas veces se nombra también a la persona con «a…». Con gustar, encantar y doler aparece siempre: «Me gusta», «Le duele».",
       "The indirect object says to whom or for whom: “Le di el libro a Juan.” The forms are me, te, le, nos, les, and the person is often named too, with “a…”. With gustar, encantar, and doler it's always there: “Me gusta,” “Le duele.”"),
     "dobles": L("Cuando van los dos pronombres juntos, primero va a quién y después qué: me lo, te la, nos los. Le y les se cambian por se antes de lo, la: «Se lo di», nunca «le lo». Pegados al infinitivo o al gerundio forman una sola palabra con tilde: dárselo, diciéndomelo.",
@@ -16607,7 +16649,7 @@
     // the same «¿Qué practicar?» chips, all on to start (2026-10-09).
     if (tp.type === "pack" && tp.parts && tp.parts.length) {
       tp.ranges = tp.parts.map(function (pt) {
-        return { key: pt.key, label: pt.label, choice: pt.choice || "", size: tp.items.filter(function (it) { return it.part === pt.key; }).length };
+        return { key: pt.key, label: pt.label, choice: pt.choice || "", later: !!pt.set, size: tp.items.filter(function (it) { return it.part === pt.key; }).length };
       });
       tp.defaults = tp.parts.map(function (pt) { return pt.key; });
     }
@@ -16813,11 +16855,11 @@
     { lvl: "A1", title: L("Para arrancar", "Getting started"), groups: [
       { name: L("Sonidos y números", "Sounds and numbers"), temas: ["abecedario", "vocales", "diptongos", "consonantes", "c-g", "numeros", "precios", "hora", "fechas"] },
       { name: L("Quién sos", "Who you are"), temas: ["presentarse", "pronombres", "articulos", "verbos", "irregulares", "presente"] },
-      { name: L("Qué es, qué hay y qué te gusta", "What it is, what there is, what you like"), temas: ["ser-estar", "hay-estar", "preguntas", "demostrativos", "gustar", "cuantos"] },
+      { name: L("Qué es, qué hay y qué te gusta", "What it is, what there is, what you like"), temas: ["ser-estar", "hay-estar", "como-es", "preguntas", "demostrativos", "gustar", "cuantos"] },
       { name: L("Tu día y tu barrio", "Your day and your neighborhood"), temas: ["hay-que", "ir-a", "dia-a-dia", "comparativos", "se-impersonal", "ciudad"] }
     ] },
     { lvl: "A2", title: L("Moverte solo", "Getting around on your own"), groups: [
-      { name: L("Lo que podés y lo que pasó", "What you can do and what happened"), temas: ["saber-poder", "gerundio", "preterito", "ya-todavia", "empezar-terminar"] },
+      { name: L("Lo que podés y lo que pasó", "What you can do and what happened"), temas: ["saber-poder", "ir-venir", "gerundio", "preterito", "participios", "ya-todavia", "empezar-terminar"] },
       { name: L("Lo y la", "Lo and la"), temas: ["objeto-directo", "lo-que"] }, // «Lo que, lo bueno» (2026-11-08)
       // «Prefijos» (2026-12-13; A2, after «Lo que, lo bueno»)
       { name: L("Formar palabras", "Building words"), temas: ["prefijos"] },
@@ -16825,11 +16867,13 @@
       // story Tema
       { name: L("Antes y después", "Then and now"), temas: ["imperfecto", "historia", "ser-estar-pasado"] },
       { name: L("Pedir: le, se lo, el imperativo", "Asking: le, se lo, the imperative"), temas: ["objeto-indirecto", "dobles", "imperativo"] },
-      { name: L("Planes y cortesía", "Plans and courtesy"), temas: ["futuro", "condicional", "conectores"] }
+      { name: L("Planes y cortesía", "Plans and courtesy"), temas: ["futuro", "condicional", "vamos-dale", "conectores"] }
     ] },
     { lvl: "B1", title: L("Opinar y contar", "Giving opinions, telling stories"), groups: [
       { name: L("El subjuntivo", "The subjunctive"), temas: ["subjuntivo", "opinion", "cuando-subj"] },
-      { name: L("Lo que te dijeron", "What they told you"), temas: ["lo-que-dijo", "relativos", "por-para", "si-tuviera"] }
+      { name: L("Contar lo que pasó", "Telling what happened"), temas: ["lo-que-dijo", "anecdota", "se-me-cayo"] },
+      { name: L("Unir ideas", "Linking ideas"), temas: ["relativos", "por-para", "sin-embargo"] },
+      { name: L("Lo que harías", "What you would do"), temas: ["si-tuviera"] }
     ] }
   ];
   var TOPICS_VIEW_KEY = "vosea-topics-view";
@@ -17003,7 +17047,15 @@
     try {
       var all = JSON.parse(localStorage.getItem(TOPIC_RANGES_KEY) || "{}");
       var mine = Array.isArray(all[tp.id]) ? all[tp.id].filter(function (k) { return topicRange(tp, k); }) : null;
-      if (mine) return mine;
+      if (mine) {
+        // (2026-12-25) A part added later is on if every part there was when
+        // you chose was on ("everything" stays everything). `:of` says which
+        // ones there were; a choice from before doesn't have it.
+        var of = Array.isArray(all[tp.id + ":of"]) ? all[tp.id + ":of"] : tp.ranges.filter(function (r) { return !r.later; }).map(function (r) { return r.key; });
+        var added = tp.ranges.filter(function (r) { return of.indexOf(r.key) === -1; });
+        if (added.length && of.every(function (k) { return !topicRange(tp, k) || mine.indexOf(k) !== -1; })) return tp.defaults.slice();
+        return mine;
+      }
     } catch (e) {}
     return tp.defaults.slice();
   }
@@ -17011,6 +17063,7 @@
     try {
       var all = JSON.parse(localStorage.getItem(TOPIC_RANGES_KEY) || "{}");
       all[tp.id] = keys;
+      all[tp.id + ":of"] = tp.ranges.map(function (r) { return r.key; });
       localStorage.setItem(TOPIC_RANGES_KEY, JSON.stringify(all));
     } catch (e) {}
   }
