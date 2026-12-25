@@ -234,6 +234,7 @@
       tr_clear_all: "Borrar todo",
       tr_clear_all_confirm: "¿Borrar todas las traducciones de la lista? Lo que agregaste a tu colección no se borra.",
       tr_remove: "Quitar de la lista",
+      tr_again: "Traducir de nuevo",
       tr_kept: "Quedan las últimas 50, en el celular y en la compu.",
       tr_kept_here: "Quedan las últimas 50, en este dispositivo.",
       tr_empty: "Acá van a quedar tus últimas traducciones. Las hace Claude, una inteligencia artificial, y puede equivocarse.",
@@ -1831,6 +1832,7 @@
       tr_clear_all: "Clear all",
       tr_clear_all_confirm: "Clear every translation on the list? What you added to your collection stays.",
       tr_remove: "Remove from the list",
+      tr_again: "Translate again",
       tr_kept: "The last 50 stay here, on your phone and your computer.",
       tr_kept_here: "The last 50 stay on this device.",
       tr_empty: "Your latest translations will be here. They're made by Claude, an artificial intelligence, so there can be mistakes.",
@@ -7029,7 +7031,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "261";
+  var VOSEA_BUILD = "262";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -8777,6 +8779,10 @@
   // (public.translations, only you can read them), so the list is the same on
   // the phone and the computer. A copy on the device shows it at once.
   //
+  // The function keeps what Claude answers for everyone, without names, so the
+  // same text is only asked once. If one is wrong, an owner's «Traducir de
+  // nuevo» replaces it for everyone (2026-12-25).
+  //
   // + adds straight to your collection: the same lookup as the «Completar»
   // buttons fills in the whole entry, and the import saves it. One at a time,
   // in the order they were tapped.
@@ -8897,7 +8903,7 @@
   }
 
   // ---- translating ----
-  function trGo(dir) {
+  function trGo(dir, again) { // again: the row to ask for once more (owners)
     trStart();
     var me = tr, text = el.trText.value.replace(/\s+/g, " ").trim(), key = trKey(text), wait = key + "|" + (dir || "");
     if (!me.uid || me.busy === wait) return;
@@ -8905,7 +8911,7 @@
     if (text.length > TR_TEXT_MAX) { me.msg = t("tr_err_long", { n: text.length, max: TR_TEXT_MAX }); trRender(); return; }
     if (kbdTouch()) el.trText.blur(); // the answer needs the room the keyboard takes
     // the same text again: the one that's here, first on the list again, without asking
-    var had = me.rows.filter(function (x) { return (trKey(x.asked) === key || trKey(x.r.source) === key) && (!dir || x.r.dir === dir); })[0];
+    var had = again ? null : me.rows.filter(function (x) { return (trKey(x.asked) === key || trKey(x.r.source) === key) && (!dir || x.r.dir === dir); })[0];
     me.msg = "";
     if (had) {
       me.run++; me.busy = "";
@@ -8917,18 +8923,25 @@
     }
     var run = ++me.run, body = { text: text, lang: currentLang };
     if (dir) body.dir = dir;
+    if (again) body.again = true;
     me.busy = wait; me.open = null;
     trRender();
     trInvoke("translate", body, TR_WAIT_MS).then(function (data) {
       var row = trRow(null, text, data, new Date().toISOString());
       if (!row) throw { code: "claude_unreadable" };
       if (me !== tr) return;
+      if (again) { // the new one takes its place
+        var old = me.rows.filter(function (x) { return trSame(x, again) && x.id; });
+        me.rows = me.rows.filter(function (x) { return !trSame(x, again); });
+        if (old.length) trDelete(old).catch(function () {});
+      }
       me.rows.unshift(row);
       if (run === me.run) { me.busy = ""; me.open = row; trSay(row); }
       trKeep(); trSave(row); trRender();
     }).catch(function (why) {
       if (me !== tr || run !== me.run) return;
       me.busy = ""; me.msg = trWhyText(why);
+      if (again) me.open = again;
       if (!why || !why.code) console.warn("[translate]", why);
       trRender();
     });
@@ -9253,9 +9266,16 @@
       r.items.forEach(function (i) { chips.appendChild(trRenderChip(i, row)); });
       box.appendChild(chips);
     }
-    var off = trNode("button", "tr-link tr-remove", t("tr_remove"));
+    var ends = trNode("div", "tr-ends"), off = trNode("button", "tr-link", t("tr_remove"));
+    if (usageRole.can_view_usage) {
+      var redo = trNode("button", "tr-link tr-again", t("tr_again"));
+      redo.addEventListener("click", function () { el.trText.value = row.asked; trGo(r.dir, row); });
+      ends.appendChild(redo);
+    }
+    off.classList.add("tr-remove");
     off.addEventListener("click", function () { trRemove(row); });
-    box.appendChild(off);
+    ends.appendChild(off);
+    box.appendChild(ends);
   }
   function trRenderChip(item, row) {
     var whole = item.kind === "phrase" && trBare(item.es) === trBare(trSpanish(row.r)), wait = tr.marks[trMark(item)] === "wait", have = !wait && trHas(item);
@@ -12522,12 +12542,19 @@
     if (raeLookupInFlight) return;
     raeLookupInFlight = true;
     btn.disabled = true;
+    var before = msgEl.textContent; // empty when the form has just opened
     msgEl.textContent = t("rae_lookup_looking_up");
     if (isVerb) raeMsg("");
 
     // A definition already typed in steers the example and notes to that meaning.
     var body = { term: term, kind: kind };
     if (defEl.value.trim()) body.definition = defEl.value.trim();
+    // Entries are kept for everyone. Asking for the same one with the form
+    // still open and its fields emptied means that it wasn't right: a new one,
+    // and an owner's replaces the one that's kept (2026-12-25).
+    var asked = JSON.stringify(body);
+    if (before && btn.voseaGot === asked) body.again = true;
+    btn.voseaGot = "";
 
     supabaseClient.functions.invoke("dle-lookup", { body: body })
       .then(function (res) {
@@ -12540,6 +12567,7 @@
           return;
         }
         var msg = t("rae_lookup_filled");
+        if (!data.dictionaryDown) btn.voseaGot = asked;
 
         if (isVerb) {
           // (2026-11-10) one lookup fills every use: a typed «irse» comes
