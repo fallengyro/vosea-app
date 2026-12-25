@@ -7029,7 +7029,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "260";
+  var VOSEA_BUILD = "261";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -8798,6 +8798,10 @@
   function trBare(s) { return norm(s).replace(/[^\p{L}\p{N}]+/gu, " ").trim(); } // for phrases: no marks, no accents
   function trSpanish(r) { return r.dir === "en-es" ? r.main : r.source; }
   function trEnglish(r) { return r.dir === "en-es" ? r.source : r.main; }
+  // The same phrase can be saved twice: typed with a typo and without, or
+  // turned around with ⇄. On the list it's one row, the newest (2026-12-25).
+  function trPair(row) { return trBare(trSpanish(row.r)) + "|" + trBare(trEnglish(row.r)); }
+  function trSame(a, b) { return trPair(a) === trPair(b); }
   // A saved translation has the fields the screen needs, whatever version of
   // the app saved it; null when it can't be shown.
   function trResult(x) {
@@ -8862,21 +8866,20 @@
       if (res.error) throw res.error;
       row.id = res.data.id; row.at = res.data.used_at || "";
       if (me !== tr) return;
-      if (!me.rows.some(function (x) { return x === row || x.id === row.id; })) { trDelete(row); return; } // taken off the list meanwhile
+      if (!me.rows.some(function (x) { return x === row || x.id === row.id; })) { trDelete([row]); return; } // taken off the list meanwhile
       trKeep();
     }).catch(function (err) {
       row.saving = false;
       if (me === tr && trNoTable(err)) { me.table = false; trRender(); }
     });
   }
-  function trDelete(row) { return Promise.resolve(supabaseClient.from("translations").delete().eq("id", row.id).eq("user_id", tr.uid)); }
+  function trDelete(rows) { return Promise.resolve(supabaseClient.from("translations").delete().in("id", rows.map(function (x) { return x.id; })).eq("user_id", tr.uid)); }
   function trRemove(row) {
-    var me = tr, at = me.rows.indexOf(row);
-    if (at === -1) return;
-    me.rows.splice(at, 1);
-    if (me.open === row) trClear(false);
+    var me = tr, was = me.rows, gone = was.filter(function (x) { return trSame(x, row); }), saved = gone.filter(function (x) { return x.id; });
+    me.rows = was.filter(function (x) { return gone.indexOf(x) === -1; });
+    if (me.open && trSame(me.open, row)) trClear(false);
     trKeep(); trRender();
-    if (row.id) trDelete(row).then(function (res) { if (res && res.error) throw res.error; }).catch(function () { trPutBack(me, [row], at); });
+    if (saved.length) trDelete(saved).then(function (res) { if (res && res.error) throw res.error; }).catch(function () { trPutBack(me, gone, was); });
   }
   function trRemoveAll() {
     if (!tr.rows.length || !window.confirm(t("tr_clear_all_confirm"))) return;
@@ -8884,11 +8887,11 @@
     me.rows = []; trClear(false); trKeep(); trRender();
     Promise.resolve(supabaseClient.from("translations").delete().eq("user_id", me.uid)).then(function (res) {
       if (res && res.error && !trNoTable(res.error)) throw res.error;
-    }).catch(function () { trPutBack(me, was, 0); });
+    }).catch(function () { trPutBack(me, was, was); });
   }
-  function trPutBack(me, rows, at) {
+  function trPutBack(me, rows, was) { // each one where it was
     if (me !== tr) return;
-    rows.forEach(function (x, i) { if (me.rows.indexOf(x) === -1) me.rows.splice(at + i, 0, x); });
+    rows.forEach(function (x) { if (me.rows.indexOf(x) === -1) me.rows.splice(was.indexOf(x), 0, x); });
     me.msg = t("tr_err_remove");
     trKeep(); trRender();
   }
@@ -9140,7 +9143,7 @@
     tr.run++; tr.busy = ""; tr.msg = ""; tr.open = row;
     el.trText.value = row.asked;
     if (kbdTouch()) el.trText.blur(); // an iPhone keeps the keyboard up otherwise
-    trRender();
+    trRenderCard(); // the list stays as it is
     var card = el.trOverlay.querySelector(".tr-card");
     if (card) card.scrollTop = 0;
   }
@@ -9187,19 +9190,28 @@
     el.trRes.hidden = !row;
     el.trRes.classList.toggle("is-old", !!row && !same);
   }
+  // The box, the answer, and which row it is. The open one stays on the list,
+  // marked: it used to leave the list while it was open, so with each tap one
+  // row went and another came back (2026-12-25).
+  function trRenderCard() {
+    var row = tr.open;
+    trRenderBox();
+    el.trRes.textContent = "";
+    if (row) trRenderResult(row);
+    Array.prototype.forEach.call(el.trRows.children, function (li) {
+      var on = !!row && trSame(li.trRow, row);
+      li.classList.toggle("is-open", on);
+      if (on) li.firstChild.setAttribute("aria-current", "true"); else li.firstChild.removeAttribute("aria-current");
+    });
+  }
   function trRender() {
     if (el.trOverlay.hidden) return;
     trStart();
-    trRenderBox();
-    var row = tr.open;
-    el.trRes.textContent = "";
-    if (row) trRenderResult(row);
-    var rest = tr.rows.filter(function (x) { return x !== row; });
-    el.trClearAll.hidden = !tr.rows.length;
+    var seen = {};
+    el.trClearAll.hidden = el.trRows.hidden = el.trRecentHead.hidden = !tr.rows.length;
     el.trRows.textContent = "";
-    el.trRows.hidden = !rest.length;
-    rest.forEach(function (x) { el.trRows.appendChild(trRenderRow(x)); });
-    el.trRecentHead.hidden = !rest.length;
+    tr.rows.forEach(function (x) { var k = trPair(x); if (!seen[k]) { seen[k] = true; el.trRows.appendChild(trRenderRow(x)); } });
+    trRenderCard();
     el.trFoot.textContent = tr.rows.length ? t(tr.table ? "tr_kept" : "tr_kept_here") : t("tr_empty") + " ";
     if (!tr.rows.length) { // said here the first time, before anything is sent
       var more = trNode("a", null, t("tr_privacy"));
@@ -9265,6 +9277,7 @@
   }
   function trRenderRow(row) {
     var r = row.r, li = trNode("div", "tr-row"), open = trNode("button", "tr-row-t");
+    li.trRow = row;
     open.appendChild(trNode("span", "tr-row-es", trSpanish(r), "es"));
     open.appendChild(trNode("span", "tr-row-en", trEnglish(r), "en"));
     open.addEventListener("click", function () { trOpenRow(row); });
