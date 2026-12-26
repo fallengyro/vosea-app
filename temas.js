@@ -23,6 +23,10 @@
 // igual»; and new parts in eight Temas that were here. A part or a sentence added
 // to an existing Tema carries "set": 2: the premium recordings of the first set
 // keep their key, and the new ones are a set of their own (temaUnit in app.js).
+// 2026-12-25: the lesson on a Tema's page is in lecciones.js now; intro, lesson
+// and tip here are only what shows if that file doesn't load. A sentence that
+// changes keeps the one before in "was", and "redo" says which set it's recorded
+// in now («y hice» → «e hice» in «El pretérito»).
 window.VOSEA_TEMAS = [
  {
   "id": "presentarse",
@@ -7124,7 +7128,7 @@ window.VOSEA_TEMAS = [
    },
    {
     "f": "ir / ser → fui · hacer → hice · tener → tuve · estar → estuve · decir → dije · poder → pude",
-    "ex": "[Fui] al centro y [hice] las compras."
+    "ex": "[Fui] al centro e [hice] las compras."
    },
    {
     "f": "ayer · anoche · el sábado · la semana pasada · hace + tiempo · en + año",
@@ -7217,9 +7221,11 @@ window.VOSEA_TEMAS = [
    {
     "id": "pt11",
     "part": "irreg",
-    "es": "[Fui] al centro y [hice] las compras.",
+    "es": "[Fui] al centro e [hice] las compras.",
     "en": "I went downtown and did the shopping.",
-    "p": "ir → fui · hacer → hice"
+    "p": "ir → fui · hacer → hice",
+    "was": "[Fui] al centro y [hice] las compras.",
+    "redo": 3
    },
    {
     "id": "pt12",
@@ -13285,8 +13291,8 @@ window.VOSEA_TEMAS = [
    "en": "Cuando, para que, aunque"
   },
   "desc": {
-   "es": "El subjuntivo para el futuro, el objetivo y la concesión.",
-   "en": "The subjunctive for the future, for purpose, and for concessions."
+   "es": "Cuando llegues, para que entiendas, aunque llueva.",
+   "en": "When you get there, so you understand, even if it rains."
   },
   "intro": {
    "es": "Con cuando, si hablás del futuro va subjuntivo: «cuando llegues, avisame»; si es una costumbre o algo pasado, va indicativo: «cuando llego, me ducho». Para que y antes de que llevan siempre subjuntivo. Aunque va con indicativo si es un hecho («aunque llueve, salgo») y con subjuntivo si es una posibilidad («aunque llueva, salgo»).",
@@ -14161,8 +14167,8 @@ window.VOSEA_TEMAS = [
    "en": "Que, donde, lo que"
   },
   "desc": {
-   "es": "Para unir frases sin repetir: el bar que te dije.",
-   "en": "Joining sentences without repeating: the bar I told you about."
+   "es": "Para unir frases sin repetir: el libro que me prestaste.",
+   "en": "Joining sentences without repeating: the book you lent me."
   },
   "intro": {
    "es": "Que es el relativo más común y sirve para personas y cosas: «el bar que te dije», «la chica que vive al lado». Donde habla de un lugar y en que, de un momento: «el barrio donde vivo», «el día en que llegamos». Lo que significa «la cosa que»: «lo que más me gusta es caminar». Si todavía no lo encontraste, va subjuntivo: «busco un depto que tenga balcón».",

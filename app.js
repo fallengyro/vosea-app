@@ -914,6 +914,7 @@
       topic_fam_pasado: "el pasado", topic_fam_futuro: "el futuro", topic_fam_subjuntivo: "subjuntivo e imperativo",
       topic_fam_conectores: "preguntas y conectores", topic_fam_palabras: "formar palabras",
       topic_sentences: "Ver oraciones",
+      lec_ojo: "Ojo",
       topic_also: "también: {x}",
       topic_note_read: "Ves el frente, lo decís para vos y das vuelta para ver la respuesta.",
       topic_note_listen: "El frente es solo audio: escuchás y das vuelta para verlo escrito.",
@@ -2506,6 +2507,7 @@
       topic_fam_pasado: "the past", topic_fam_futuro: "the future", topic_fam_subjuntivo: "subjunctive and imperative",
       topic_fam_conectores: "questions and connectors", topic_fam_palabras: "building words",
       topic_sentences: "See the sentences",
+      lec_ojo: "Watch out",
       topic_also: "also: {x}",
       topic_note_read: "See the front, say it to yourself, then flip for the answer.",
       topic_note_listen: "The front is audio only: listen, then flip to see it written.",
@@ -7034,7 +7036,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "264";
+  var VOSEA_BUILD = "265";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -9575,9 +9577,11 @@
   // the one it was in `was`) is a unit of its own, role "es2" (2026-12-25):
   // the first one's sig stays the same, so its recordings go on playing and
   // only the new sentences are left to make.
+  // (2026-12-25) `redo` says which set a changed sentence is recorded in now, 2
+  // if it doesn't: one that changes after set 2 was out goes in the next.
   function temaSets(tp) {
     var n = 1;
-    tp.items.forEach(function (it) { n = Math.max(n, it.set || (it.was ? 2 : 1)); });
+    tp.items.forEach(function (it) { n = Math.max(n, it.set || 1, it.was ? it.redo || 2 : 1); });
     return n;
   }
   var temaUnitMemo = {};
@@ -9586,7 +9590,7 @@
     if (temaUnitMemo[mk]) return temaUnitMemo[mk];
     var seen = {}, texts = [];
     tp.items.forEach(function (it) {
-      var es = (it.set || 1) === set ? it.was || it.es : it.was && set === 2 ? it.es : "";
+      var es = (it.set || 1) === set ? it.was || it.es : it.was && (it.redo || 2) === set ? it.es : "";
       var tx = topicPlain(String(es || "")).trim();
       if (tx && tx.length <= 480 && !seen[tx]) { seen[tx] = true; texts.push(tx); }
     });
@@ -16998,6 +17002,7 @@
       var bits = [tp.name, tp.desc, tp.intro, tp.tag].map(function (x) { return x ? (x.es || "") + " " + (x.en || "") : ""; });
       (tp.ranges || []).forEach(function (r) { if (r.label) bits.push((r.label.es || "") + " " + (r.label.en || "")); });
       (tp.lesson || []).forEach(function (ln) { bits.push(ln.f || ""); });
+      bits.push(topicLessonText(tp));
       tp._search = norm(bits.join(" "));
     }
     return tp._search;
@@ -17067,23 +17072,173 @@
       localStorage.setItem(TOPIC_RANGES_KEY, JSON.stringify(all));
     } catch (e) {}
   }
-  function selectTopic(id, quiet) {
-    var tp = topicById(id);
-    if (!tp) return;
-    selectedTopicId = id;
-    el.tdName.textContent = topicText(tp.name);
-    el.tdDesc.textContent = topicText(tp.desc);
-    el.tdIntro.textContent = topicText(tp.intro);
+  // ---- the lesson on a Tema's page (2026-12-25): lecciones.js ----
+  // The idea in a sentence or two; then the points, in the order of the parts
+  // under «¿Qué practicar?», each with its rule and examples that say what they
+  // show; last, the usual mistake. In the texts, *word* is a Spanish word inside
+  // an explanation, and [x] is what the example shows.
+  // It opens in the app's language. The link in the card's top row turns only
+  // this one into the other language (lecLang); the next Tema opens in the
+  // app's again.
+  var lecLang = currentLang;
+  function topicLesson(tp) { return (window.VOSEA_LECCIONES || {})[tp.id] || null; }
+  function lecText(x) { return x && typeof x === "object" ? (x[lecLang] || x.es) : (x || ""); }
+  // "-ar" stays in one piece at the end of a line, and in a dialogue each
+  // person starts a line
+  function lecTidy(s) { return String(s || "").replace(/(^|[^A-Za-z\u00C0-\u017F])-(?=[a-z\u00E0-\u017F])/g, "$1-\u2060"); }
+  function lecTurns(s) { return lecTidy(s).replace(/([.?!]) \u2014/g, "$1\n\u2014"); }
+  function lecInto(elm, s) {
+    lecTidy(s).split("*").forEach(function (bit, i) {
+      if (!bit) return;
+      if (i % 2) { var b = progEl("b", "lec-w", bit); b.lang = "es"; elm.appendChild(b); }
+      else elm.appendChild(document.createTextNode(bit));
+    });
+    return elm;
+  }
+  function lecTable(x) {
+    var tb = progEl("table", "lec-tb" + (x.txt ? " is-txt" : "")), tr;
+    if (x.h) {
+      tr = progEl("tr");
+      x.h.forEach(function (h) {               // an empty corner is a plain cell: a header with no text says nothing to a screen reader
+        var t = lecTidy(lecText(h)), th = progEl(t ? "th" : "td", null, t);
+        if (t) th.scope = "col";
+        tr.appendChild(th);
+      });
+      var hd = progEl("thead"); hd.appendChild(tr); tb.appendChild(hd);
+    }
+    var bd = progEl("tbody");
+    x.rows.forEach(function (r) {
+      tr = progEl("tr");
+      r.forEach(function (c, i) {
+        var td = progEl(i ? "td" : "th");
+        if (!i) td.scope = "row";
+        topicSentenceInto(td, lecText(c), "fill"); tr.appendChild(td);
+      });
+      bd.appendChild(tr);
+    });
+    tb.appendChild(bd);
+    return tb;
+  }
+  function lecWords(x) {                       // a word list: each word with its English
+    var dl = progEl("dl", "lec-wg");
+    dl.style.gridTemplateColumns = "repeat(" + x.c + ", minmax(0, 1fr))";
+    if (x.down) { dl.style.gridAutoFlow = "column"; dl.style.gridTemplateRows = "repeat(" + Math.ceil(x.ws.length / x.c) + ", auto)"; }
+    x.ws.forEach(function (w) {
+      var d = progEl("div"), dt = progEl("dt"), dd = progEl("dd", null, w.en);
+      dt.lang = "es"; topicSentenceInto(dt, w.s, "fill"); dd.lang = "en";
+      d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+    });
+    return dl;
+  }
+  function lecExamples(list) {
+    var dl = progEl("dl", "lec-ex");
+    list.forEach(function (x) {
+      var row = progEl("div", "lec-row"), dd = progEl("dd");
+      row.appendChild(progEl("dt", null, lecTidy(lecText(x.w))));
+      var es = progEl("p", "lec-s"); es.lang = "es";
+      topicSentenceInto(es, lecTurns(x.s), "fill"); dd.appendChild(es);
+      if (x.en) {
+        var en = lecInto(progEl("p", "lec-en"), lecTurns(lecText(x.en)));
+        en.lang = typeof x.en === "string" ? "en" : lecLang; dd.appendChild(en);
+      }
+      row.appendChild(dd); dl.appendChild(row);
+    });
+    return dl;
+  }
+  function renderLesson(L, open) {             // open: which points were, when it changes language
+    var ol = progEl("ol", "lec-pts");
+    lecInto(el.tdIntro, lecText(L.idea));
+    L.pts.forEach(function (pt, n) {
+      var li = progEl("li", "lec-pt"), h = progEl("h3", "lec-t"), btn = progEl("button", "lec-btn"), body = progEl("div", "lec-body");
+      body.id = "lec-b" + n;
+      btn.type = "button"; btn.setAttribute("aria-controls", body.id);
+      btn.appendChild(progEl("span", "lec-tt", lecTidy(lecText(pt.t))));
+      // folded, a point still shows one example
+      if (pt.m) { var m = progEl("span", "lec-m"); m.lang = "es"; topicSentenceInto(m, pt.m, "fill"); btn.appendChild(m); }
+      h.appendChild(btn); li.appendChild(h);
+      if (pt.r) body.appendChild(lecInto(progEl("p", "lec-r"), lecText(pt.r)));
+      if (pt.tb) body.appendChild(lecTable(pt.tb));
+      if (pt.wg) body.appendChild(lecWords(pt.wg));
+      if (pt.ex && pt.ex.length) body.appendChild(lecExamples(pt.ex));
+      li.appendChild(body); ol.appendChild(li);
+      function show(on) { li.classList.toggle("is-open", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); body.hidden = !on; }
+      btn.addEventListener("click", function () { show(body.hidden); });
+      show(open ? !!open[n] : n === 0);
+    });
+    el.tdLesson.appendChild(ol);
+    if (!L.ojo || !L.ojo.length) return;
+    var d = progEl("div", "lec-ojo");
+    d.appendChild(progEl("p", "lec-ojo-h", (I18N[lecLang] || I18N.es).lec_ojo));
+    L.ojo.forEach(function (o) {
+      var p = progEl("p", "lec-ojo-s"), no = progEl("span", "lec-no"), si = progEl("span", "lec-si");
+      p.lang = "es";
+      no.appendChild(progEl("del", null, lecTurns(o.no))); topicSentenceInto(si, lecTurns(o.si), "fill");
+      p.appendChild(no); p.appendChild(si); d.appendChild(p);
+      if (o.w) d.appendChild(lecInto(progEl("p", "lec-ojo-w"), lecText(o.w)));
+    });
+    el.tdLesson.appendChild(d);
+  }
+  // The card down to the lesson: everything the link turns.
+  function renderTopicTop(tp, open) {
+    var L = topicLesson(tp);
+    [el.tdName, el.tdDesc, el.tdIntro, el.tdLesson].forEach(function (x) { x.lang = lecLang; });
+    el.tdName.textContent = lecText(tp.name);
+    el.tdDesc.textContent = lecText(tp.desc);
+    el.tdIntro.textContent = ""; el.tdLesson.innerHTML = "";
+    el.tdIntro.classList.toggle("lec-idea", !!L);
+    el.tdLesson.classList.toggle("is-lec", !!L);
+    if (el.tdLang) {
+      el.tdLang.hidden = !L;
+      el.tdLang.textContent = lecLang === "es" ? "English" : "Castellano";
+      el.tdLang.lang = lecLang === "es" ? "en" : "es";
+    }
+    if (L) { el.tdIntro.hidden = false; renderLesson(L, open); return; }
+    // without lecciones.js: the short lesson each Tema carries
+    el.tdIntro.textContent = lecText(tp.intro);
     el.tdIntro.hidden = !tp.intro;
-    // the lesson
-    el.tdLesson.innerHTML = "";
     tp.lesson.forEach(function (ln) {
       el.tdLesson.appendChild(progEl("p", "topic-lesson-f", ln.f));
       var ex = progEl("p", "topic-lesson-ex");
       topicSentenceInto(ex, ln.ex, "fill");
       el.tdLesson.appendChild(ex);
     });
-    if (tp.tip) el.tdLesson.appendChild(progEl("p", "topic-lesson-tip", topicText(tp.tip)));
+    if (tp.tip) el.tdLesson.appendChild(progEl("p", "topic-lesson-tip", lecText(tp.tip)));
+  }
+  function flipTopicLesson() {
+    var tp = topicById(selectedTopicId), box = el.topicDetail;
+    if (!tp) return;
+    // The two versions aren't the same length: what you were reading stays
+    // where it was on the screen, and the points stay open.
+    var line = el.tdLang.parentNode.getBoundingClientRect().bottom, i = 0;
+    var open = Array.prototype.map.call(el.tdLesson.querySelectorAll(".lec-pt"), function (li) { return li.classList.contains("is-open"); });
+    function marks() {
+      return Array.prototype.filter.call(box.querySelectorAll("#td-name, #td-intro, .lec-btn, .lec-r, .lec-tb, .lec-wg, .lec-row, .lec-ojo, .topic-practice"), function (x) { return x.offsetParent; });
+    }
+    var at = marks();
+    while (i < at.length - 1 && at[i].getBoundingClientRect().bottom <= line + 4) i++;
+    var top = at[i].getBoundingClientRect().top;
+    lecLang = lecLang === "es" ? "en" : "es";
+    renderTopicTop(tp, open);
+    if (box.scrollTop > 0) box.scrollTop += marks()[i].getBoundingClientRect().top - top;
+  }
+  // what a lesson teaches, for the search: its points, forms and words
+  function topicLessonText(tp) {
+    var L = topicLesson(tp), out = [];
+    function add(x) { if (x) out.push(typeof x === "object" ? x.es + " " + x.en : x); }
+    if (L) L.pts.forEach(function (p) {
+      add(p.t);
+      if (p.tb) p.tb.rows.forEach(function (r) { r.forEach(add); });
+      if (p.wg) p.wg.ws.forEach(function (w) { add(w.s); add(w.en); });
+      (p.ex || []).forEach(function (e) { add((e.s.match(/\[[^\]]+\]/g) || []).join(" ")); });
+    });
+    return out.join(" ").replace(/[\[\]*]/g, "");
+  }
+  function selectTopic(id, quiet) {
+    var tp = topicById(id);
+    if (!tp) return;
+    selectedTopicId = id;
+    lecLang = currentLang;
+    renderTopicTop(tp);
     el.tdMsg.textContent = "";
     renderTopicRanges();
     renderTopicModeControls();
@@ -27881,6 +28036,12 @@
       // (2026-10-29: a ×, with Cerrar as its label for screen readers)
       var cl = mk("button", "dback-close", "×"); cl.type = "button"; cl.setAttribute("aria-label", t("item_close")); cl.setAttribute("data-i18n-aria-label", "item_close");
       cl.addEventListener("click", function () { c.deselect(); });
+      // (2026-12-25) a Tema's lesson in the other language, always at hand
+      if (c.topics) {
+        el.tdLang = mk("button", "dback-lang"); el.tdLang.type = "button"; el.tdLang.hidden = true;
+        el.tdLang.addEventListener("click", flipTopicLesson);
+        ui.back.appendChild(el.tdLang);
+      }
       ui.back.appendChild(cl);
       ui.back.appendChild(mk("span", "dback-grab"));
       itemSheetSwipe(c, ui.back);
