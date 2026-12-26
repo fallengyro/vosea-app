@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- must match VOSEA_BUILD in app.js (and sw.js CACHE_NAME): see app.js "out of step" -->
-<meta name="vosea-build" content="265">
+<meta name="vosea-build" content="267">
 <title>voseá</title>
 
 <!-- PWA: manifest + icons -->
@@ -825,6 +825,8 @@
         <div class="detail-head-text">
           <h2 id="td-name"></h2>
           <p class="definition" id="td-desc"></p>
+          <!-- «Ya lo sé» on Hoy (2026-12-26) -->
+          <p class="td-known" id="td-known" hidden><span data-i18n="topic_known_note">Lo marcaste como sabido: Hoy no lo sugiere.</span> <button type="button" id="td-known-undo" data-i18n="topic_known_undo">Deshacer</button></p>
         </div>
       </div>
       <p class="topic-intro" id="td-intro" hidden></p>
@@ -843,16 +845,12 @@
           </div>
           <p class="flash-mode-note" id="td-mode-note"></p>
         </div>
-        <p class="form-msg" id="td-msg"></p>
-        <div class="flash-start-row">
-          <button type="button" class="btn-primary" id="td-start" data-i18n="topic_start">Practicar</button>
-          <!-- how many cards (2026-10-17): 10 · 20 · all, shuffled -->
-          <div class="lang-toggle topic-limit" id="td-limit" role="group" data-i18n-aria-label="topic_limit_aria" aria-label="Cuántas tarjetas">
-            <button type="button" class="lang-option" data-limit="10">10</button>
-            <button type="button" class="lang-option" data-limit="20">20</button>
-            <button type="button" class="lang-option" data-limit="all" data-i18n="topic_limit_all">Todas</button>
-          </div>
-          <span class="flash-deck-count" id="td-count"></span>
+        <!-- how many cards (2026-10-17): 10 · 20 · all, shuffled -->
+        <p class="flash-group-label" data-i18n="topic_limit_aria">Cuántas tarjetas</p>
+        <div class="lang-toggle topic-limit" id="td-limit" role="group" data-i18n-aria-label="topic_limit_aria" aria-label="Cuántas tarjetas">
+          <button type="button" class="lang-option" data-limit="10">10</button>
+          <button type="button" class="lang-option" data-limit="20">20</button>
+          <button type="button" class="lang-option" data-limit="all" data-i18n="topic_limit_all">Todas</button>
         </div>
       </div>
       <div class="item-history" data-history-kind="topic">
@@ -862,6 +860,14 @@
       <div class="topic-sentences-wrap" id="td-sentences-wrap" hidden>
         <button type="button" class="flash-custom-toggle" id="td-sentences-toggle" aria-expanded="false"><span class="flash-custom-caret" aria-hidden="true"></span><span data-i18n="topic_sentences">Ver oraciones</span></button>
         <div class="flash-custom topic-sentences" id="td-sentences" hidden></div>
+      </div>
+      <!-- Practicar, always in view while you read the lesson (2026-12-26) -->
+      <div class="td-bar">
+        <p class="form-msg" id="td-msg" role="status"></p>
+        <div class="td-bar-row">
+          <button type="button" class="btn-primary" id="td-start" data-i18n="topic_start">Practicar</button>
+          <button type="button" class="td-opts" id="td-opts" aria-label="Leer: qué y cómo practicar" hidden><span id="td-opts-mode">Leer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+        </div>
       </div>
     </section>
   </section>
@@ -1513,7 +1519,7 @@
           <button type="button" class="lang-option" data-goal="50">50</button>
         </div>
       </div>
-      <p class="flash-setup-note set-note" data-i18n="set_goal_short">Tarjetas por día para sumar a tu racha.</p>
+      <p class="flash-setup-note set-note" data-i18n="set_goal_short">Cuántas tarjetas tiene tu práctica de hoy. Con esas sumás un día a tu racha.</p>
       <p class="flash-setup-note set-more" id="set-more-goal" hidden data-i18n="play_racha_rule">Cuenta cada tarjeta que diste vuelta o calificaste, en cualquier modo. Tenés un día libre por semana.</p>
       <!-- Al oído (2026-10-29: opened from Configuración, so it doesn't
            break up Hoy) -->
@@ -1761,9 +1767,10 @@
   <!-- Te reto: your part done / the result. -->
   <div class="rt-panel" id="rt-panel"></div>
   <div class="flash-done" id="flash-done">
-    <p class="flash-done-title" data-i18n="flash_done_title">¡Listo!</p>
+    <p class="flash-done-title" id="flash-done-title" data-i18n="flash_done_title">¡Listo!</p>
     <p class="flash-done-text" id="flash-done-text">Marcaste todas las tarjetas como sabidas.</p>
     <div class="flash-done-btns">
+      <button type="button" class="btn-primary" id="flash-done-next" hidden></button>
       <button type="button" class="btn-primary" id="flash-done-more" hidden>Otras 20</button>
       <button type="button" class="btn-secondary" id="flash-done-close" data-i18n="close">Cerrar</button>
     </div>
@@ -1780,6 +1787,8 @@
       <button type="button" class="flash-grade-opt otra" id="flash-grade-otra" aria-pressed="false" data-i18n="grade_otra">Otra vez</button>
       <button type="button" class="flash-grade-opt bien" id="flash-grade-bien" aria-pressed="false" data-i18n="grade_bien">Bien</button>
     </span>
+    <!-- Today's practice, on a card to say: the rest are to hear (2026-12-26). -->
+    <button type="button" class="hoy-link flash-no-speak" id="flash-no-speak" data-i18n="flash_no_speak" hidden>Ahora no puedo hablar</button>
     <button type="button" class="known-toggle" id="flash-known-toggle" aria-pressed="false" data-i18n="known_toggle">Sabido</button>
     <button type="button" class="keep-toggle" id="flash-keep" hidden></button>
   </div>
@@ -1860,6 +1869,8 @@
       <b data-i18n="welcome_pack_title">¿Arrancamos con el paquete inicial?</b>
       <span id="welcome-pack-sub"></span>
     </div>
+    <!-- where to start (2026-12-26): three levels, for a new account -->
+    <div class="welcome-start" id="welcome-start" hidden></div>
     <div class="welcome-dots" id="welcome-dots" aria-hidden="true"></div>
     <div class="welcome-actions">
       <button type="button" class="hoy-link" id="welcome-skip" data-i18n="welcome_skip">Saltar</button>
@@ -1903,6 +1914,18 @@
 <div class="quiet-toast" id="pack-toast" role="status" aria-live="polite" hidden>
   <span id="pack-toast-text"></span>
   <button type="button" class="quiet-toast-btn" id="pack-toast-btn" data-i18n="pack_toast_btn">Ver la lista</button>
+</div>
+
+<!-- «Ya lo sé» on Hoy, with a moment to undo it (2026-12-26). -->
+<div class="quiet-toast" id="topic-toast" role="status" aria-live="polite" hidden>
+  <span id="topic-toast-text"></span>
+  <button type="button" class="quiet-toast-btn" id="topic-toast-btn" data-i18n="topic_known_undo">Deshacer</button>
+</div>
+
+<!-- The first card that plays by itself on this device (2026-12-26). -->
+<div class="quiet-toast auto-toast" id="auto-toast" role="status" aria-live="polite" hidden>
+  <span data-i18n="flash_autoplay_toast">Las tarjetas suenan solas.</span>
+  <button type="button" class="quiet-toast-btn" id="auto-toast-btn" data-i18n="flash_autoplay_off">Apagar</button>
 </div>
 
 <div class="quiet-toast tr-toast" id="tr-toast" role="status" aria-live="polite" hidden>

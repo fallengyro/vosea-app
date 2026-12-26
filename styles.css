@@ -1655,7 +1655,10 @@
      .has-keep). Same height, same corners, nothing wraps. */
   .flash-known-row { display: grid; grid-template-columns: 1fr; gap: 10px; width: min(100% - 32px, 420px); margin: 14px auto 0; box-sizing: border-box; }
   .flash-known-row.has-keep { grid-template-columns: 1fr 1fr; }
-  .flash-known-row .flash-grade { grid-column: 1 / -1; display: flex; border-radius: 12px; }
+  .flash-known-row .flash-grade { grid-column: 1 / -1; grid-row: 1; display: flex; border-radius: 12px; }
+  /* «Ahora no puedo hablar»: where the marks go once the card is turned over */
+  .flash-known-row .flash-no-speak { grid-column: 1 / -1; grid-row: 1; place-self: center; padding: 0 12px; }
+  .flash-known-row .flash-no-speak[hidden] { display: none; }
   .flash-known-row .flash-grade-opt { flex: 1; padding: 11px 8px; font-size: 16px; white-space: nowrap; }
   .flash-known-row .known-toggle, .flash-known-row .keep-toggle { border-radius: 12px; padding: 10px 8px; font-size: 15px; white-space: nowrap; text-align: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .flash-known-row .known-toggle { display: flex; align-items: center; justify-content: center; gap: 7px; }
@@ -2798,14 +2801,9 @@
   .hoy-card { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 10px; }
   .hoy-kicker { font-size: 11px; letter-spacing: .12em; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; }
   .hoy-title { font-family: "Fraunces", Georgia, serif; font-size: 20px; font-weight: 600; margin: 4px 0 2px; line-height: 1.2; color: var(--ink); }
-  .hoy-sub { font-size: 13.5px; color: var(--ink-soft); margin: 0; line-height: 1.4; }
+  .hoy-sub { font-size: 13.5px; color: var(--ink-soft); margin: 0; line-height: 1.4; text-wrap: balance; } /* or its last word drops to a line of its own */
   .hoy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
   /* Hoy's review card: the modes are the start buttons (2026-10-27, mockup C) */
-  .hoy-modes-label { margin: 14px 0 6px; }
-  .hoy-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 4px; }
-  .hoy-modes .hoy-mode { width: 100%; min-height: 44px; padding-left: 4px; padding-right: 4px; }
-  .hoy-modes .hoy-mode:disabled { opacity: .4; cursor: default; }
-  .hoy-modes-note { margin: 6px 0 0; }
   .hoy-link { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; padding: 0 2px; min-height: 44px; }
   .hoy-link:hover { color: var(--accent-deep); }
   .hoy-btn { min-height: 44px; }
@@ -3652,3 +3650,35 @@ button.tr-plus.is-ok { cursor: pointer; }
 .dback-lang { margin-left: auto; min-height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--accent-deep); font: 600 14px "Public Sans", ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
 .dback-lang[hidden] { display: none; }
 @media (hover: hover) { .dback-lang:hover { background: var(--paper-sunken); } }
+
+/* ---------- Hoy keeps moving (2026-12-26, build 266) ---------- */
+/* Practicar at the bottom of a Tema's card, in view while you read the
+   lesson. The card's bottom padding moves into the bar, so the bar sits on
+   the edge the whole way. */
+#topic-detail:has(.td-bar) { padding-bottom: 0; scroll-padding: 64px 0 88px; }
+.td-bar { position: sticky; bottom: 0; z-index: 3; margin: 18px -16px 0; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+@media (min-width: 641px) { .td-bar { margin: 18px -22px 0; padding: 12px 22px 14px; } }
+.td-bar .form-msg { margin: 0 0 8px; }
+.td-bar .form-msg:empty { display: none; }
+.td-bar-row { display: flex; align-items: stretch; gap: 10px; }
+.td-bar .btn-primary { flex: 1 1 auto; min-height: 46px; }
+.td-opts { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 12px 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-raised); color: var(--accent-deep); font: 600 15px "Public Sans", ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
+.td-opts[hidden] { display: none; }
+.td-opts svg { width: 16px; height: 16px; flex: none; }
+@media (hover: hover) { .td-opts:hover { background: var(--paper-sunken); } }
+.topic-practice .topic-limit { display: inline-flex; margin-bottom: 14px; }
+.topic-practice .flash-mode-options + .flash-group-label { margin-top: 14px; }
+/* «Ya lo sé» */
+.td-known { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); }
+.td-known[hidden] { display: none; }
+.td-known button { border: 0; background: none; padding: 4px 2px; font: inherit; font-weight: 600; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+/* the welcome's question */
+.welcome-start { display: grid; gap: 10px; margin: 16px 0 12px; }
+.welcome-start[hidden] { display: none; }
+.welcome-title:focus { outline: none; }
+.welcome-level { display: grid; gap: 2px; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-raised); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.welcome-level b { font-size: 15.5px; }
+.welcome-level span { font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); }
+@media (hover: hover) { .welcome-level:hover { border-color: var(--accent); } }
+/* over the cards, a message goes to the top: the bottom has Otra vez and Bien */
+.auto-toast { top: calc(60px + env(safe-area-inset-top, 0px)); bottom: auto; }

@@ -191,18 +191,39 @@
       col_n_topics: "{n} temas",
       col_n_topics_one: "1 tema",
       hoy_k_practice: "Practicar",
-      hoy_review_label: "Repasar",
       hoy_k_learn: "Aprender",
       hoy_k_play: "Jugar",
-      hoy_due_title: "{n} tarjetas para repasar",
-      hoy_due_title_one: "1 tarjeta para repasar",
-      hoy_due_sub: "Se te están por olvidar",
+      hoy_day_title: "Tu práctica de hoy",
+      hoy_day_left: "Te quedan {n}",
+      hoy_day_left_one: "Te queda 1",
+      hoy_day_to_0: "para leer",
+      hoy_day_to_1: "para escuchar",
+      hoy_day_to_2: "para decir",
+      hoy_day_new_n: "{n} son nuevas.",
+      hoy_day_new_one: "1 es nueva.",
+      hoy_day_more: "{n} más",
+      hoy_day_dry: "Ya viste todo lo de tu colección.",
+      hoy_day_add: "Sumar una lista ›",
+      hoy_day_on: "Seguir",
+      hoy_day_quiet: "Con el modo silencio, todo es para leer.",
+      hoy_day_missing: "No se pudo cargar tu historial. Probá de nuevo cuando vuelva internet.",
+      hoy_day_done_title: "¡Listo por hoy!",
+      hoy_day_done_more: "Si te quedaron ganas, hay otras {n}.",
+      hoy_day_done_more_one: "Si te quedaron ganas, hay una más.",
+      hoy_day_done_none: "Mañana hay más.",
+      hoy_done_both: "{n} nuevas y {m} de repaso.",
+      hoy_done_both_one: "1 nueva y {m} de repaso.",
+      hoy_done_old: "{m} de repaso.",
+      hoy_done_new: "{n} nuevas. Mañana las escuchás.",
+      hoy_done_new_one: "1 nueva. Mañana la escuchás.",
+      hoy_new_sub: "Nuevas: {list}",
       hoy_build: "Armar un mazo ›",
       hoy_build_btn: "Armar un mazo",
       hoy_nodue_title: "Nada para repasar hoy",
       hoy_nodue_sub: "Armá un mazo con lo tuyo, o seguí con un tema.",
       hoy_first_title: "Tus primeras tarjetas",
-      hoy_first_sub: "{v}, {w} y {p} en tu colección.",
+      hoy_first_sub: "Hoy las leés, mañana las escuchás y en unos días las decís.",
+      hoy_first_btn: "Empezar",
       hoy_empty_title: "Empezá con el paquete inicial",
       hoy_loading_title: "Cargando tu colección…",
       hoy_empty_sub: "«Primeros días en Buenos Aires»: {n} verbos, palabras y frases para la calle. O agregá en Colección lo primero que escuchaste hoy.",
@@ -301,6 +322,14 @@
       welcome_greet_text: "En un minuto te mostramos cómo funciona voseá, pestaña por pestaña.",
       welcome_greet_voice: "El recorrido tiene voz: subí el volumen si querés escucharlo.",
       welcome_greet_go: "Empezar el recorrido",
+      welcome_ask_title: "¿Cuánto castellano sabés?",
+      welcome_ask_text: "Es para saber por qué tema empezar. Después podés abrir el que quieras, y Hoy sigue desde ahí.",
+      welcome_ask_a1: "Recién empiezo",
+      welcome_ask_a1_sub: "Arrancamos por los sonidos y los números.",
+      welcome_ask_a2: "Me arreglo con lo básico",
+      welcome_ask_a2_sub: "Sé presentarme y pedir un café.",
+      welcome_ask_b1: "Ya puedo conversar",
+      welcome_ask_b1_sub: "Cuento lo que hice ayer y lo que voy a hacer.",
       empty_add_verbs: "Agregar un verbo",
       empty_add_words: "Agregar una palabra",
       empty_add_phrases: "Agregar una frase",
@@ -310,8 +339,12 @@
       hoy_learn_cont: "Seguí con «{name}»",
       hoy_learn_start: "Empezá «{name}»",
       hoy_learn_sub: "{lvl} · {firm} de {total} aprendidas",
+      hoy_learn_parts: "{lvl} · {firm} de {total} partes aprendidas",
+      hoy_learn_known: "Ya lo sé",
+      topic_known_toast: "«{name}» queda como sabido.",
+      topic_known_undo: "Deshacer",
+      topic_known_note: "Lo marcaste como sabido: Hoy no lo sugiere.",
       hoy_learn_btn: "Abrir",
-      hoy_all_topics: "Todos los temas ›",
       hoy_quote: "«{name}»",
       hoy_play_best: "Tu mejor: {stars} · ¿vas por las tres?",
       hoy_play_new: "Abierta · todavía no la jugaste",
@@ -783,9 +816,9 @@
       play_album_back: "‹ Jugar",
       // Escenas (2026-10-10)
       esc_title: "Escenas",
-      esc_row_def: "Conversaciones cortas de todos los días, hablando. Se abren a medida que sabés lo que usan.",
+      esc_row_def: "Conversaciones cortas de todos los días, hablando.",
       esc_row_stat: "{n} de {total} · ★ {stars}",
-      esc_desc: "Hablás con alguien en una situación de todos los días. Cada escena se abre cuando ya sabés la mayoría de lo que usa.",
+      esc_desc: "Hablás con alguien en una situación de todos los días. Están todas abiertas, y cada una tiene sus frases para prepararte antes.",
       esc_fine: "Lo que dicen los demás se escucha, no se lee: el texto aparece cuando contestaste (o con «ver texto»). Las estrellas cuentan lo que dijiste bien al primer intento.",
       esc_two_voices: "2 voces",
       esc_turns: "{n} turnos",
@@ -813,7 +846,7 @@
       esc_adelanta_note: "Lo vas a escuchar, o lo podés decir de otra forma.",
       topics_view_lista: "Lista",
       topics_view_camino: "Camino",
-      camino_intro: "Un mapa, no un camino obligatorio: los temas están siempre abiertos, en el orden de los libros. Cada escena va después del último tema que necesitan tus respuestas, y se abre cuando sabés sus frases.",
+      camino_intro: "Un mapa, no un camino obligatorio: los temas están siempre abiertos, en el orden de los libros. Cada escena va después del último tema que necesitan tus respuestas.",
       camino_count: "{firm} de {total}",
       camino_scene_open: "Abierta · todavía no la jugaste",
       camino_scene_best: "Tu mejor",
@@ -898,7 +931,9 @@
       topics_intro: "Temas para practicar algo puntual. No suman nada a tus verbos, vocabulario ni frases.",
       topic_what: "¿Qué practicar?",
       topic_start: "Practicar",
-      topic_count: "{n} tarjetas",
+      topic_start_n: "Practicar {n} tarjetas",
+      topic_start_one: "Practicar 1 tarjeta",
+      topic_opts_aria: "{mode}: qué y cómo practicar",
       topic_limit_all: "Todas",
       topic_limit_aria: "Cuántas tarjetas",
       topic_pick_one: "Elegí al menos un tramo.",
@@ -936,7 +971,12 @@
       topic_learned_of: "{b} de {n}",
       prog_topics_title: "Temas",
       flash_done_text_practice: "Todas salieron bien.",
+      flash_no_speak: "Ahora no puedo hablar",
       flash_more: "Otras {n}",
+      flash_next_say: "Ahora decilas en voz alta",
+      flash_next_say_one: "Ahora decila en voz alta",
+      flash_next_scene: "Jugar «{name}»",
+      flash_next_topic: "Seguir con «{name}»",
       flash_more_1: "Una más",
       msg_nada_para_practicar: "No hay nada para practicar ahí.",
       prog_loading: "Cargando tu historial…",
@@ -948,8 +988,8 @@
       prog_card_n: "tarjetas",
       prog_due_missed: "{n} que fallaste la última vez",
       prog_due_time: "unos {n} min a tu ritmo",
-      prog_due_btn: "Repasar ahora",
-      prog_due_none: "Nada para repasar hoy. Lo que califiques vuelve acá cuando le toque.",
+      prog_due_time_part: "de a {k}, unos {n} min a tu ritmo",
+      prog_due_none: "Tu colección está al día. Lo que califiques vuelve cuando le toque.",
       prog_week_title: "Esta semana",
       prog_week_goal: "Meta: {goal} días · vas {n}",
       prog_days: "L,M,M,J,V,S,D",
@@ -1524,7 +1564,7 @@
       set_g_data: "Tus datos",
       set_g_adv: "Avanzado",
       set_lang_short: "Solo el texto de la app: tu contenido queda en español.",
-      set_goal_short: "Tarjetas por día para sumar a tu racha.",
+      set_goal_short: "Cuántas tarjetas tiene tu práctica de hoy. Con esas sumás un día a tu racha.",
       set_diag_short: "Guarda tus intentos de Hablar (nunca el audio) para mejorar el reconocimiento.",
       set_info_aria: "Más información",
       play_goal_change_aria: "Cambiar la meta diaria",
@@ -1540,6 +1580,8 @@
       flash_mode_note_quiet: "El modo silencio está activado, así que «Escuchar» y «Hablar» no están disponibles. Podés desactivarlo en Configuración.",
       flash_autoplay: "Reproducir el audio solo",
       flash_autoplay_note: "El español suena apenas aparece (al frente, o al dar vuelta).",
+      flash_autoplay_toast: "Las tarjetas suenan solas.",
+      flash_autoplay_off: "Apagar",
       flash_autoplay_note_listen: "En «Escuchar» siempre suena.",
       flash_autoplay_note_quiet: "Silenciado por el modo silencio.",
       flash_listen_aria: "Escuchar otra vez",
@@ -1790,18 +1832,39 @@
       col_n_topics: "{n} topics",
       col_n_topics_one: "1 topic",
       hoy_k_practice: "Practice",
-      hoy_review_label: "Review",
       hoy_k_learn: "Learn",
       hoy_k_play: "Play",
-      hoy_due_title: "{n} cards to review",
-      hoy_due_title_one: "1 card to review",
-      hoy_due_sub: "You're about to forget these",
+      hoy_day_title: "Today's practice",
+      hoy_day_left: "{n} left",
+      hoy_day_left_one: "1 left",
+      hoy_day_to_0: "to read",
+      hoy_day_to_1: "to hear",
+      hoy_day_to_2: "to say",
+      hoy_day_new_n: "{n} are new.",
+      hoy_day_new_one: "1 is new.",
+      hoy_day_more: "{n} more",
+      hoy_day_dry: "You've seen everything in your collection.",
+      hoy_day_add: "Add a list ›",
+      hoy_day_on: "Keep going",
+      hoy_day_quiet: "In quiet mode, it's all reading.",
+      hoy_day_missing: "Couldn't load your history. Try again once you're connected.",
+      hoy_day_done_title: "Done for today!",
+      hoy_day_done_more: "If you feel like it, there are {n} more.",
+      hoy_day_done_more_one: "If you feel like it, there's 1 more.",
+      hoy_day_done_none: "There's more tomorrow.",
+      hoy_done_both: "{n} new and {m} reviewed.",
+      hoy_done_both_one: "1 new and {m} reviewed.",
+      hoy_done_old: "{m} reviewed.",
+      hoy_done_new: "{n} new. Tomorrow you'll hear them.",
+      hoy_done_new_one: "1 new. Tomorrow you'll hear it.",
+      hoy_new_sub: "New: {list}",
       hoy_build: "Build a deck ›",
       hoy_build_btn: "Build a deck",
       hoy_nodue_title: "Nothing to review today",
       hoy_nodue_sub: "Build a deck from your own things, or keep going with a topic.",
       hoy_first_title: "Your first cards",
-      hoy_first_sub: "{v}, {w}, and {p} in your collection.",
+      hoy_first_sub: "Read them today, hear them tomorrow, and say them in a few days.",
+      hoy_first_btn: "Start",
       hoy_empty_title: "Start with the starter pack",
       hoy_loading_title: "Loading your collection…",
       hoy_empty_sub: "“Primeros días en Buenos Aires”: {n} verbs, words, and phrases for the street. Or add the first thing you heard today in Collection.",
@@ -1900,6 +1963,14 @@
       welcome_greet_text: "In a minute we'll show you how voseá works, tab by tab.",
       welcome_greet_voice: "The tour is narrated, so turn up the volume if you'd like to hear it.",
       welcome_greet_go: "Start the tour",
+      welcome_ask_title: "How much Spanish do you know?",
+      welcome_ask_text: "It tells us which topic to start with. You can open any other one later, and Today carries on from there.",
+      welcome_ask_a1: "I'm just starting",
+      welcome_ask_a1_sub: "We'll begin with the sounds and the numbers.",
+      welcome_ask_a2: "I get by with the basics",
+      welcome_ask_a2_sub: "I can introduce myself and order a coffee.",
+      welcome_ask_b1: "I can hold a conversation",
+      welcome_ask_b1_sub: "I can say what I did yesterday and what I'm going to do.",
       empty_add_verbs: "Add a verb",
       empty_add_words: "Add a word",
       empty_add_phrases: "Add a phrase",
@@ -1909,8 +1980,12 @@
       hoy_learn_cont: "Keep going with “{name}”",
       hoy_learn_start: "Start “{name}”",
       hoy_learn_sub: "{lvl} · {firm} of {total} learned",
+      hoy_learn_parts: "{lvl} · {firm} of {total} parts learned",
+      hoy_learn_known: "I know this",
+      topic_known_toast: "“{name}” is marked as known.",
+      topic_known_undo: "Undo",
+      topic_known_note: "You marked it as known, so Today doesn't suggest it.",
       hoy_learn_btn: "Open",
-      hoy_all_topics: "All topics ›",
       hoy_quote: "“{name}”",
       hoy_play_best: "Your best: {stars} · going for three?",
       hoy_play_new: "Open · you haven't played it yet",
@@ -2376,9 +2451,9 @@
       play_album_back: "‹ Play",
       // Escenas (2026-10-10)
       esc_title: "Escenas",
-      esc_row_def: "Short everyday conversations, spoken. They open up as you learn what they use.",
+      esc_row_def: "Short everyday conversations, spoken.",
       esc_row_stat: "{n} of {total} · ★ {stars}",
-      esc_desc: "You talk with someone in an everyday situation. Each scene opens once you know most of what it uses.",
+      esc_desc: "You talk with someone in an everyday situation. They're all open, and each one has its phrases so you can get ready first.",
       esc_fine: "What the others say is heard, not read: the text shows once you've answered (or with “see text”). Stars count what you said right on the first try.",
       esc_two_voices: "2 voices",
       esc_turns: "{n} turns",
@@ -2406,7 +2481,7 @@
       esc_adelanta_note: "You'll hear it, or you can say it another way.",
       topics_view_lista: "List",
       topics_view_camino: "Path",
-      camino_intro: "A map, not a required route: every topic is always open, in the order of the books. Each scene comes after the last topic your answers need, and opens once you know its phrases.",
+      camino_intro: "A map, not a required route: every topic is always open, in the order of the books. Each scene comes after the last topic your answers need.",
       camino_count: "{firm} of {total}",
       camino_scene_open: "Open · you haven't played it yet",
       camino_scene_best: "Your best",
@@ -2491,7 +2566,9 @@
       topics_intro: "Topics for drilling one thing. They don't add anything to your verbs, vocabulary, or phrases.",
       topic_what: "What to practice?",
       topic_start: "Practice",
-      topic_count: "{n} cards",
+      topic_start_n: "Practice {n} cards",
+      topic_start_one: "Practice 1 card",
+      topic_opts_aria: "{mode}: what and how to practice",
       topic_limit_all: "All",
       topic_limit_aria: "How many cards",
       topic_pick_one: "Pick at least one range.",
@@ -2529,7 +2606,12 @@
       topic_learned_of: "{b} of {n}",
       prog_topics_title: "Topics",
       flash_done_text_practice: "You got every card.",
+      flash_no_speak: "I can't talk right now",
       flash_more: "{n} more",
+      flash_next_say: "Now say them out loud",
+      flash_next_say_one: "Now say it out loud",
+      flash_next_scene: "Play “{name}”",
+      flash_next_topic: "Keep going with “{name}”",
       flash_more_1: "1 more",
       msg_nada_para_practicar: "Nothing to practice there.",
       prog_loading: "Loading your history…",
@@ -2541,8 +2623,8 @@
       prog_card_n: "cards",
       prog_due_missed: "{n} you missed last time",
       prog_due_time: "about {n} min at your pace",
-      prog_due_btn: "Review now",
-      prog_due_none: "Nothing due today. Whatever you grade comes back here when it's due.",
+      prog_due_time_part: "{k} at a time, about {n} min at your pace",
+      prog_due_none: "Your collection is up to date. Whatever you grade comes back when it's due.",
       prog_week_title: "This week",
       prog_week_goal: "Goal: {goal} days · {n} so far",
       prog_days: "M,T,W,T,F,S,S",
@@ -3117,7 +3199,7 @@
       set_g_data: "Your data",
       set_g_adv: "Advanced",
       set_lang_short: "Only the app's text: your content stays in Spanish.",
-      set_goal_short: "Cards a day to keep your streak going.",
+      set_goal_short: "How many cards today's practice has. Doing them keeps your streak going.",
       set_diag_short: "Saves your Hablar attempts (never the audio) to improve recognition.",
       set_info_aria: "More information",
       play_goal_change_aria: "Change the daily goal",
@@ -3133,6 +3215,8 @@
       flash_mode_note_quiet: "Quiet mode is on, so Listen and Speak aren't available. You can turn it off in Settings.",
       flash_autoplay: "Play the audio automatically",
       flash_autoplay_note: "The Spanish plays as soon as it appears (on the front, or when you flip).",
+      flash_autoplay_toast: "Cards play their audio by themselves.",
+      flash_autoplay_off: "Turn off",
       flash_autoplay_note_listen: "In Listen it always plays.",
       flash_autoplay_note_quiet: "Muted by quiet mode.",
       flash_listen_aria: "Play again",
@@ -3498,6 +3582,7 @@
       el.settingsQuietOff.classList.toggle("active", !quietMode);
     }
     if (el.flashModeRead) renderFlashModeControls();
+    renderHoySoon(); // its card says how many are to hear and to say
   }
 
   // ---- Backup / delete / restore (2026-10-01) ----
@@ -3675,6 +3760,10 @@
     if (backupAction === "backup") { doBackupCreate(); return; }
     if (backupAction === "delete") {
       runBackupOp(supabaseClient.rpc("vosea_delete_content"), function (d) {
+        topicWaiting();
+        topicWait.map = {};
+        topicWaitSave();
+        loadItemProgress();
         reloadAllContentAfterBackupOp();
         setBackupMsg(t("backup_deleted", { summary: backupCountsText(d) }));
       });
@@ -6375,7 +6464,9 @@
   var FLASH_MODE_LOCAL_KEY = "vosea-flash-mode";
   var FLASH_AUTOPLAY_LOCAL_KEY = "vosea-flash-autoplay";
   var flashMode = (function () { try { var m = localStorage.getItem(FLASH_MODE_LOCAL_KEY); return m === "escuchar" || m === "hablar" ? m : "leer"; } catch (e) { return "leer"; } })();
-  var flashAutoPlay = (function () { try { return localStorage.getItem(FLASH_AUTOPLAY_LOCAL_KEY) === "1"; } catch (e) { return false; } })();
+  // On unless you turned it off (2026-12-26). It was off, so in Leer a word
+  // could count as learned without ever being heard.
+  var flashAutoPlay = (function () { try { return localStorage.getItem(FLASH_AUTOPLAY_LOCAL_KEY) !== "0"; } catch (e) { return true; } })();
   var flashAutoToken = 0; // bumps on every card render, so a late auto-play for an old card is dropped
   var flashDeck = [];
   var flashIndex = -1;
@@ -6580,6 +6671,7 @@
     welcomeText: document.getElementById("welcome-text"),
     welcomePack: document.getElementById("welcome-pack"),
     welcomePackSub: document.getElementById("welcome-pack-sub"),
+    welcomeStart: document.getElementById("welcome-start"),
     welcomeDots: document.getElementById("welcome-dots"),
     welcomeSkip: document.getElementById("welcome-skip"),
     welcomeAlt: document.getElementById("welcome-alt"),
@@ -6587,6 +6679,11 @@
     packToast: document.getElementById("pack-toast"),
     packToastText: document.getElementById("pack-toast-text"),
     packToastBtn: document.getElementById("pack-toast-btn"),
+    topicToast: document.getElementById("topic-toast"),
+    topicToastText: document.getElementById("topic-toast-text"),
+    topicToastBtn: document.getElementById("topic-toast-btn"),
+    autoToast: document.getElementById("auto-toast"),
+    autoToastBtn: document.getElementById("auto-toast-btn"),
     colSegBox: document.getElementById("col-seg"),
     colSeg_verbs: document.getElementById("col-seg-verbs"),
     colSeg_words: document.getElementById("col-seg-words"),
@@ -6709,6 +6806,9 @@
     flashDoneClose: document.getElementById("flash-done-close"),
     flashDoneText: document.getElementById("flash-done-text"),
     flashDoneMore: document.getElementById("flash-done-more"),
+    flashDoneNext: document.getElementById("flash-done-next"),
+    flashDoneTitle: document.getElementById("flash-done-title"),
+    flashNoSpeak: document.getElementById("flash-no-speak"),
     flashCard: document.getElementById("flash-card"),
     flashFrontMain: document.getElementById("flash-front-main"),
     flashFrontSub: document.getElementById("flash-front-sub"),
@@ -6859,6 +6959,8 @@
     topicDetail: document.getElementById("topic-detail"),
     tdName: document.getElementById("td-name"),
     tdDesc: document.getElementById("td-desc"),
+    tdKnown: document.getElementById("td-known"),
+    tdKnownUndo: document.getElementById("td-known-undo"),
     tdIntro: document.getElementById("td-intro"),
     topicSearch: document.getElementById("topic-search"),
     topicCount: document.getElementById("topic-count"),
@@ -6874,7 +6976,8 @@
     tdModeNote: document.getElementById("td-mode-note"),
     tdMsg: document.getElementById("td-msg"),
     tdStart: document.getElementById("td-start"),
-    tdCount: document.getElementById("td-count"),
+    tdOpts: document.getElementById("td-opts"),
+    tdOptsMode: document.getElementById("td-opts-mode"),
     tdLimit: document.getElementById("td-limit"),
     tdSentencesWrap: document.getElementById("td-sentences-wrap"),
     tdSentencesToggle: document.getElementById("td-sentences-toggle"),
@@ -7036,7 +7139,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "265";
+  var VOSEA_BUILD = "267";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -8207,9 +8310,11 @@
   }
 
   // ================= Supabase-backed data layer =================
+  // `added`: when it came into your collection (what's new on Hoy)
   function rowToVerb(row) {
     return {
       id: row.id,
+      added: row.created_at || "",
       data: {
         infinitive: row.infinitive,
         definition: row.definition || "",
@@ -8582,7 +8687,7 @@
     if (o.id) c.id = o.id;
     c.appendChild(progEl("div", "hoy-kicker", o.kicker));
     c.appendChild(progEl("h3", "hoy-title", o.title));
-    if (o.sub) c.appendChild(progEl("p", "hoy-sub", o.sub));
+    [].concat(o.sub || []).forEach(function (x) { c.appendChild(progEl("p", "hoy-sub", x)); });
     var row = progEl("div", "hoy-row");
     if (o.link) {
       var a = progEl("button", "hoy-link", o.link);
@@ -8591,31 +8696,429 @@
       row.appendChild(a);
     } else row.appendChild(progEl("span"));
     if (o.btn) {
-      var b = progButton(o.btn, true, o.onGo);
+      var b = progButton(o.btn, !o.soft, o.onGo);
       b.classList.add("hoy-btn");
       row.appendChild(b);
     }
     c.appendChild(row);
     return c;
   }
+  // ---- which Tema comes next (2026-12-26) ----
+  // The one you're in the middle of. If there's none, the next one you
+  // haven't started after the last one you practiced; a new account starts
+  // at the level it picked in the welcome. One marked «Ya lo sé» is skipped.
+  // Until now a finished Tema sent you to the first one never opened, so
+  // someone doing El pretérito went back to the alphabet.
+  //
+  // Only the parts that are on count as left to do. The sounds, the numbers,
+  // the prices, the time and the dates start with some parts off, and Hoy
+  // waited for those too: it never got past the alphabet.
+  function topicOn(tp, st) {
+    var on = tp.ranges && tp.ranges.length ? topicSavedRanges(tp) : [];
+    var out = { firm: st.firm, total: st.total };
+    function chosen(x) { return on.indexOf(x.range.key) !== -1; }
+    if (on.length && tp.type === "gen") {
+      var rs = st.ranges.filter(chosen);
+      out.total = rs.length;
+      out.firm = rs.filter(topicRangeDone).length;
+    } else if (on.length && st.parts) {
+      var ps = st.parts.filter(chosen);
+      out.total = ps.reduce(function (n, x) { return n + x.total; }, 0);
+      out.firm = ps.reduce(function (n, x) { return n + x.firm; }, 0);
+    }
+    // (2026-12-26) The sentences of a Tema don't all have to be learned to go
+    // on: TOPIC_SHARE of them do, and the rest come up in «Tu práctica de hoy».
+    // One that was learned once counts, or a miss there would bring you back.
+    var ever = tp.type === "gen" ? out.firm : on.length && st.parts ? ps.reduce(function (n, x) { return n + x.ever; }, 0) : st.ever;
+    out.done = out.total > 0 && ever >= (tp.type === "gen" ? out.total : Math.ceil(out.total * TOPIC_SHARE));
+    return out;
+  }
+  var TOPIC_SHARE = 0.8;
+  // When you last practiced a Tema with a deck of its own: five of its cards or
+  // more in one go. One that came up in «Tu práctica de hoy» or in a Partida
+  // doesn't count, or Hoy would jump to it.
+  function topicLastDeck(rows) {
+    var decks = {}, last = 0;
+    rows.forEach(function (r) {
+      if (isHoyRow(r)) return;
+      var d = decks[r.session_id] || (decks[r.session_id] = { n: 0, at: 0 });
+      d.n++;
+      d.at = Math.max(d.at, progTime(r));
+    });
+    Object.keys(decks).forEach(function (k) { if (decks[k].n >= 5) last = Math.max(last, decks[k].at); });
+    return last;
+  }
+  // A generated part (numbers, prices…) has no last card, so it's done when
+  // it's solid, or after TOPIC_ENOUGH cards if most of them go well: with one
+  // miss in ten it would never be solid, and Hoy would stay there.
+  var TOPIC_ENOUGH = 20;
+  // (Without the ones in «Tu práctica de hoy»: once done, it stays done.)
+  function topicRangeDone(x) {
+    var own = x.events.filter(function (r) { return !isHoyRow(r); }), how = topicStrength(own).key;
+    return how === "firm" || (how === "ok" && own.length >= TOPIC_ENOUGH);
+  }
   function hoyTopicPick() {
     var list = TOPICS.slice().sort(function (a, b) { return a.order - b.order; });
-    var going = [];
-    list.forEach(function (tp) {
-      var st = topicStats(tp);
-      if (!st.rows.length) return;
-      if (st.firm >= st.total) return;
-      var last = 0;
-      st.rows.forEach(function (r) { var ms = Date.parse(r.shown_at) || 0; if (ms > last) last = ms; });
-      going.push({ tp: tp, st: st, last: last });
+    var lvl = startLevel(), start = 0, from, lastAt = 0, going = null, seen = {};
+    if (lvl) list.some(function (tp, i) { if (tp.level !== lvl) return false; start = i; return true; });
+    from = start;
+    list.forEach(function (tp, i) {
+      var st = topicStats(tp), at = topicLastDeck(st.rows);
+      if (!at) return;
+      seen[tp.id] = true;
+      if (at > lastAt) { lastAt = at; from = i + 1; }
+      if (topicKnown(tp.id)) return;
+      var on = topicOn(tp, st);
+      if (!on.done && (!going || at > going.at)) going = { tp: tp, st: st, on: on, at: at, cont: true };
     });
-    if (going.length) { going.sort(function (a, b) { return b.last - a.last; }); return { tp: going[0].tp, st: going[0].st, cont: true }; }
-    for (var i = 0; i < list.length; i++) {
-      var s2 = topicStats(list[i]);
-      if (!s2.rows.length) return { tp: list[i], st: s2, cont: false };
-    }
-    return null;
+    if (going) return going;
+    // from there to the end, and then what was left behind (never what comes
+    // before the level you started at)
+    var next = list.slice(from).concat(list.slice(Math.min(start, from), from)).find(function (tp) { return !seen[tp.id] && !topicKnown(tp.id); });
+    if (!next) return null;
+    var s2 = topicStats(next, []);
+    return { tp: next, st: s2, on: topicOn(next, s2), cont: false };
   }
+
+  // ---- «Ya lo sé» (2026-12-26): a Tema Hoy doesn't suggest ----
+  // A Sabido mark like the others: it's kept in item_progress (kind "topic"),
+  // so it's the same on every device and goes in the backup. The Tema can
+  // still be opened and practiced. A mark that couldn't be saved waits on
+  // this device and goes out the next time the marks load.
+  var TOPIC_KNOWN_KEY = "vosea-temas-sabidos"; // + ":" + user id -> { id: true | false }, still to send
+  var topicWait = { uid: null, map: {} };
+  function topicWaiting() {
+    var uid = currentUser ? currentUser.id : null;
+    if (topicWait.uid !== uid) {
+      topicWait = { uid: uid, map: {} };
+      try { topicWait.map = JSON.parse(localStorage.getItem(TOPIC_KNOWN_KEY + ":" + uid) || "{}") || {}; } catch (e) {}
+    }
+    return topicWait.map;
+  }
+  function topicWaitSave() {
+    try {
+      if (Object.keys(topicWait.map).length) localStorage.setItem(TOPIC_KNOWN_KEY + ":" + topicWait.uid, JSON.stringify(topicWait.map));
+      else localStorage.removeItem(TOPIC_KNOWN_KEY + ":" + topicWait.uid);
+    } catch (e) {}
+  }
+  function topicKnown(id) {
+    var w = topicWaiting(), p = itemProgress["topic|" + id];
+    return Object.prototype.hasOwnProperty.call(w, id) ? !!w[id] : !!(p && p.known);
+  }
+  function topicKnownSend(id) {
+    var uid = currentUser && currentUser.id, on = !!topicWaiting()[id];
+    if (!uid) return;
+    Promise.resolve(supabaseClient.from("item_progress").upsert({ user_id: uid, item_kind: "topic", item_key: id, known: on,
+      known_forms: {}, updated_at: new Date().toISOString() }, { onConflict: "user_id,item_kind,item_key" })).then(function (res) {
+      if (res && res.error) throw res.error;
+      if (!currentUser || currentUser.id !== uid) return;
+      itemProgress["topic|" + id] = { known: on, known_forms: {} };
+      saveCache("item_progress", progressRows());
+      if (topicWaiting()[id] === on) { delete topicWait.map[id]; topicWaitSave(); }
+    }).catch(function (err) { console.warn("[temas] this mark stays on this device for now:", err && err.message); });
+  }
+  function setTopicKnown(id, on) {
+    if (!currentUser || !id) return;
+    topicWaiting()[id] = !!on;
+    topicWaitSave();
+    topicKnownSend(id);
+    renderTopicKnown();
+    renderTopicList();
+    renderHoy();
+  }
+  // from Hoy: marked, with a moment to undo it
+  var topicToastTimer = 0, topicToastId = null;
+  function markTopicKnown(tp) {
+    setTopicKnown(tp.id, true);
+    topicToastId = tp.id;
+    el.topicToastText.textContent = t("topic_known_toast", { name: topicText(tp.name) });
+    el.topicToast.hidden = false;
+    clearTimeout(topicToastTimer);
+    topicToastTimer = setTimeout(function () { el.topicToast.hidden = true; }, 7000);
+  }
+
+  // ---- what you added (2026-12-26) ----
+  // A word you added waited in line with every card never practiced, so it
+  // could take months to come up. What you added in the last two weeks and
+  // haven't practiced now joins Hoy's deck: up to HOY_NEW new cards a day, the
+  // latest first. Only what's your own: turning on a list of a thousand words
+  // isn't adding them one by one.
+  var HOY_NEW = 5, HOY_NEW_DAYS = 14;
+  // The cards an item brings: a word or a phrase, one; a verb, the first
+  // three forms of its present (yo, vos, él), one per turn.
+  function hoyItemUnits(kind, d) {
+    var key = practiceNorm(kindText(kind, d));
+    if (!key || d.known) return [];
+    if (kind !== "verb") return [{ kind: kind, itemKey: key, formKey: null }];
+    return verbCards(d, function (fk, tense) { return tense === "presente"; }).slice(0, 3)
+      .map(function (c) { return { kind: "verb", itemKey: key, formKey: c.formKey }; })
+      .filter(function (u) { return !(d.known_forms || {})[u.formKey]; });
+  }
+  function hoyNewUnits(P) {
+    var room = HOY_NEW, since = P.today - HOY_NEW_DAYS + 1, recent = [], turns = {}, out = [];
+    // what you met for the first time today, wherever it was, counts
+    Object.keys(P.units).forEach(function (k) { var u = P.units[k]; if (u.kind !== "topic" && u.events[0].day === P.today) room--; });
+    if (room <= 0) return out;
+    [["verb", ownVerbs], ["word", ownWords], ["phrase", ownPhrases]].forEach(function (x) {
+      x[1].forEach(function (it) {
+        if (!it.added || progDayNum(it.added) < since) return;
+        var us = hoyItemUnits(x[0], it.data).filter(function (u) { return !P.units[unitKey(u.kind, u.itemKey, u.formKey)]; });
+        if (us.length) recent.push({ kind: x[0], day: progDayNum(it.added), at: Date.parse(it.added) || 0, units: us });
+      });
+    });
+    // the latest day first; words, phrases and verbs of the same day take turns
+    recent.sort(function (a, b) { return b.at - a.at; });
+    recent.forEach(function (r) { var k = r.kind + r.day; r.turn = turns[k] = (turns[k] || 0) + 1; });
+    recent.sort(function (a, b) { return b.day - a.day || a.turn - b.turn; });
+    [0, 1, 2].forEach(function (i) { recent.forEach(function (r) { if (r.units[i] && out.length < room) out.push(r.units[i]); }); });
+    return out;
+  }
+  // bufanda, changuito, conseguir
+  function hoyNames(units) {
+    var idx = progContentIndex(), names = [];
+    units.forEach(function (u) {
+      var it = progUnitItem(idx, u), n = it ? kindText(u.kind, it.data) : "";
+      if (n.length > 28) n = n.slice(0, 27).trim() + "…";
+      if (n && names.indexOf(n) === -1) names.push(n);
+    });
+    return names;
+  }
+  function joinNames(names) {
+    try { return new Intl.ListFormat(currentLang === "es" ? "es" : "en", { type: "conjunction" }).format(names); } catch (e) { return names.join(", "); }
+  }
+  // ---- «Tu práctica de hoy» (2026-12-26) ----
+  // One deck a day, as long as the daily goal. Each card comes up the way it
+  // needs, by its box: new or missed, you read it; the next time you hear it;
+  // from then on you say it. Before, Hoy had up to 40 cards due, all in the
+  // mode you tapped, and something new only if you had added it lately.
+  //
+  // What goes in, for a deck of 20. The rules come from a model of a learner
+  // over 60, 180 and 365 days:
+  //   · what you added lately, up to HOY_NEW (hoyNewUnits);
+  //   · a few sentences from the Temas you've practiced (HOY_TOPICS), the part
+  //     you haven't seen for longest first. All the ones due would fill the
+  //     deck, and a few keep each point alive;
+  //   · what's due in your collection: what you missed lately and what came due
+  //     most recently, taking turns. Starting with the oldest spends the deck
+  //     on what's forgotten already, and takes a third more cards;
+  //   · something new, at least HOY_MIN_NEW of the deck. With more than two
+  //     decks waiting it's one card: with more, the rest is forgotten sooner.
+  var HOY_SESSION = "40700d1a"; // how this deck's session ids start, so any device can tell that today's is done
+  var HOY_TOPICS = 0.2, HOY_MIN_NEW = 0.15;
+  var HOY_GEN_GAP = 7;          // days before a generated part you've practiced (numbers, prices…) comes back
+  function isHoyRow(r) { return String(r.session_id || "").indexOf(HOY_SESSION) === 0; }
+  function hoyRung(box) { return Math.min(2, box || 0); }
+  function missedLately(u, today) { return u.last.grade === "otra" && today - u.last.day < PROG_STRUGGLE_DAYS; }
+  // What you missed lately (the latest first) and what came due most recently,
+  // taking turns.
+  function hoyDueOrder(units, today) {
+    var missed = [], rest = [], out = [];
+    shuffleArray(units).forEach(function (u) { (missedLately(u, today) ? missed : rest).push(u); });
+    missed.sort(function (a, b) { return b.last.at - a.last.at; });
+    rest.sort(function (a, b) { return b.dueDay - a.dueDay; });
+    for (var i = 0; i < Math.max(missed.length, rest.length); i++) { if (missed[i]) out.push(missed[i]); if (rest[i]) out.push(rest[i]); }
+    return out;
+  }
+  function hoyRef(idx, u) {
+    if (u.kind === "topic") { var tp = topicById(u.itemKey); return tp && u.formKey ? { kind: "topic", tp: tp, formKey: u.formKey } : null; }
+    var item = progUnitItem(idx, u);
+    return item && (u.kind !== "verb" || u.formKey) ? { kind: u.kind, data: item.data, formKey: u.kind === "verb" ? u.formKey : null } : null;
+  }
+  // The sentences that can come back today, in turn: one per part, the part
+  // you haven't seen for longest first. What you missed lately goes ahead, up
+  // to half. Not from a Tema marked «Ya lo sé», nor from a part that's off.
+  function hoyTopicQueue(P, half) {
+    var parts = {}, on = {}, byId = {}, late = [], out = [];
+    Object.keys(P.units).forEach(function (k) {
+      var u = P.units[k], tp = u.kind === "topic" && u.formKey ? topicById(u.itemKey) : null;
+      if (!tp || topicKnown(tp.id)) return;
+      var gen = tp.type === "gen", part = "";
+      if (gen) part = String(u.formKey).split(":")[0];
+      else {
+        if (!byId[tp.id]) { byId[tp.id] = {}; tp.items.forEach(function (it) { byId[tp.id][it.id] = it; }); }
+        if (!byId[tp.id][u.formKey]) return; // a sentence that's no longer there
+        part = byId[tp.id][u.formKey].part || "";
+      }
+      if (tp.ranges && tp.ranges.length) {
+        if (!on[tp.id]) on[tp.id] = topicSavedRanges(tp);
+        if (on[tp.id].indexOf(part) === -1) return;
+      }
+      var x = parts[tp.id + "|" + part] || (parts[tp.id + "|" + part] = { tp: tp, part: part, gen: gen, seen: 0, due: [] });
+      x.seen = Math.max(x.seen, u.last.day);
+      if (!u.due) return;
+      if (missedLately(u, P.today)) late.push(u); else if (!gen) x.due.push(u);
+    });
+    late = hoyDueOrder(late, P.today).map(function (u) { return { ref: { kind: "topic", tp: topicById(u.itemKey), formKey: u.formKey }, rung: hoyRung(u.box) }; });
+    var list = shuffleArray(Object.keys(parts).map(function (k) { return parts[k]; })).sort(function (a, b) { return a.seen - b.seen; });
+    list.forEach(function (x) { x.due = hoyDueOrder(x.due, P.today); });
+    for (var i = 0; i < PROG_DECK_MAX; i++) list.forEach(function (x) {
+      // a generated part has no sentences of its own: a new one each time
+      if (x.gen) { if (!i && P.today - x.seen >= HOY_GEN_GAP) { var key = topicNewKey(x.tp, x.part); if (key) out.push({ ref: { kind: "topic", tp: x.tp, formKey: key }, rung: 2 }); } return; }
+      if (x.due[i]) out.push({ ref: { kind: "topic", tp: x.tp, formKey: x.due[i].formKey }, rung: hoyRung(x.due[i].box) });
+    });
+    return late.slice(0, half).concat(out, late.slice(half));
+  }
+  // Never practiced, from everything you have on: a word, a verb, a phrase,
+  // and again. A verb brings yo, vos and él in the present, one a turn, and
+  // the ones you've started alternate with new ones. When those run out, the
+  // rest of the present and of the tenses you already practice. (had: what's
+  // in the deck already.)
+  function hoyUnseen(P, want, had) {
+    if (want <= 0) return [];
+    function met(kind, key, formKey) { var k = unitKey(kind, key, formKey); return !!(P.units[k] || had[k]); }
+    function unseen(kind, list) {
+      return shuffleArray(list.filter(function (it) { return !it.data.known && !met(kind, practiceNorm(kindText(kind, it.data)), null); }))
+        .map(function (it) { return { kind: kind, data: it.data, formKey: null }; });
+    }
+    var started = [], other = [], verbs = [], out = [];
+    shuffleArray(allVerbs.slice()).forEach(function (v) {
+      var left = hoyItemUnits("verb", v.data).filter(function (u) { return !met("verb", u.itemKey, u.formKey); });
+      if (left.length) (P.items["verb|" + left[0].itemKey] ? started : other).push(left.map(function (u) { return { kind: "verb", data: v.data, formKey: u.formKey }; }));
+    });
+    [0, 1, 2].forEach(function (f) {
+      for (var i = 0; i < Math.max(started.length, other.length); i++) [started[i], other[i]].forEach(function (x) { if (x && x[f]) verbs.push(x[f]); });
+    });
+    var turns = [unseen("word", allWords), verbs, unseen("phrase", allPhrases)];
+    for (var j = 0; out.length < want && turns.some(function (l) { return j < l.length; }); j++) turns.forEach(function (l) { if (l[j] && out.length < want) out.push(l[j]); });
+    if (out.length < want) {
+      var tenses = { presente: true }, now = {}, rest = [];
+      out.forEach(function (x) { if (x.formKey) now[unitKey("verb", practiceNorm(x.data.infinitive), x.formKey)] = true; });
+      Object.keys(P.units).forEach(function (k) { var u = P.units[k]; if (u.kind === "verb" && u.formKey) tenses[String(u.formKey).split("|")[0]] = true; });
+      allVerbs.forEach(function (v) {
+        verbCards(v.data, function (fk, tense) { return !!tenses[tense]; }).forEach(function (c) {
+          var key = practiceCardKey(c);
+          if (!deckCardKnown(c) && !P.units[key] && !had[key] && !now[key]) rest.push({ kind: "verb", data: v.data, formKey: c.formKey, rank: DECK_TENSE_RANK[String(c.formKey).split("|")[0]] });
+        });
+      });
+      out = out.concat(shuffleArray(rest).sort(function (a, b) { return (a.rank === undefined ? 7 : a.rank) - (b.rank === undefined ? 7 : b.rank); }));
+    }
+    return out;
+  }
+  // Today's deck as it stands: what's left of it, or another one once it's
+  // done (more).
+  function hoyPlan(P, more) {
+    var idx = progContentIndex(), n = playGoal, today = P.today, used = {}, blocks = [[], [], []];
+    var ran = {}, done = { topic: 0, mine: 0 }, met = 0, size = 0;
+    for (var i = P.events.length - 1; i >= 0 && progDayNum(P.events[i].shown_at) >= today; i--) {
+      var r = P.events[i];
+      if (isHoyRow(r)) ran[unitKey(r.item_kind, r.item_key, r.form_key)] = true;
+    }
+    Object.keys(ran).forEach(function (k) { if (P.units[k].last.grade === "bien") done[P.units[k].kind === "topic" ? "topic" : "mine"]++; });
+    var room = more ? n : Math.max(0, n - done.topic - done.mine);
+    var plan = { cards: [], mix: [0, 0, 0], fresh: [], nNew: 0, others: 0, nDone: done.topic + done.mine, more: !!more, today: today, stamp: hoyStamp() };
+    function add(ref, rung) {
+      var c = ref && size < room ? rungCard(ref, rung) : null, key = c ? practiceCardKey(c) : "";
+      if (!c || used[key]) return false;
+      used[key] = true;
+      size++;
+      blocks[rung].push(c);
+      plan.mix[quietMode ? 0 : rung]++;
+      return true;
+    }
+    var due = hoyDueOrder(Object.keys(P.units).map(function (k) { return P.units[k]; }).filter(function (u) {
+      if (u.kind === "topic") return false;
+      if (u.events[0].day === today) met++;
+      return u.due && !!progUnitItem(idx, u) && !unitIsSabido(idx, u);
+    }), today);
+    if (!room) return plan;
+    var named = {}; // the words, verbs and phrases that are new
+    hoyNewUnits(P).forEach(function (u) { if (add(hoyRef(idx, u), 0)) { plan.fresh.push(u); plan.nNew++; named[u.kind + "|" + u.itemKey] = true; } });
+    var share = Math.max(0, Math.floor(n * HOY_TOPICS) - (more ? 0 : done.topic));
+    var topics = hoyTopicQueue(P, Math.ceil(share / 2));
+    function addTopics(k) { while (k > 0 && topics.length) { var x = topics.shift(); if (add(x.ref, x.rung)) k--; } }
+    addTopics(share);
+    var need = due.length > 2 * n ? 1 : Math.max(1, Math.round(n * HOY_MIN_NEW));
+    need = Math.max(0, need - plan.nNew - (more ? 0 : met));
+    var unseen = hoyUnseen(P, room - size, used), forDue = room - Math.min(need, unseen.length);
+    // nothing new left in your collection
+    plan.dry = room > size && !unseen.length && !plan.nNew && allVerbs.length + allWords.length + allPhrases.length > 0;
+    due.some(function (u) { if (size >= forDue) return true; add(hoyRef(idx, u), hoyRung(u.box)); return false; });
+    unseen.some(function (ref) {
+      if (size >= room) return true;
+      if (!add(ref, 0)) return false;
+      plan.nNew++;
+      var k = ref.kind + "|" + practiceNorm(kindText(ref.kind, ref.data));
+      if (!named[k]) { named[k] = true; plan.others++; }
+      return false;
+    });
+    addTopics(room - size);
+    plan.cards = hoyBlocks(blocks);
+    return plan;
+  }
+  // first what you read, then what you hear, then what you say
+  function hoyBlocks(blocks) { return blocks.reduce(function (all, b) { return all.concat(shuffleArray(b)); }, []); }
+  // The deck on screen is the one that starts, so it's what the card says,
+  // unless something changed since it was drawn.
+  function hoyStamp() {
+    return [progToday(), playGoal, quietMode, currentLang, (practiceHistory.rows || []).length + practiceQueue.length, allVerbs.length, allWords.length, allPhrases.length].join("|");
+  }
+  function startHoyDeck(plan) {
+    if (plan.stamp !== hoyStamp()) plan = hoyPlan(computeProgress(practiceAllRows()), plan.more && plan.today === progToday());
+    if (!plan.cards.length) { renderHoy(); return; }
+    openFlashDeck(plan.cards, "practice", { more: plan.more, n: plan.cards.length, nNew: plan.nNew });
+  }
+  // The next pass: what you missed goes back to reading; what you left without
+  // a grade stays as it was.
+  function hoyAgain(cards) {
+    var blocks = [[], [], []];
+    cards.forEach(function (c) {
+      var x = c._grade === "otra" ? rungCard(c._ref, 0) || c : c;
+      blocks[x._rung].push(x);
+    });
+    return hoyBlocks(blocks);
+  }
+  // The mic opens with the first card to say, not with the deck: while it's
+  // open an iPhone plays the cards you listen to more quietly. It closes when
+  // there are none left.
+  function hoyMicTurn(from) {
+    var now = flashDeck[flashIndex];
+    if (now.speak && !(from && from.speak)) hablarPrepareMic();
+    else if (!now.speak && from && from.speak && !flashDeck.slice(flashIndex).some(function (c) { return c.speak; })) hablarRelease();
+  }
+  // «Ahora no puedo hablar»: this card and the rest of the ones to say are to
+  // hear, for this deck.
+  function hoyNoSpeak() {
+    var card = flashDeck[flashIndex];
+    if (!flashNext || !flashNext.day || !card || !card.speak || card._grade) return;
+    hablarRelease();
+    if (practiceView) { // the card as it was isn't one more practiced
+      practiceView = null;
+      practiceSession.position--;
+      delete practiceSession.seen[practiceCardKey(card)];
+    }
+    for (var i = flashIndex; i < flashDeck.length; i++) if (flashDeck[i].speak) flashDeck[i] = rungCard(flashDeck[i]._ref, 1) || flashDeck[i];
+    renderFlashCard();
+    practiceOpenView(flashDeck[flashIndex]);
+  }
+  // "6 para leer, 6 para escuchar y 8 para decir", each kept on one line
+  function hoyMixText(plan, left) {
+    var n = plan.cards.length, one = [0, 1, 2].filter(function (i) { return plan.mix[i] === n; });
+    var head = t(left ? (n === 1 ? "hoy_day_left_one" : "hoy_day_left") : (n === 1 ? "flash_deck_count_1" : "flash_deck_count"), { n: n });
+    if (one.length) return head + " " + t("hoy_day_to_" + one[0]) + ".";
+    return head + ": " + joinNames([0, 1, 2].filter(function (i) { return plan.mix[i]; }).map(function (i) { return (plan.mix[i] + " " + t("hoy_day_to_" + i)).replace(/ /g, "\u00a0"); })) + ".";
+  }
+  // what's new in it: the names of what you added, and how many more
+  function hoyNewText(plan) {
+    var names = hoyNames(plan.fresh), more = plan.others;
+    if (!names.length) return plan.nNew ? t(plan.nNew === 1 ? "hoy_day_new_one" : "hoy_day_new_n", { n: plan.nNew }) : plan.dry ? t("hoy_day_dry") : "";
+    return t("hoy_new_sub", { list: joinNames(more ? names.concat(t("hoy_day_more", { n: more })) : names) });
+  }
+  // «¡Listo por hoy!»: 5 nuevas y 15 de repaso
+  function hoyDoneText(day) {
+    var old = day.n - day.nNew;
+    if (!day.nNew) return t("hoy_done_old", { m: old });
+    if (!old) return t(day.nNew === 1 ? "hoy_done_new_one" : "hoy_done_new", { n: day.nNew });
+    return t(day.nNew === 1 ? "hoy_done_both_one" : "hoy_done_both", { n: day.nNew, m: old });
+  }
+  // After it: the Tema on Hoy, if you haven't done it today; else the scene.
+  function hoyNextStep() {
+    var tp = hoyTopicPick();
+    if (tp && progDayNum(topicLastDeck(tp.st.rows)) !== progToday()) return { label: t("flash_next_topic", { name: topicText(tp.tp.name) }),
+      go: function () { closeFlashcards(); setMainTab("topics"); selectTopic(tp.tp.id); } };
+    var sp = quietMode ? null : hoyScenePick();
+    return sp && sp.sc ? flashToScene(sp.sc.id) : null;
+  }
+
   function hoyScenePick() {
     if (!ESCENAS.length) return null;
     var path = escScenesOrder();
@@ -8629,6 +9132,7 @@
     }
     return { all3: true };
   }
+  var hoyDay = null; // the day it was drawn for
   function renderHoy() {
     if (!el.hoyPanel || el.hoyPanel.hidden) return;
     var box = el.hoyCards;
@@ -8636,63 +9140,64 @@
     if (!currentUser) { el.playRacha.textContent = ""; return; }
     drawRacha(playModel());
 
-    // Practicar
+    hoyDay = progToday();
+
+    // Until your history is in, or if it can't be loaded, there's no telling
+    // what's due or where you are: everything would look new (2026-12-26).
+    var lost = practiceHistory.missing, waiting = !topicHistoryReady() || (lost && !!practiceHistory.loading);
+    if (waiting || lost) {
+      box.appendChild(hoyCard({ id: "hoy-practice", kicker: t("hoy_k_practice"), title: t("hoy_day_title"), sub: t(waiting ? "msg_cargando" : "hoy_day_missing"),
+        btn: waiting ? "" : t("esc_try_again"), onGo: function () { loadPracticeHistory(true); renderHoy(); },
+        link: t("hoy_build"), onLink: function () { openDeckBuilder(); } }));
+      return;
+    }
+
+    // Practicar: today's deck (hoyPlan)
     var rows = practiceAllRows();
-    var P = computeProgress(rows);
-    var idx = progContentIndex();
-    var units = Object.keys(P.units).map(function (k) { return P.units[k]; }).filter(function (u) { return !!progUnitItem(idx, u); });
-    var due = units.filter(function (u) { return u.due; });
+    var P = computeProgress(rows), plan = hoyPlan(P);
+    var next = !plan.cards.length && plan.nDone ? hoyPlan(P, true) : null, dry = (next || plan).dry; // once it's done, another one
     var nMine = allVerbs.length + allWords.length + allPhrases.length;
     var build = function () { openDeckBuilder(); };
-    if (due.length) {
-      var missed = due.filter(function (u) { return u.last && u.last.grade === "otra"; }).length;
-      // (2026-10-27) Cards started from Hoy used to take the mode picked
-      // last time, which wasn't obvious. The modes are the start buttons
-      // (mockup C): tap one to review in it; the one you used last is the
-      // filled one.
-      var dueCard = hoyCard({ id: "hoy-practice", kicker: t("hoy_k_practice"), title: t(due.length === 1 ? "hoy_due_title_one" : "hoy_due_title", { n: due.length }),
-        sub: missed ? t("prog_due_missed", { n: missed }) : t("hoy_due_sub"), link: t("hoy_build"), onLink: build });
-      var cur = effectiveFlashMode();
-      var modesRow = progEl("div", "hoy-modes");
-      [["leer", "flash_mode_read"], ["escuchar", "flash_mode_listen"], ["hablar", "flash_mode_speak"]].forEach(function (m) {
-        var mb = progButton(t(m[1]), m[0] === cur, function () {
-          setFlashMode(m[0]);
-          startPracticeDeck(cardsForUnits(due));
-        });
-        mb.classList.add("hoy-mode");
-        mb.setAttribute("data-mode", m[0]);
-        if ((m[0] !== "leer" && quietMode) || (m[0] === "hablar" && !hablarSupported())) mb.disabled = true;
-        modesRow.appendChild(mb);
-      });
-      var dueRow = dueCard.querySelector(".hoy-row");
-      dueCard.insertBefore(progEl("p", "flash-group-label hoy-modes-label", t("hoy_review_label")), dueRow);
-      dueCard.insertBefore(modesRow, dueRow);
-      if (quietMode) dueCard.insertBefore(progEl("p", "flash-mode-note hoy-modes-note", t("flash_mode_note_quiet")), dueRow);
-      box.appendChild(dueCard);
-    } else if (nMine && P.events.length) {
-      box.appendChild(hoyCard({ id: "hoy-practice", kicker: t("hoy_k_practice"), title: t("hoy_nodue_title"), sub: t("hoy_nodue_sub"), btn: t("hoy_build_btn"), onGo: build }));
-    } else if (nMine) {
-      box.appendChild(hoyCard({ id: "hoy-practice", kicker: t("hoy_k_practice"), title: t("hoy_first_title"),
-        sub: t("hoy_first_sub", { v: colPartLine(allVerbs.length, "col_n_verbs_one", "col_n_verbs"), w: colPartLine(allWords.length, "col_n_words_one", "col_n_words"), p: colPartLine(allPhrases.length, "col_n_phrases_one", "col_n_phrases") }), btn: t("hoy_build_btn"), onGo: build }));
-    } else if (!(contentReady.verbs && contentReady.words && contentReady.phrases)) {
+    var practice = function (o) {
+      // with nothing new left, the way to more words instead
+      box.appendChild(hoyCard(Object.assign({ id: "hoy-practice", kicker: t("hoy_k_practice"), link: t(dry ? "hoy_day_add" : "hoy_build"), onLink: dry ? openLibrary : build }, o)));
+    };
+    if (!nMine && !(contentReady.verbs && contentReady.words && contentReady.phrases)) {
       // (2026-12-17: the starter content showed for a moment) an empty
       // collection that simply hasn't loaded yet is not a new account
-      box.appendChild(hoyCard({ id: "hoy-practice", kicker: t("hoy_k_practice"), title: t("hoy_loading_title"), sub: "" }));
+      practice({ title: t("hoy_loading_title"), link: "" });
     } else {
-      var packCard = hoyCard({ id: "hoy-practice", kicker: t("hoy_k_practice"), title: t("hoy_empty_title"), sub: t("hoy_empty_sub", { n: starterPackHave().total }),
-        btn: t("pack_add_btn"), onGo: function () { addStarterPack(packCard.querySelector(".hoy-btn")); },
-        link: t("hoy_to_col"), onLink: function () { setMainTab("col"); } });
-      box.appendChild(packCard);
+      if (plan.cards.length) {
+        var first = !P.events.length;
+        practice({ title: t(first ? "hoy_first_title" : "hoy_day_title"),
+          sub: first ? [hoyMixText(plan), t("hoy_first_sub")] : [hoyMixText(plan, plan.nDone > 0), hoyNewText(plan), quietMode ? t("hoy_day_quiet") : ""].filter(Boolean),
+          btn: t(plan.nDone ? "hoy_day_on" : "hoy_first_btn"), onGo: function () { startHoyDeck(plan); } });
+      } else if (next) {
+        var again = next.cards.length;
+        practice({ title: t("hoy_day_done_title"), sub: again ? t(again === 1 ? "hoy_day_done_more_one" : "hoy_day_done_more", { n: again }) : t(dry ? "hoy_day_dry" : "hoy_day_done_none"),
+          btn: again ? t(again === 1 ? "flash_more_1" : "flash_more", { n: again }) : "", soft: true, onGo: function () { startHoyDeck(next); } });
+      } else if (nMine) {
+        practice({ title: t("hoy_nodue_title"), sub: t("hoy_nodue_sub"), link: dry ? t("hoy_day_add") : "", btn: t("hoy_build_btn"), onGo: build });
+      }
+      if (!nMine) {
+        var packCard = hoyCard({ id: plan.cards.length || next ? "hoy-pack" : "hoy-practice", kicker: t("hoy_k_practice"), title: t("hoy_empty_title"), sub: t("hoy_empty_sub", { n: starterPackHave().total }),
+          btn: t("pack_add_btn"), onGo: function () { addStarterPack(packCard.querySelector(".hoy-btn")); },
+          link: t("hoy_to_col"), onLink: function () { setMainTab("col"); } });
+        box.appendChild(packCard);
+      }
     }
 
     // Aprender
     var tp = hoyTopicPick();
     if (tp) {
+      // how far along you are, in the parts that are on; with just one
+      // generated part on there's nothing to count
+      var gen = tp.tp.type === "gen", count = tp.cont && !(gen && tp.on.total < 2);
       box.appendChild(hoyCard({ id: "hoy-learn", kicker: t("hoy_k_learn"),
         title: t(tp.cont ? "hoy_learn_cont" : "hoy_learn_start", { name: topicText(tp.tp.name) }),
-        sub: tp.cont ? t("hoy_learn_sub", { lvl: tp.tp.level, firm: tp.st.firm, total: tp.st.total }) : (tp.tp.level ? tp.tp.level + " · " : "") + topicText(tp.tp.desc),
+        sub: count ? t(gen ? "hoy_learn_parts" : "hoy_learn_sub", { lvl: tp.tp.level, firm: tp.on.firm, total: tp.on.total }) : (tp.tp.level ? tp.tp.level + " · " : "") + topicText(tp.tp.desc),
         btn: t("hoy_learn_btn"), onGo: function () { setMainTab("topics"); selectTopic(tp.tp.id); try { window.scrollTo({ top: 0 }); } catch (e) {} },
-        link: t("hoy_all_topics"), onLink: function () { setMainTab("topics"); } }));
+        link: t("hoy_learn_known"), onLink: function () { markTopicKnown(tp.tp); } }));
     }
 
     // Jugar
@@ -10328,6 +10833,48 @@
   var welcomeSeenNow = "";                // the last one marked since the app opened
   var welcomeStep = 0;
   var contentReady = {};
+  // ---- where to start (2026-12-26) ----
+  // One question, after the greeting, for an account that hasn't practiced
+  // any Tema: Hoy starts at that level. Before, everyone started at the
+  // alphabet. It's kept on this device and only until the first Tema: from
+  // then on Hoy goes by what you've practiced (hoyTopicPick).
+  var START_KEY = "vosea-start-level"; // + ":" + user id
+  var START_LEVELS = ["A1", "A2", "B1"];
+  var startNow = {};                   // in case the browser blocks saved data
+  var welcomeAsk = "";                 // the question is up: "tour" (the tour comes next) or "end"
+  function startKey() { return START_KEY + ":" + (currentUser ? currentUser.id : ""); }
+  function startLevel() {
+    var v = startNow[startKey()] || "";
+    try { v = v || localStorage.getItem(startKey()) || ""; } catch (e) {}
+    return START_LEVELS.indexOf(v) === -1 ? "" : v;
+  }
+  function welcomeNeedsAsk() {
+    return !!currentUser && el.welcomeStart.isConnected && !startLevel() && topicHistoryReady() &&
+      !practiceAllRows().some(function (r) { return r.item_kind === "topic" && !!topicById(r.item_key) && !topicById(r.item_key).hidden; });
+  }
+  function welcomeAnswer(lvl) {
+    var tour = welcomeAsk === "tour";
+    startNow[startKey()] = lvl;
+    try { localStorage.setItem(startKey(), lvl); } catch (e) {}
+    welcomeAsk = "";
+    if (!tour) { closeWelcome(); return; }
+    welcomeStep = 0;
+    renderWelcome();
+    try { el.welcomeNext.focus({ preventScroll: true }); } catch (e) {}
+  }
+  // «Saltar» on the greeting skips the tour, not the question
+  function welcomeSkipClick() {
+    if (welcomeStep !== -1 || welcomeAsk || !welcomeNeedsAsk()) { closeWelcome(); return; }
+    welcomeShowAsk("end");
+  }
+  function welcomeShowAsk(then) {
+    markWelcomeSeen();
+    welcomeAsk = then;
+    renderWelcome();
+    // on the question, not on an answer: the first one would look chosen
+    el.welcomeTitle.tabIndex = -1;
+    try { el.welcomeTitle.focus({ preventScroll: true }); } catch (e) {}
+  }
   // (2026-12-24) One mark per account. It was one per device, so a second
   // account opened in the same browser never got its welcome. It's also
   // remembered here because, in a browser that blocks saved data, the
@@ -10350,6 +10897,7 @@
     closeAcctMenu();
     closeQuickAdd();
     welcomeStep = opts && opts.greet ? -1 : 0;
+    welcomeAsk = "";
     el.welcomeOverlay.hidden = false;
     renderWelcome();
     try { el.welcomeNext.focus({ preventScroll: true }); } catch (e) {}
@@ -10357,6 +10905,7 @@
   function closeWelcome() {
     markWelcomeSeen();
     welcomeStopAudio();
+    welcomeAsk = "";
     el.welcomeOverlay.hidden = true;
     el.packToast.hidden = true; // or it would jump from the top to the bottom
     renderHoySoon();
@@ -10366,7 +10915,7 @@
   // a slow connection it used up the welcome where nobody was looking.
   // Answering it in one tab closes the greeting in the others.
   window.addEventListener("storage", function (e) {
-    if (e.key === welcomeKey() && !el.welcomeOverlay.hidden && welcomeStep === -1) closeWelcome();
+    if (e.key === welcomeKey() && !el.welcomeOverlay.hidden && welcomeStep === -1 && !welcomeAsk) closeWelcome();
   });
   // the language the open card was last drawn in: a switch redraws it and
   // starts the step's voice over in the new language
@@ -10374,9 +10923,30 @@
   function renderWelcome() {
     var n = welcomeStep, last = n === WELCOME_TABS.length - 1;
     welcomeShownLang = currentLang;
-    var greet = n === -1;
+    var greet = n === -1 && !welcomeAsk;
     el.welcomeCard.classList.toggle("is-greet", greet);
+    el.welcomeStart.hidden = !welcomeAsk;
+    el.welcomeNext.hidden = !!welcomeAsk;
     el.welcomeGreetMark.hidden = !greet;
+    if (welcomeAsk) {
+      welcomeStopAudio();
+      el.welcomeTabs.hidden = el.welcomeDots.hidden = el.welcomePack.hidden = el.welcomeAlt.hidden = el.welcomeListen.hidden = true;
+      el.welcomeSkip.hidden = false;
+      el.welcomeKick.textContent = "";
+      el.welcomeTitle.textContent = t("welcome_ask_title");
+      el.welcomeText.textContent = t("welcome_ask_text");
+      el.welcomeStart.textContent = "";
+      START_LEVELS.forEach(function (lvl) {
+        var k = "welcome_ask_" + lvl.toLowerCase(), b = progEl("button", "welcome-level");
+        b.type = "button";
+        b.dataset.level = lvl;
+        b.appendChild(progEl("b", null, t(k)));
+        b.appendChild(progEl("span", null, t(k + "_sub")));
+        b.addEventListener("click", function () { welcomeAnswer(lvl); });
+        el.welcomeStart.appendChild(b);
+      });
+      return;
+    }
     el.welcomeTabs.hidden = greet;
     el.welcomeDots.hidden = greet;
     if (greet) {
@@ -10413,6 +10983,7 @@
     el.welcomeNext.textContent = !last ? t("welcome_next") : offer ? t("pack_add_btn") : t("welcome_start");
   }
   function welcomeNextClick() {
+    if (welcomeStep === -1 && welcomeNeedsAsk()) { welcomeShowAsk("tour"); return; }
     markWelcomeSeen();
     if (welcomeStep < WELCOME_TABS.length - 1) { welcomeStep++; renderWelcome(); return; }
     var offer = !el.welcomePack.hidden;
@@ -10601,6 +11172,7 @@
   function rowToWord(row) {
     return {
       id: row.id,
+      added: row.created_at || "",
       data: {
         word: row.word,
         definition: row.definition || "",
@@ -10916,6 +11488,7 @@
   function rowToPhrase(row) {
     return {
       id: row.id,
+      added: row.created_at || "",
       data: {
         phrase: row.phrase,
         definition: row.definition || "",
@@ -13639,9 +14212,9 @@
   // (Leer) cards. Quiet mode wins over both.
   function effectiveFlashMode() { return quietMode ? "leer" : flashMode; }
   function flashAutoPlayOn() { return !quietMode && (effectiveFlashMode() === "escuchar" || flashAutoPlay); }
-  // In a Partida each card has its own mode, so Leer cards follow just the
-  // "Reproducir el audio solo" switch.
-  function deckAutoPlayOn() { return ptActive() || crActive() ? (!quietMode && flashAutoPlay) : flashAutoPlayOn(); }
+  // In a Partida, and in today's practice, each card has its own mode, so Leer
+  // cards follow just the "Reproducir el audio solo" switch.
+  function deckAutoPlayOn() { return ptActive() || crActive() || (flashNext && flashNext.day) ? (!quietMode && flashAutoPlay) : flashAutoPlayOn(); }
 
   function renderFlashModeControls() {
     if (!el.flashModeRead) return;
@@ -13867,6 +14440,30 @@
       return;
     }
     playTts(text, btn, el.flashTtsMsg, { silent: true });
+    autoPlayNote();
+  }
+  // The first time a card plays by itself on this device, a note offers to
+  // turn it off: it's a surprise if you're not alone.
+  var FLASH_AUTOPLAY_NOTE_KEY = "vosea-flash-autoplay-note";
+  var autoPlayNoted = false, autoToastTimer = 0;
+  function autoPlayNote() {
+    var card = flashDeck[flashIndex];
+    if (autoPlayNoted || !card || card.listen) return;
+    autoPlayNoted = true;
+    try {
+      if (localStorage.getItem(FLASH_AUTOPLAY_LOCAL_KEY) !== null || localStorage.getItem(FLASH_AUTOPLAY_NOTE_KEY)) return;
+      localStorage.setItem(FLASH_AUTOPLAY_NOTE_KEY, "1");
+    } catch (e) {}
+    el.autoToast.hidden = false;
+    clearTimeout(autoToastTimer);
+    autoToastTimer = setTimeout(function () { el.autoToast.hidden = true; }, 8000);
+  }
+  function autoPlayTurnOff() {
+    el.autoToast.hidden = true;
+    flashAutoPlay = false;
+    try { localStorage.setItem(FLASH_AUTOPLAY_LOCAL_KEY, "0"); } catch (e) {}
+    if (ttsAudioEl) { try { ttsAudioEl.pause(); } catch (e) {} }
+    renderFlashModeControls();
   }
 
   function startFlashcards() {
@@ -13917,17 +14514,69 @@
     if (n) el.flashDoneMore.textContent = t(n === 1 ? "flash_more_1" : "flash_more", { n: n });
   }
 
+  // ---- what comes after a practice deck (2026-12-26) ----
+  // «¡Listo!» only had Cerrar. Now it offers one thing to do next:
+  //   · the scene, if the deck was to get ready for it;
+  //   · the same cards out loud, if you read them or heard them;
+  //   · after a Tema, a scene that uses it and doesn't have its three stars;
+  //   · after today's practice, the Tema on Hoy, or the scene if that one is
+  //     done for today.
+  // Armar el mazo's decks keep «Otras 20».
+  var flashNext = null; // { cards, day?, topic?, scene? } of the practice deck that's open
+  function sayCards(cards) {
+    return cards.map(function (c) {
+      var base = c.kind === "topic" ? topicCardFromUnit(c.topicId, c.formKey)
+        : c.kind === "verb" ? verbCards(c.data, function (fk) { return fk === c.formKey; })[0]
+        : c.kind === "word" ? wordCard(c.data, "def2word") : phraseCard(c.data, "def2word");
+      return base ? speakCard(base) : null;
+    }).filter(Boolean);
+  }
+  function flashToScene(id) {
+    var sc = escById(id);
+    if (!sc) return null;
+    return { label: t("flash_next_scene", { name: topicText(escCast(sc).name) }),
+      go: function () { closeFlashcards(); setMainTab("play"); openEscenas(true, id); } };
+  }
+  function flashNextStep() {
+    var nx = flashNext;
+    if (!nx || flashDeckSource !== "practice") return null;
+    if (nx.day) return hoyNextStep();
+    if (nx.scene) return flashToScene(nx.scene);
+    if (!quietMode && micOn() && nx.cards.some(function (c) { return !c.speak; })) {
+      var say = sayCards(nx.cards);
+      if (say.length) return { label: t(say.length === 1 ? "flash_next_say_one" : "flash_next_say"), go: function () {
+        if (openFlashDeck(say, "practice")) flashNext.topic = nx.topic;
+      } };
+    }
+    if (nx.topic) {
+      var sc = quietMode ? null : escScenesOrder().find(function (s) { return (s.needs || []).indexOf(nx.topic) !== -1 && escBest(s.id).stars < 3; });
+      return sc ? flashToScene(sc.id) : null;
+    }
+    return null;
+  }
+  function renderFlashNext() {
+    var step = flashNextStep();
+    el.flashDoneNext.hidden = !step;
+    el.flashDoneNext.onclick = step ? step.go : null;
+    if (step) el.flashDoneNext.textContent = step.label;
+  }
+
   // "setup": the deck built from the Tarjetas setup (passes follow the tabs'
   // Sabido chips). "practice": a deck started from Progreso or the last-
   // session card — it repeats until every card has been marked Bien.
   var flashDeckSource = "setup";
-  function openFlashDeck(cards, source) {
+  // day: today's practice (startHoyDeck). It keeps its order: reading, then
+  // hearing, then saying.
+  function openFlashDeck(cards, source, day) {
     if (!cards.length) return false;
     closeDeckBuilder(); // a deck closes back to where you were
     flashDeckSource = source || "setup";
-    if (flashAutoPlayOn()) unlockTtsAudio();
-    if (cards.some(function (c) { return c.speak; })) hablarPrepareMic(); // inside the tap, so iOS asks for the mic here
-    flashDeck = flashDeckSource === "partida" || flashDeckSource === "crono" || flashDeckSource === "reto" ? cards : shuffleArray(cards); // the games keep their own order
+    flashNext = flashDeckSource === "practice" ? { cards: cards.slice(), day: day || null } : null;
+    el.packToast.hidden = el.topicToast.hidden = true; // or they'd stay over Otra vez and Bien
+    if (day ? !quietMode : flashAutoPlayOn()) unlockTtsAudio(); // today's practice has cards to hear whatever the switch says
+    // inside the tap, so iOS asks for the mic here (today's practice waits for its first card to say: hoyMicTurn)
+    if (day ? cards[0].speak : cards.some(function (c) { return c.speak; })) hablarPrepareMic();
+    flashDeck = day || flashDeckSource === "partida" || flashDeckSource === "crono" || flashDeckSource === "reto" ? cards : shuffleArray(cards); // the games keep their own order
     flashIndex = 0;
     el.flashOverlay.classList.remove("is-done");
     // only the card itself flips to the opposite theme — the overlay's
@@ -13935,6 +14584,7 @@
     el.flashCard.setAttribute("data-theme", ambientIsDark() ? "light" : "dark");
     el.flashOverlay.hidden = false;
     practiceStartSession();
+    if (day) practiceSession.id = HOY_SESSION + practiceSession.id.slice(HOY_SESSION.length);
     verbGlossPrioritize(flashDeck);
     playDeckStart();
     renderFlashCard();
@@ -13961,12 +14611,15 @@
       var nextPass = flashDeck.filter(function (c) { return c._grade !== "bien" && (practiceDeck || cardStaysForNextPass(c)); });
       var reviewMode = !practiceDeck && flashDeck.some(cardInReviewMode);
       var allBien = flashDeck.every(function (c) { return c._grade === "bien"; });
+      var day = practiceDeck && flashNext && flashNext.day;
+      if (day) nextPass = hoyAgain(nextPass);
       practiceEndPass();
       if (!nextPass.length) { showFlashDone(reviewMode, practiceDeck || allBien ? "flash_done_text_practice" : null); practiceFlush(); return; }
-      flashDeck = shuffleArray(nextPass);
+      flashDeck = day ? nextPass : shuffleArray(nextPass);
       flashIndex = 0;
       practiceFlush();
     }
+    if (flashNext && flashNext.day) hoyMicTurn(leaving);
     renderFlashCard();
     practiceOpenView(flashDeck[flashIndex]);
   }
@@ -13986,6 +14639,7 @@
     practiceCloseView();
     practiceSession = null;
     practiceFlush();
+    el.autoToast.hidden = true;
     el.flashOverlay.hidden = true;
     el.flashOverlay.classList.remove("is-done");
     ptEnd();
@@ -14227,10 +14881,13 @@
     try { localStorage.removeItem(PRACTICE_OPEN_KEY); } catch (e) {}
     if (practiceView && practiceView.paused) { practiceView.paused = false; practiceView.since = Date.now(); }
     practiceFlush();
+    // The app can stay open from one day to the next, and Hoy would still say
+    // «¡Listo por hoy!» in the morning (2026-12-26).
+    if (currentUser && hoyDay && hoyDay !== progToday()) { loadPracticeHistory(false); renderHoySoon(); }
   }
   document.addEventListener("visibilitychange", function () { if (document.hidden) practiceOnHide(); else practiceOnShow(); });
   window.addEventListener("pagehide", practiceOnHide);
-  window.addEventListener("online", practiceFlush);
+  window.addEventListener("online", function () { practiceFlush(); if (practiceHistory.missing) loadPracticeHistory(true); });
 
   // ---- the Otra vez | Bien switch ----
   function setFlashGrade(grade) {
@@ -14252,6 +14909,8 @@
     el.flashGradeBien.setAttribute("aria-pressed", g === "bien" ? "true" : "false");
     el.flashGradeOtra.tabIndex = shown ? 0 : -1;
     el.flashGradeBien.tabIndex = shown ? 0 : -1;
+    // on a card to say, in the place the marks take once it's turned over
+    el.flashNoSpeak.hidden = !(card && card.speak && !shown && flashNext && flashNext.day);
     renderPartidaNote(card);
   }
 
@@ -16700,6 +17359,8 @@
   SCENE_TOPICS.forEach(function (tp) { topicData[tp.id] = { topic: tp.id }; });
   function topicById(id) { return TOPICS.find(function (tp) { return tp.id === id; }) || SCENE_TOPICS.find(function (tp) { return tp.id === id; }) || null; }
   function topicRange(tp, key) { return (tp.ranges || []).find(function (r) { return r.key === key; }) || null; }
+  // a new card of a generated part ("miles:4372")
+  function topicNewKey(tp, part) { var r = topicRange(tp, part); return r && r.gen ? part + ":" + r.gen() : null; }
 
   // "Este café es [más] caro [que] …" → pieces [{text, fill}]
   function topicPieces(es) {
@@ -16760,8 +17421,18 @@
   }
 
   // ---- what's been practised ----
+  // (2026-12-26) Sorted out by Tema once, and again when there's a new row:
+  // Hoy and the list ask for all 58, one after the other.
+  var topicRowsMemo = { key: "", by: {} };
   function topicRows(id) {
-    return practiceAllRows().filter(function (r) { return r.item_kind === "topic" && r.item_key === id; });
+    var rows = practiceHistory.rows, last = practiceQueue[practiceQueue.length - 1];
+    var key = [currentUser && currentUser.id, practiceHistory.userId, practiceHistory.loadedAt, rows ? rows.length : -1, practiceQueue.length, last ? last.id : ""].join("|");
+    if (topicRowsMemo.key !== key) {
+      var by = {};
+      practiceAllRows().forEach(function (r) { if (r.item_kind === "topic") (by[r.item_key] || (by[r.item_key] = [])).push(r); });
+      topicRowsMemo = { key: key, by: by };
+    }
+    return (topicRowsMemo.by[id] || []).slice();
   }
   // How solid one range (generated) is, from its last 30 graded cards.
   function topicStrength(events) {
@@ -16795,12 +17466,13 @@
       out.total = tp.items.length;
       out.firm = mine.filter(function (u) { return u.learned; }).length;
       out.practiced = mine.length;
+      out.ever = mine.filter(function (u) { return u.everLearned; }).length;
       if (tp.parts) {
-        var learnedIds = {};
-        mine.forEach(function (u) { if (u.learned) learnedIds[u.formKey] = true; });
+        var learnedIds = {}, everIds = {};
+        mine.forEach(function (u) { if (u.learned) learnedIds[u.formKey] = true; if (u.everLearned) everIds[u.formKey] = true; });
         out.parts = tp.ranges.map(function (r) {
           var its = tp.items.filter(function (it) { return it.part === r.key; });
-          return { range: r, total: its.length, firm: its.filter(function (it) { return learnedIds[it.id]; }).length };
+          return { range: r, total: its.length, firm: its.filter(function (it) { return learnedIds[it.id]; }).length, ever: its.filter(function (it) { return everIds[it.id]; }).length };
         });
       }
     }
@@ -16837,7 +17509,9 @@
       btn.dataset.topicId = tp.id;
       // No badges (2026-10-06): the level only sets the order, and
       // "generated" vs "sentences" is an implementation detail.
-      btn.appendChild(progEl("span", "inf", topicText(tp.name)));
+      var inf = progEl("span", "inf", topicText(tp.name));
+      if (topicKnown(tp.id)) inf.appendChild(knownMark());
+      btn.appendChild(inf);
       btn.appendChild(progEl("span", "def", topicText(tp.desc)));
       if (ready) btn.appendChild(topicTrack(topicStats(tp)));
       btn.addEventListener("click", function () {
@@ -16931,9 +17605,10 @@
     if (cam) renderTopicCamino(); else fitTopicList();
   }
   function caminoDot(tp, ready) {
+    if (topicKnown(tp.id)) return "camino-dot is-done";
     if (!ready) return "camino-dot";
     var st = topicStats(tp);
-    return "camino-dot" + (st.total && st.firm >= st.total ? " is-done" : st.practiced ? " is-part" : "");
+    return "camino-dot" + (topicOn(tp, st).done ? " is-done" : st.practiced ? " is-part" : ""); // done as Hoy sees it
   }
   function renderTopicCamino() {
     var box = el.topicCamino;
@@ -17233,12 +17908,15 @@
     });
     return out.join(" ").replace(/[\[\]*]/g, "");
   }
+  function renderTopicKnown() { el.tdKnown.hidden = !(selectedTopicId && topicKnown(selectedTopicId)); }
   function selectTopic(id, quiet) {
     var tp = topicById(id);
     if (!tp) return;
     selectedTopicId = id;
     lecLang = currentLang;
     renderTopicTop(tp);
+    renderTopicKnown();
+    el.topicToast.hidden = true; // the page has its own «Deshacer», and Practicar is down there
     el.tdMsg.textContent = "";
     renderTopicRanges();
     renderTopicModeControls();
@@ -17278,7 +17956,9 @@
     el.tdRangesWrap.hidden = !chips;
     el.tdRanges.innerHTML = "";
     var on = chips ? topicSavedRanges(tp) : [];
-    el.tdCount.textContent = t("topic_count", { n: topicDeckSize(tp, on) });
+    // the button says how many: fewer than 10 or 20 if the parts are short
+    var size = topicDeckSize(tp, on);
+    el.tdStart.textContent = size ? t(size === 1 ? "topic_start_one" : "topic_start_n", { n: size }) : t("topic_start");
     if (!chips) return;
     tp.ranges.forEach(function (r) {
       var active = on.indexOf(r.key) !== -1;
@@ -17316,6 +17996,8 @@
     el.tdModeNote.textContent = t(quietMode ? "flash_mode_note_quiet" : (mode === "escuchar" ? "topic_note_listen" : (mode === "hablar" ? (hablarSupported() ? "topic_note_speak" : "speak_unsupported") : "topic_note_read")));
     if (mode === "hablar" && hablarSupported() && micOff()) el.tdModeNote.textContent = micOffText() + " " + t("mic_off_deck");
     el.tdModeNote.classList.toggle("is-warn", quietMode);
+    el.tdOptsMode.textContent = t(mode === "escuchar" ? "flash_mode_listen" : mode === "hablar" ? "flash_mode_speak" : "flash_mode_read");
+    el.tdOpts.setAttribute("aria-label", t("topic_opts_aria", { mode: el.tdOptsMode.textContent }));
   }
 
   // The deck: generated topics mix in what's been giving you trouble (up
@@ -17372,7 +18054,7 @@
     var cards = buildTopicDeck(tp);
     if (!cards.length) { el.tdMsg.textContent = t(tp.parts ? "topic_pick_part" : "topic_pick_one"); return; }
     el.tdMsg.textContent = "";
-    openFlashDeck(cards, "practice");
+    if (openFlashDeck(cards, "practice")) flashNext.topic = tp.id;
   }
 
   // ---- the topic's own faces on the card ----
@@ -17497,6 +18179,17 @@
   el.tdModeListen.addEventListener("click", function () { setFlashMode("escuchar"); });
   el.tdModeSpeak.addEventListener("click", function () { setFlashMode("hablar"); });
   el.tdStart.addEventListener("click", startTopicDeck);
+  // Practicar stays at the bottom of the card while you read the lesson
+  // (2026-12-26). Next to it, how you're going to practice: it takes you down
+  // to the parts, the mode and how many.
+  el.tdOpts.hidden = false; // hidden in index.html, so an older app.js never shows it
+  el.tdOpts.addEventListener("click", function () {
+    var box = el.topicDetail, head = box.querySelector(".dback"), at = box.querySelector(".topic-practice");
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (at) box.scrollTo({ top: at.offsetTop - (head ? head.offsetHeight : 0), behavior: calm ? "auto" : "smooth" });
+  });
+  el.tdKnownUndo.addEventListener("click", function () { setTopicKnown(selectedTopicId, false); });
+  el.topicToastBtn.addEventListener("click", function () { el.topicToast.hidden = true; setTopicKnown(topicToastId, false); });
   Array.prototype.forEach.call(el.tdLimit.querySelectorAll("button"), function (b) {
     b.addEventListener("click", function () { setTopicLimit(b.getAttribute("data-limit")); });
   });
@@ -17659,6 +18352,7 @@
       playGoal = n;
       try { localStorage.setItem(PLAY_GOAL_KEY, String(n)); } catch (e) {}
       renderPlay();
+      renderHoySoon();
       renderSettingsGoal();
     });
   }
@@ -18250,6 +18944,14 @@
   // One unit's card on a rung. A ref is { kind, data, formKey } (topics:
   // { kind: "topic", tp, formKey }).
   function ptCardFor(ref, rung, why) {
+    var card = rungCard(ref, rung);
+    if (card) card._pt = { ref: ref, rung: rung, why: why, unit: practiceCardKey(card) };
+    return card;
+  }
+  // 0: the Spanish, to read. 1: to hear. 2: its meaning, and you say it (also
+  // for «Tu práctica de hoy»). In silent mode there's only reading, and 2
+  // still asks for the Spanish.
+  function rungCard(ref, rung) {
     var base;
     var dir = rung === 2 ? "def2word" : "word2def";
     if (ref.kind === "topic") base = topicCard(ref.tp, ref.formKey);
@@ -18257,9 +18959,10 @@
     else if (ref.kind === "word") base = wordCard(ref.data, dir);
     else base = phraseCard(ref.data, dir);
     if (!base) return null;
-    var card = rung === 2 ? speakCard(base) : (rung === 1 ? listenCard(base) : Object.assign({}, base));
+    var card = quietMode || !rung ? Object.assign({}, base) : (rung === 2 ? speakCard(base) : listenCard(base));
     card.dir = ref.kind === "word" || ref.kind === "phrase" ? dir : null;
-    card._pt = { ref: ref, rung: rung, why: why, unit: practiceCardKey(card) };
+    card._ref = ref;
+    card._rung = rung;
     return card;
   }
 
@@ -19281,8 +19984,7 @@
     return { src: "scene", list: null, done: total - miss, total: total, ratio: total ? (total - miss) / total : 1 };
   }
   function escPrepPractice(sc, prep) {
-    if (prep.src === "list") startPracticeDeck(cardsForListRows(prep.list.data.rawItems));
-    else startPracticeDeck(escPrepDeck(sc));
+    startPracticeDeck(prep.src === "list" ? cardsForListRows(prep.list.data.rawItems) : escPrepDeck(sc), { scene: sc.id });
   }
   function escPrepBar(prep) {
     var bar = progEl("div", "esc-prep-bar");
@@ -20370,7 +21072,7 @@
     p.results.forEach(function (r) { if (!r.ok && r.step.prep) r.step.prep.forEach(function (id) { if (missedPrep.indexOf(id) === -1) missedPrep.push(id); }); });
     var btns = progEl("div", "esc-end-btns");
     var sc = p.sc;
-    if (missedPrep.length) btns.appendChild(progButton(t("esc_review_n", { n: missedPrep.length }), false, function () { escClose(); startPracticeDeck(escPrepDeck(sc, missedPrep)); }));
+    if (missedPrep.length) btns.appendChild(progButton(t("esc_review_n", { n: missedPrep.length }), false, function () { escClose(); startPracticeDeck(escPrepDeck(sc, missedPrep), { scene: sc.id }); }));
     btns.appendChild(progButton(t("esc_again"), true, function () { escStart(sc._base || sc); }));
     box.appendChild(btns);
     var close = progButton(t("close"), false, escClose);
@@ -22587,14 +23289,15 @@
   var PROG_GRID_TENSES = ["presente", "preterito", "imperfecto", "futuro", "condicional", "subjPresente", "subjPasado", "imperativo"];
   var PROG_GRID_PERSONS = ["yo", "vos", "el", "nosotros", "ellos"];
 
-  var practiceHistory = { rows: null, userId: null, loadedAt: 0, loading: null, error: null };
+  // missing: it never got here, so rows is empty and says nothing about you
+  var practiceHistory = { rows: null, userId: null, loadedAt: 0, loading: null, error: null, missing: false };
   var historyOpen = false;
   try { historyOpen = localStorage.getItem(HISTORY_OPEN_KEY) === "1"; } catch (e) {}
 
   // ---- loading ----
   function loadPracticeHistory(force) {
     if (!currentUser) return Promise.resolve([]);
-    var fresh = practiceHistory.rows && practiceHistory.userId === currentUser.id && (Date.now() - practiceHistory.loadedAt < 5 * 60 * 1000);
+    var fresh = practiceHistory.rows && !practiceHistory.missing && practiceHistory.userId === currentUser.id && (Date.now() - practiceHistory.loadedAt < 5 * 60 * 1000);
     if (fresh && !force) return Promise.resolve(practiceAllRows());
     if (practiceHistory.loading) return practiceHistory.loading;
     var uid = currentUser.id;
@@ -22614,6 +23317,7 @@
       practiceHistory.userId = uid;
       practiceHistory.loadedAt = Date.now();
       practiceHistory.error = null;
+      practiceHistory.missing = false;
       practiceHistory.loading = null;
       renderHoySoon();
       if (typeof progressFacetActive === "function" && progressFacetActive()) { renderList(); renderWordList(); renderPhraseList(); }
@@ -22621,9 +23325,10 @@
     }, function (err) {
       console.warn("[progreso] couldn't load the practice log:", err && err.message);
       practiceHistory.error = (err && err.message) || String(err);
-      if (!practiceHistory.rows || practiceHistory.userId !== uid) { practiceHistory.rows = []; practiceHistory.userId = uid; }
+      if (!practiceHistory.rows || practiceHistory.userId !== uid) { practiceHistory.rows = []; practiceHistory.userId = uid; practiceHistory.missing = true; }
       practiceHistory.loadedAt = Date.now();
       practiceHistory.loading = null;
+      if (practiceHistory.missing) renderHoySoon();
       return practiceAllRows();
     });
     return practiceHistory.loading;
@@ -22700,6 +23405,7 @@
         u.box = Math.min(u.box + 1, PROG_INTERVAL_DAYS.length - 1); u.anchor = day;
       }
       var isLearned = u.box >= PROG_LEARNED_BOX;
+      if (isLearned) u.everLearned = true;
       var countMove = r.item_kind !== "topic"; // "Aprendidas" counts your collection only
       if (isLearned && !wasLearned) { if (countMove) learnedMoves.push({ day: day, delta: 1 }); u.learnedSince = day; }
       if (!isLearned && wasLearned) { if (countMove) learnedMoves.push({ day: day, delta: -1 }); u.learnedSince = null; }
@@ -22759,10 +23465,12 @@
     return progModeCards(cards);
   }
 
-  function startPracticeDeck(cards) {
+  // about: what the deck was, for what «¡Listo!» offers next: { scene: id }
+  // (flashNextStep)
+  function startPracticeDeck(cards, about) {
     if (!cards.length) { showBanner(t("msg_nada_para_practicar")); return; }
     if (cards.length > PROG_DECK_MAX) cards = shuffleArray(cards).slice(0, PROG_DECK_MAX);
-    openFlashDeck(cards, "practice");
+    if (openFlashDeck(cards, "practice")) Object.assign(flashNext, about || {});
   }
 
   function unitIsSabido(idx, u) {
@@ -22841,7 +23549,7 @@
       if (tb0) body.appendChild(tb0);
       return;
     }
-    body.appendChild(drawDue(P, unitList));
+    body.appendChild(drawDue(P, unitList, idx));
     body.appendChild(drawWeek(P));
     var pc = drawPlayCard();
     if (pc) body.appendChild(pc);
@@ -22858,28 +23566,31 @@
     if (still) body.appendChild(still);
   }
 
-  function drawDue(P, unitList) {
-    var due = unitList.filter(function (u) { return u.due; });
+  // What's due in your collection, and the way to it: today's practice, the
+  // same one as on Hoy. (Until 2026-12-26 it was another deck, of up to 40.)
+  function drawDue(P, unitList, idx) {
+    var due = unitList.filter(function (u) { return u.due && !unitIsSabido(idx, u); });
+    var plan = hoyPlan(P), more = !plan.cards.length && plan.nDone > 0, deck = more ? hoyPlan(P, true) : plan, n = deck.cards.length;
     var c = progCard(t("prog_due_title"));
     c.classList.add("prog-due");
-    if (!due.length) {
-      c.appendChild(progEl("p", "prog-text", t("prog_due_none")));
-      return c;
+    if (!due.length) c.appendChild(progEl("p", "prog-text", t("prog_due_none")));
+    else {
+      var hero = progEl("div", "prog-hero");
+      hero.appendChild(progEl("span", "n", String(due.length)));
+      hero.appendChild(progEl("span", "u", t(due.length === 1 ? "prog_card_1" : "prog_card_n")));
+      c.appendChild(hero);
+      var parts = [];
+      var missed = due.filter(function (u) { return u.last && u.last.grade === "otra"; }).length;
+      if (missed) parts.push(t("prog_due_missed", { n: missed }));
+      var recent = P.rows.slice(-200).map(function (r) { return (r.ms_front || 0) + (r.ms_back || 0); }).filter(function (ms) { return ms > 0; }).sort(function (a, b) { return a - b; });
+      if (recent.length >= 5 && n) {
+        var med = recent[Math.floor(recent.length / 2)];
+        // the time is for one deck, and with more due than fit in one it says so
+        parts.push(t(due.length > n ? "prog_due_time_part" : "prog_due_time", { k: n, n: Math.max(1, Math.round(med * Math.min(due.length, n) / 60000)) }));
+      }
+      if (parts.length) c.appendChild(progEl("p", "prog-sub", parts.join(" · ")));
     }
-    var hero = progEl("div", "prog-hero");
-    hero.appendChild(progEl("span", "n", String(due.length)));
-    hero.appendChild(progEl("span", "u", t(due.length === 1 ? "prog_card_1" : "prog_card_n")));
-    c.appendChild(hero);
-    var parts = [];
-    var missed = due.filter(function (u) { return u.last && u.last.grade === "otra"; }).length;
-    if (missed) parts.push(t("prog_due_missed", { n: missed }));
-    var recent = P.rows.slice(-200).map(function (r) { return (r.ms_front || 0) + (r.ms_back || 0); }).filter(function (ms) { return ms > 0; }).sort(function (a, b) { return a - b; });
-    if (recent.length >= 5) {
-      var med = recent[Math.floor(recent.length / 2)];
-      parts.push(t("prog_due_time", { n: Math.max(1, Math.round(med * Math.min(due.length, PROG_DECK_MAX) / 60000)) }));
-    }
-    if (parts.length) c.appendChild(progEl("p", "prog-sub", parts.join(" · ")));
-    c.appendChild(progButton(t("prog_due_btn"), true, function () { startPracticeDeck(cardsForUnits(due)); }));
+    if (n && !practiceHistory.missing) c.appendChild(progButton(more ? t(n === 1 ? "flash_more_1" : "flash_more", { n: n }) : t("hoy_day_title"), !more, function () { startHoyDeck(deck); }));
     return c;
   }
 
@@ -23654,8 +24365,11 @@
     flashDeck = [];
     flashIndex = -1;
     el.flashProgress.textContent = "";
-    el.flashDoneText.textContent = t(textKey || (reviewMode ? "flash_done_text_review" : "flash_done_text"));
+    var day = flashDeckSource === "practice" && flashNext && flashNext.day;
+    el.flashDoneTitle.textContent = t(day && !day.more ? "hoy_day_done_title" : "flash_done_title");
+    el.flashDoneText.textContent = day ? hoyDoneText(day) : t(textKey || (reviewMode ? "flash_done_text_review" : "flash_done_text"));
     renderFlashMore();
+    renderFlashNext();
     el.flashOverlay.classList.add("is-done");
   }
 
@@ -24120,6 +24834,8 @@
       if (res.error) throw res.error;
       saveCache("item_progress", res.data || []);
       setItemProgressRows(res.data || []);
+      Object.keys(topicWaiting()).forEach(topicKnownSend);
+      renderHoySoon();
     }).catch(function (err) {
       if (progressMissing(err)) itemProgressOk = false;
       if (cached) setItemProgressRows(cached.rows);
@@ -26848,6 +27564,7 @@
       authLinkNotice(false);
       el.acctMenuUsage.hidden = true;
       el.pauseToast.hidden = true;
+      el.topicToast.hidden = el.autoToast.hidden = true;
       el.usageOverlay.hidden = true;
       usageData = null;
       usageRole = { exempt: false, can_view_usage: false };
@@ -27153,7 +27870,7 @@
     }
   });
   el.welcomeAlt.addEventListener("click", closeWelcome);
-  el.welcomeSkip.addEventListener("click", closeWelcome);
+  el.welcomeSkip.addEventListener("click", welcomeSkipClick);
   el.welcomeOverlay.addEventListener("click", function (evt) { if (evt.target === el.welcomeOverlay) closeWelcome(); });
   // Traductor (2026-12-24). The button is hidden in index.html until here,
   // so an older app.js never shows one that does nothing.
@@ -28439,6 +29156,8 @@
     try { localStorage.setItem(FLASH_AUTOPLAY_LOCAL_KEY, flashAutoPlay ? "1" : "0"); } catch (e) {}
     renderFlashModeControls();
   });
+  el.autoToastBtn.addEventListener("click", autoPlayTurnOff);
+  el.flashNoSpeak.addEventListener("click", hoyNoSpeak);
   // the card back's example plays on a tap, without flipping the card
   el.flashBackExample.addEventListener("click", function (evt) {
     evt.stopPropagation();
