@@ -3682,3 +3682,47 @@ button.tr-plus.is-ok { cursor: pointer; }
 @media (hover: hover) { .welcome-level:hover { border-color: var(--accent); } }
 /* over the cards, a message goes to the top: the bottom has Otra vez and Bien */
 .auto-toast { top: calc(60px + env(safe-area-inset-top, 0px)); bottom: auto; }
+/* «¿Por qué?» (2026-12-26): under a Tema card marked Otra vez, the point of
+   the lesson that explains it. The card and the panel are centered as one,
+   so the card glides up and Otra vez | Bien doesn't move. On a short screen
+   the card gives up height, not the panel. */
+.flash-why { grid-area: 2 / 1 / 3 / 4; justify-self: center; box-sizing: border-box; width: min(92vw, 420px); margin-top: 14px; padding: 12px 16px 13px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-raised); text-align: left; cursor: pointer; touch-action: none; transition: opacity .25s ease-in; -webkit-tap-highlight-color: transparent; }
+.flash-why[hidden] { display: none; }
+.flash-why.is-going { opacity: 0; }
+.flash-overlay.has-why:not(.is-done) .flash-stage { display: grid; grid-template-columns: auto auto auto; grid-template-rows: minmax(150px, min(56vh, 320px)) auto; justify-content: center; align-content: center; align-items: center; gap: 0 22px; }
+.flash-overlay.has-why .flash-card { grid-area: 1 / 2; height: 100%; }
+.flash-overlay.has-why .flash-arrow-prev { grid-area: 1 / 1; }
+.flash-overlay.has-why .flash-arrow-next { grid-area: 1 / 3; }
+.flash-card.is-low .flash-face { padding: 10px 16px; gap: 5px; }
+.flash-card.is-low .flash-answer { font-size: clamp(16px, 4.6vw, 19px); line-height: 1.25; }
+/* clear of the speaker in the corner */
+.flash-card.is-low .flash-answer-grid:not(.is-said) { padding: 0 28px; }
+.flash-card.is-low .flash-answer-grid.is-said .flash-answer, .flash-card.is-low .flash-answer-grid.is-said .flash-heard:not(.is-msg), .flash-card.is-low .flash-answer-grid.is-said .said-pre { font-size: 16px; line-height: 1.2; }
+.why-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.why-k { font: 600 12.5px/1.4 "Public Sans", ui-sans-serif, system-ui, sans-serif; color: var(--accent-deep); }
+.why-lang { position: relative; border: 0; background: none; padding: 0 2px; color: var(--accent-deep); font: 600 12.5px/1.4 "Public Sans", ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
+.why-lang::after { content: ""; position: absolute; inset: -12px -14px -10px -14px; }
+@media (hover: hover) { .why-lang:hover, .why-more:hover { text-decoration: underline; text-underline-offset: 2px; } }
+.why-t { margin: 3px 0 0; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.why-r { margin: 3px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+.why-more { display: block; margin: 7px 0 0; padding: 0; border: 0; background: none; color: var(--accent-deep); font: 600 14px/1.4 "Public Sans", ui-sans-serif, system-ui, sans-serif; text-align: left; cursor: pointer; }
+.why-more[hidden] { display: none; }
+/* the note about cards that play by themselves: on a short screen the card is where it was */
+@media (max-height: 820px) { html:has(.flash-overlay.has-why) .auto-toast { top: calc(8px + env(safe-area-inset-top, 0px)); } }
+/* the whole point, over the deck */
+.why-sheet .deck-head h2 { margin-right: auto; }
+.why-said { margin: 8px 0 0; font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 600; font-size: 19px; line-height: 1.35; color: var(--ink); }
+.why-note { margin: 3px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+.modal-card .why-h { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 700 16.5px/1.4 "Public Sans", ui-sans-serif, system-ui, sans-serif; color: var(--ink); }
+@media (max-width: 640px) {
+  /* no arrows here: one column, as wide as the card is on its own */
+  .flash-overlay.has-why:not(.is-done) .flash-stage { grid-template-columns: minmax(0, 380px); grid-template-rows: minmax(150px, min(48vh, 280px)) auto; }
+  .flash-overlay.has-why .flash-card { grid-area: 1 / 1; width: 100%; }
+  .flash-why { grid-area: 2 / 1; width: 100%; }
+}
+@media (max-width: 600px) { .why-overlay { align-items: flex-end; padding: 0; } }
+/* a phone on its side: the deck scrolls */
+@media (max-height: 460px) {
+  .flash-overlay.has-why { overflow-y: auto; }
+  .flash-overlay.has-why:not(.is-done) .flash-stage { flex: none; grid-template-rows: 150px auto; }
+}

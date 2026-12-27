@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- must match VOSEA_BUILD in app.js (and sw.js CACHE_NAME): see app.js "out of step" -->
-<meta name="vosea-build" content="267">
+<meta name="vosea-build" content="268">
 <title>voseá</title>
 
 <!-- PWA: manifest + icons -->
@@ -1756,6 +1756,15 @@
       </div>
     </div>
     <button type="button" class="flash-arrow flash-arrow-next" id="flash-arrow-next" data-i18n-aria-label="flash_arrow_next_aria" aria-label="Siguiente">&rsaquo;</button>
+    <!-- «¿Por qué?» (2026-12-26): under a Tema card marked Otra vez, the point
+         of the lesson that explains it. Inside the stage, so whatever hides
+         the card hides it too. See app.js's "¿Por qué?" section. -->
+    <div class="flash-why" id="flash-why" hidden>
+      <div class="why-top"><span class="why-k" id="why-kick"></span><button type="button" class="why-lang" id="why-lang"></button></div>
+      <p class="why-t" id="why-title"></p>
+      <p class="why-r" id="why-text"></p>
+      <button type="button" class="why-more" id="why-more"></button>
+    </div>
   </div>
   <!-- Shown instead of the card once a pass ends with nothing left for the
        next one (every card removed by its tab's Sabido chip). See
@@ -1798,6 +1807,7 @@
     <button type="button" class="cr-bien" id="cr-bien" data-i18n="grade_bien">Bien</button>
   </div>
   <p class="form-msg flash-tts-msg" id="flash-tts-msg"></p>
+  <span class="tr-live" id="why-live" aria-live="polite"></span>
   <p class="flash-hint" id="flash-hint-line" data-i18n="flash_hint">Tocá la tarjeta para dar vuelta &middot; deslizá para cambiar</p>
   <!-- Partida: where the grade sends this card (replaces the hint once graded). -->
   <p class="flash-hint pt-note" id="pt-note" hidden></p>
@@ -1805,6 +1815,19 @@
   <div class="flash-controls">
     <button type="button" class="btn-secondary" id="flash-prev-btn" data-i18n="flash_prev">&lsaquo; Anterior</button>
     <button type="button" class="btn-primary" id="flash-next-btn" data-i18n="flash_next">Siguiente &rsaquo;</button>
+  </div>
+</div>
+<!-- «¿Por qué?» in full (2026-12-26): the card you missed and the whole point
+     of the lesson, over the deck. -->
+<div class="modal-overlay why-overlay" id="why-overlay" hidden>
+  <div class="modal-card deck-card why-sheet" id="why-sheet" role="dialog" aria-modal="true" aria-labelledby="why-sheet-title">
+    <span class="deck-grab" aria-hidden="true"></span>
+    <div class="deck-head">
+      <h2 id="why-sheet-title">¿Por qué?</h2>
+      <button type="button" class="dback-lang" id="why-sheet-lang"></button>
+      <button type="button" class="modal-x" id="why-close" data-i18n-aria-label="close" aria-label="Cerrar">×</button>
+    </div>
+    <div id="why-body"></div>
   </div>
 </div>
 <!-- A reward (Jugar, 2026-10-06): what you just won, over whatever is on

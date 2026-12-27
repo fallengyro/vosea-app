@@ -950,6 +950,10 @@
       topic_fam_conectores: "preguntas y conectores", topic_fam_palabras: "formar palabras",
       topic_sentences: "Ver oraciones",
       lec_ojo: "Ojo",
+      why_title: "¿Por qué?",
+      why_ex: "Ver ejemplos ›",
+      why_tb: "Ver la tabla ›",
+      why_wg: "Ver las palabras ›",
       topic_also: "también: {x}",
       topic_note_read: "Ves el frente, lo decís para vos y das vuelta para ver la respuesta.",
       topic_note_listen: "El frente es solo audio: escuchás y das vuelta para verlo escrito.",
@@ -2585,6 +2589,10 @@
       topic_fam_conectores: "questions and connectors", topic_fam_palabras: "building words",
       topic_sentences: "See the sentences",
       lec_ojo: "Watch out",
+      why_title: "Why?",
+      why_ex: "See examples ›",
+      why_tb: "See the table ›",
+      why_wg: "See the words ›",
       topic_also: "also: {x}",
       topic_note_read: "See the front, say it to yourself, then flip for the answer.",
       topic_note_listen: "The front is audio only: listen, then flip to see it written.",
@@ -6809,6 +6817,19 @@
     flashDoneNext: document.getElementById("flash-done-next"),
     flashDoneTitle: document.getElementById("flash-done-title"),
     flashNoSpeak: document.getElementById("flash-no-speak"),
+    flashWhy: document.getElementById("flash-why"),
+    whyKick: document.getElementById("why-kick"),
+    whyLang: document.getElementById("why-lang"),
+    whyTitle: document.getElementById("why-title"),
+    whyText: document.getElementById("why-text"),
+    whyMore: document.getElementById("why-more"),
+    whyLive: document.getElementById("why-live"),
+    whyOverlay: document.getElementById("why-overlay"),
+    whySheet: document.getElementById("why-sheet"),
+    whySheetTitle: document.getElementById("why-sheet-title"),
+    whySheetLang: document.getElementById("why-sheet-lang"),
+    whyClose: document.getElementById("why-close"),
+    whyBody: document.getElementById("why-body"),
     flashCard: document.getElementById("flash-card"),
     flashFrontMain: document.getElementById("flash-front-main"),
     flashFrontSub: document.getElementById("flash-front-sub"),
@@ -7139,7 +7160,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "267";
+  var VOSEA_BUILD = "268";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -14642,6 +14663,8 @@
     el.autoToast.hidden = true;
     el.flashOverlay.hidden = true;
     el.flashOverlay.classList.remove("is-done");
+    closeWhySheet();
+    renderWhy(null);
     ptEnd();
     crCleanup();
     rtCleanup();
@@ -14912,6 +14935,7 @@
     // on a card to say, in the place the marks take once it's turned over
     el.flashNoSpeak.hidden = !(card && card.speak && !shown && flashNext && flashNext.day);
     renderPartidaNote(card);
+    renderWhy(card);
   }
 
   // "5 bien · 1 otra vez" in the top bar, for this deck so far; hidden until
@@ -17820,6 +17844,12 @@
     });
     return dl;
   }
+  function lecPointInto(body, pt, why) {       // why: the reason, in place of the rule («¿Por qué?»)
+    if (why || pt.r) body.appendChild(lecInto(progEl("p", "lec-r"), lecText(why || pt.r)));
+    if (pt.tb) body.appendChild(lecTable(pt.tb));
+    if (pt.wg) body.appendChild(lecWords(pt.wg));
+    if (pt.ex && pt.ex.length) body.appendChild(lecExamples(pt.ex));
+  }
   function renderLesson(L, open) {             // open: which points were, when it changes language
     var ol = progEl("ol", "lec-pts");
     lecInto(el.tdIntro, lecText(L.idea));
@@ -17831,10 +17861,7 @@
       // folded, a point still shows one example
       if (pt.m) { var m = progEl("span", "lec-m"); m.lang = "es"; topicSentenceInto(m, pt.m, "fill"); btn.appendChild(m); }
       h.appendChild(btn); li.appendChild(h);
-      if (pt.r) body.appendChild(lecInto(progEl("p", "lec-r"), lecText(pt.r)));
-      if (pt.tb) body.appendChild(lecTable(pt.tb));
-      if (pt.wg) body.appendChild(lecWords(pt.wg));
-      if (pt.ex && pt.ex.length) body.appendChild(lecExamples(pt.ex));
+      lecPointInto(body, pt);
       li.appendChild(body); ol.appendChild(li);
       function show(on) { li.classList.toggle("is-open", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); body.hidden = !on; }
       btn.addEventListener("click", function () { show(body.hidden); });
@@ -17895,6 +17922,123 @@
     lecLang = lecLang === "es" ? "en" : "es";
     renderTopicTop(tp, open);
     if (box.scrollTop > 0) box.scrollTop += marks()[i].getBoundingClientRect().top - top;
+  }
+  // ---- «¿Por qué?» (2026-12-26) ----
+  // A Tema card marked Otra vez gets, right under it, the point of the lesson
+  // that explains it: its title and the reason, in a line or two. A tap opens
+  // the whole point over the deck, with its table and its examples. It goes
+  // when the mark goes. Not in Contrarreloj or Te reto: there's no time to
+  // read. It all comes from lecciones.js, and nothing about it is saved.
+  var whyCard = null, whyLang = currentLang;
+  // a lesson drawn in a language of its own, without turning the Tema's page
+  function lecIn(lang, draw) {
+    var was = lecLang;
+    lecLang = lang;
+    try { draw(); } finally { lecLang = was; }
+  }
+  // Which point: of the ones that go with the card's part (k), the one whose
+  // pattern (v) fits its value; if none does, the first without a pattern.
+  function whyPoint(card) {
+    var tp = card && card.kind === "topic" ? topicById(card.topicId) : null, L = tp && topicLesson(tp);
+    if (!L) return null;
+    var key = String(card.formKey || ""), cut = key.indexOf(":"), pack = tp.type === "pack";
+    var it = pack && tp.items.find(function (x) { return x.id === key; });
+    var part = pack ? (it && it.part) || "" : key.slice(0, cut), value = pack ? key : key.slice(cut + 1);
+    var mine = L.pts.filter(function (p) { return !part || (p.k || []).indexOf(part) !== -1; });
+    var pt = mine.find(function (p) { return p.v && new RegExp("^(?:" + p.v + ")$", "i").test(value); }) ||
+      mine.find(function (p) { return !p.v; }) || mine[0];
+    return pt && (pt.y || pt.r) ? pt : null;
+  }
+  function whyWord(key) { return (I18N[whyLang] || I18N.es)[key]; }
+  function whyLink(btn) {
+    btn.textContent = whyLang === "es" ? "English" : "Castellano";
+    btn.lang = whyLang === "es" ? "en" : "es";
+  }
+  function drawWhy(pt) {
+    el.flashWhy.lang = whyLang;
+    el.whyKick.textContent = whyWord("why_title");
+    el.whyText.textContent = "";
+    lecIn(whyLang, function () {
+      el.whyTitle.textContent = lecTidy(lecText(pt.t));
+      lecInto(el.whyText, lecText(pt.y || pt.r));
+    });
+    el.whyMore.textContent = whyWord(pt.ex ? "why_ex" : (pt.tb ? "why_tb" : "why_wg"));
+    el.whyMore.hidden = !(pt.ex || pt.tb || pt.wg);
+    whyLink(el.whyLang);
+    // said out loud by a screen reader: the panel itself comes and goes
+    el.whyLive.lang = whyLang;
+    el.whyLive.textContent = el.whyKick.textContent + " " + el.whyTitle.textContent.replace(/([^.?!])$/, "$1.") + " " + el.whyText.textContent;
+  }
+  // On a short screen the card gets lower to make room: a long answer steps down.
+  function whyFit() {
+    el.flashCard.classList.remove("is-low");
+    if (whyCard && flashBackOverflows()) el.flashCard.classList.add("is-low");
+  }
+  function renderWhy(card) {
+    if (!el.flashWhy.isConnected) return; // an index.html from before this
+    var turned = el.flashCard.classList.contains("flipped") || !!(practiceView && practiceView.card === card && practiceView.row.flipped);
+    var pt = card && card._grade === "otra" && turned && !crActive() && !rtActive() ? whyPoint(card) : null;
+    if (pt ? whyCard === card : !whyCard) return; // as it was
+    whyCard = pt ? card : null;
+    if (pt) { whyLang = currentLang; drawWhy(pt); } else el.whyLive.textContent = "";
+    var from = el.flashCard.offsetTop;
+    el.flashWhy.classList.remove("is-going");
+    el.flashWhy.hidden = !pt;
+    el.flashOverlay.classList.toggle("has-why", !!pt);
+    whyFit();
+    // The card glides to its new place and Otra vez | Bien stays where it is.
+    // With another card (no-anim) there's nothing to glide.
+    var stage = el.flashCard.parentNode, by = from - el.flashCard.offsetTop;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm || !stage.animate || !by || el.flashCard.classList.contains("no-anim")) return;
+    stage.animate([{ transform: "translateY(" + by + "px)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.7,.3,1)" });
+    if (pt) el.flashWhy.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+  }
+  // the whole point: the card you missed, then the lesson's own words
+  function drawWhySheet(pt) {
+    // as it is to read: a card to hear has other things on its back
+    var c = topicCardFromUnit(whyCard.topicId, whyCard.formKey) || whyCard;
+    var box = el.whyBody, said = progEl("p", "why-said");
+    box.textContent = "";
+    box.lang = whyLang;
+    said.lang = "es";
+    topicSentenceInto(said, c.sentence || (c.frontRich || c.frontMain) + " \u2192 " + (c.backRich || c.backMain), "fill");
+    box.appendChild(said);
+    if (c.backSub) {
+      var note = progEl("p", "why-note", c.backSub);
+      note.lang = c.sentence ? "es" : currentLang;
+      box.appendChild(note);
+    }
+    lecIn(whyLang, function () {
+      box.appendChild(progEl("h3", "why-h", lecTidy(lecText(pt.t))));
+      lecPointInto(box, pt, pt.y);
+    });
+    el.whySheetTitle.textContent = whyWord("why_title");
+    el.whySheetTitle.lang = whyLang;
+    whyLink(el.whySheetLang);
+  }
+  function openWhySheet() {
+    var pt = whyPoint(whyCard);
+    if (!pt || el.whyMore.hidden) return;
+    drawWhySheet(pt);
+    el.whyOverlay.hidden = false;
+    el.whySheet.scrollTop = 0;
+    try { el.whyClose.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeWhySheet() {
+    if (el.whyOverlay.hidden) return;
+    el.whyOverlay.hidden = true;
+    el.whySheet.style.transform = ""; el.whySheet.style.transition = "";
+    try { el.whyMore.focus({ preventScroll: true }); } catch (e) {}
+  }
+  // English | Castellano turns this one; the next opens in the app's language
+  function flipWhy() {
+    var pt = whyPoint(whyCard);
+    if (!pt) return;
+    whyLang = whyLang === "es" ? "en" : "es";
+    drawWhy(pt);
+    whyFit();
+    if (!el.whyOverlay.hidden) drawWhySheet(pt);
   }
   // what a lesson teaches, for the search: its points, forms and words
   function topicLessonText(tp) {
@@ -18200,7 +18344,8 @@
     el.tdSentencesToggle.classList.toggle("open", open);
     el.tdSentencesToggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
-  window.voseTopics = { topics: TOPICS, numWords: numWords, pesosWords: pesosWords, horaWords: horaWords, fechaWords: fechaWords, card: topicCardFromUnit, deck: function (id) { return buildTopicDeck(topicById(id)); } };
+  window.voseTopics = { topics: TOPICS, numWords: numWords, pesosWords: pesosWords, horaWords: horaWords, fechaWords: fechaWords, card: topicCardFromUnit, deck: function (id) { return buildTopicDeck(topicById(id)); },
+    why: function (id, key) { return whyPoint(topicCardFromUnit(id, key)); } };
 
   // ================= Jugar: racha + álbum (2026-10-06) =================
   // The fourth-from-last tab (… Temas · Tarjetas · Jugar · Progreso ·
@@ -24364,6 +24509,7 @@
   function showFlashDone(reviewMode, textKey) {
     flashDeck = [];
     flashIndex = -1;
+    renderWhy(null);
     el.flashProgress.textContent = "";
     var day = flashDeckSource === "practice" && flashNext && flashNext.day;
     el.flashDoneTitle.textContent = t(day && !day.more ? "hoy_day_done_title" : "flash_done_title");
@@ -24518,6 +24664,7 @@
       el.flashCard.style.transform = "translate(" + flyX + "px, " + flyY + "px) rotate(" + (isNext ? -8 : 8) + "deg)" +
         (flipped ? " rotateY(180deg)" : "");
       setFlashFaceFade("0", "opacity" + easing);
+      el.flashWhy.classList.add("is-going"); // «¿Por qué?» leaves with its card
     } else {
       // Same function list as the drag transform (translate, rotate, then
       // rotateY if flipped) so the spring-back interpolates each piece
@@ -29158,6 +29305,20 @@
   });
   el.autoToastBtn.addEventListener("click", autoPlayTurnOff);
   el.flashNoSpeak.addEventListener("click", hoyNoSpeak);
+  // «¿Por qué?» (2026-12-26): a tap anywhere on it opens the whole point, and
+  // a swipe over it moves the card, as if the finger were on the card
+  el.whyLang.addEventListener("click", function (e) { e.stopPropagation(); flipWhy(); });
+  el.flashWhy.addEventListener("click", openWhySheet);
+  el.flashWhy.addEventListener("touchstart", handleFlashTouchStart, { passive: true });
+  el.flashWhy.addEventListener("touchmove", handleFlashTouchMove, { passive: false });
+  el.flashWhy.addEventListener("touchend", handleFlashTouchEnd);
+  el.flashWhy.addEventListener("touchcancel", handleFlashTouchCancel);
+  el.whySheetLang.addEventListener("click", flipWhy);
+  el.whyClose.addEventListener("click", closeWhySheet);
+  el.whyOverlay.addEventListener("click", function (e) { if (e.target === el.whyOverlay) closeWhySheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeWhySheet(); });
+  sheetSwipe(el.whySheet, closeWhySheet);
+  window.addEventListener("resize", function () { if (whyCard) whyFit(); });
   // the card back's example plays on a tap, without flipping the card
   el.flashBackExample.addEventListener("click", function (evt) {
     evt.stopPropagation();
