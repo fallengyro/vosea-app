@@ -112,8 +112,14 @@
   // ELEVEN_CACHE_VERSION. See "ElevenLabs voices" below.
   var ELEVEN_VOICES = {
     valeria: { label: "Valeria", g: "f", fallback: "elena" },
-    agustin: { label: "Agustín", g: "m", fallback: "tomas" } // 2026-10-17, after Valeria
+    agustin: { label: "Agustín", g: "m", fallback: "tomas" }, // 2026-10-17, after Valeria
+    // These two only read the audios that name them (2026-12-27). They have
+    // nothing else made, so they aren't offered anywhere.
+    mariana: { label: "Mariana", g: "f", fallback: "elena", audios: true },
+    diego: { label: "Diego", g: "m", fallback: "tomas", audios: true }
   };
+  // the premium voices to choose from
+  function elevenOffered() { return Object.keys(ELEVEN_VOICES).filter(function (vk) { return !ELEVEN_VOICES[vk].audios; }); }
   var ELEVEN_VER = "e1";
   var TTS_VOICE_LOCAL_KEY = "vosea-tts-voice";
   var ttsVoiceKey = (function () {
@@ -818,7 +824,7 @@
       aud_title: "Audios",
       aud_row_def: "Mensajes de voz como los que te mandan acá: los escuchás y después los leés.",
       aud_row_stat: "{n} de {total}",
-      aud_desc: "Primero lo escuchás, sin texto, y contestás dos preguntas. Después lo leés línea por línea.",
+      aud_desc: "Primero lo escuchás, sin texto, y contestás unas preguntas. Después lo leés línea por línea.",
       aud_from: "Un audio de {name}",
       aud_hoy_sub: "{n} segundos, {q} preguntas",
       aud_all: "Todos los audios ›",
@@ -843,10 +849,17 @@
       aud_kept: "Sumaste {list}: vuelven en tu próxima práctica.",
       aud_next: "Otro audio",
       flash_next_audio: "Escuchar un audio de {name}",
-      oido_row_def: "Solo escuchar, también con el teléfono bloqueado: las respuestas de las escenas, en inglés y en cuatro voces.",
       el_aud_title: "Audios",
-      el_aud_note: "Los mensajes de voz de Jugar, con Valeria o Agustín según quién habla. Hasta que estén, suenan con Elena y Tomás.",
-      el_aud_go: "Generar Audios (≈ {k} créditos)",
+      el_aud_note: "Los mensajes de voz de Jugar, cada uno en la voz que mejor le queda a quien habla, con risas, susurros y pausas. Generá uno y escuchalo antes de seguir con el resto. Hasta que esté, suena con Elena o Tomás.",
+      el_aud_go: "Generar todos los Audios (≈ {k} créditos)",
+      el_aud_one: "Generar",
+      el_aud_one_aria: "Generar {name}",
+      el_aud_hear_aria: "Escuchar {name}",
+      aud_takes: "Tomas de esta línea",
+      aud_take: "Toma {n}",
+      aud_take_new: "Otra toma (≈ {k} créditos)",
+      aud_take_busy: "Generando…",
+      aud_take_bad: "No se pudo generar: {msg}",
       esc_title: "Escenas",
       esc_row_def: "Conversaciones cortas de todos los días, hablando.",
       esc_row_stat: "{n} de {total} · ★ {stars}",
@@ -1341,6 +1354,8 @@
       oido_prep: "Preparando… {done} de {total} audios",
       oido_prep_short: "Preparando…",
       oido_loading: "Cargando el próximo audio…",
+      set_oido_btn: "Escuchar las escenas…",
+      set_oido_note: "Solo escuchar: el inglés y la respuesta en cuatro voces, con el teléfono bloqueado. En prueba.",
       set_oido_keep_label: "Al oído: guardar los audios en este teléfono",
       set_oido_keep_note: "Así repetir una escena no descarga nada. Ocupan lugar en el teléfono; podés borrarlos cuando quieras.",
       set_oido_keep_off: "No",
@@ -1376,6 +1391,7 @@
       el_unit_cost: "{n} audios · {c} caracteres",
       el_unit_credits: "≈ {k} créditos",
       el_old_fn: "La función tts desplegada es la anterior: volvé a desplegar supabase/functions/tts.",
+      el_no_voice: "{voice} no está en tu cuenta de ElevenLabs. Buscala en Voice Library, tocá + para agregarla y probá de nuevo.",
       el_rate: "Por la API, cada carácter cuesta {r} créditos (medido en este dispositivo).",
       el_rate_unknown: "Hasta medirlo (se mide al generar), se cuenta 1 crédito por carácter.",
       el_have: "{voice}: {have} de {total} audios guardados.",
@@ -2487,7 +2503,7 @@
       aud_title: "Audios",
       aud_row_def: "Voice messages like the ones people send here: you hear them, then you read them.",
       aud_row_stat: "{n} of {total}",
-      aud_desc: "First you hear it, with no text, and answer two questions. Then you read it line by line.",
+      aud_desc: "First you hear it, with no text, and answer a few questions. Then you read it line by line.",
       aud_from: "A voice message from {name}",
       aud_hoy_sub: "{n} seconds, {q} questions",
       aud_all: "All voice messages ›",
@@ -2512,10 +2528,17 @@
       aud_kept: "You added {list}: they come back in your next practice.",
       aud_next: "Another one",
       flash_next_audio: "Hear a voice message from {name}",
-      oido_row_def: "Listening only, even with your phone locked: the scenes' answers, in English and in four voices.",
       el_aud_title: "Audios",
-      el_aud_note: "The voice messages in Jugar, in Valeria or Agustín, whoever is talking. Until they're made, Elena and Tomás play.",
-      el_aud_go: "Generate Audios (≈ {k} credits)",
+      el_aud_note: "The voice messages in Jugar, each in the voice that suits whoever is talking, with laughs, whispers and pauses. Generate one and listen to it before you go on with the rest. Until it's made, Elena or Tomás plays.",
+      el_aud_go: "Generate all the Audios (≈ {k} credits)",
+      el_aud_one: "Generate",
+      el_aud_one_aria: "Generate {name}",
+      el_aud_hear_aria: "Listen to {name}",
+      aud_takes: "Takes of this line",
+      aud_take: "Take {n}",
+      aud_take_new: "Another take (≈ {k} credits)",
+      aud_take_busy: "Generating…",
+      aud_take_bad: "Couldn't generate it: {msg}",
       esc_title: "Escenas",
       esc_row_def: "Short everyday conversations, spoken.",
       esc_row_stat: "{n} of {total} · ★ {stars}",
@@ -3010,6 +3033,8 @@
       oido_prep: "Getting ready… {done} of {total} clips",
       oido_prep_short: "Getting ready…",
       oido_loading: "Loading the next clip…",
+      set_oido_btn: "Listen to the scenes…",
+      set_oido_note: "Listening only: the English and the answer in four voices, with the phone locked. Being tried out.",
       set_oido_keep_label: "Al oído: keep the clips on this phone",
       set_oido_keep_note: "Then replaying a scene downloads nothing. They take up space on the phone; you can delete them anytime.",
       set_oido_keep_off: "No",
@@ -3045,6 +3070,7 @@
       el_unit_cost: "{n} clips · {c} characters",
       el_unit_credits: "≈ {k} credits",
       el_old_fn: "The deployed tts function is the previous one: redeploy supabase/functions/tts.",
+      el_no_voice: "{voice} isn't in your ElevenLabs account. Find the voice in Voice Library, tap + to add it and try again.",
       el_rate: "Through the API, each character costs {r} credits (measured on this device).",
       el_rate_unknown: "Until it's measured (it is while generating), 1 credit per character is assumed.",
       el_have: "{voice}: {have} of {total} clips saved.",
@@ -3919,7 +3945,7 @@
     refreshBackupStatus();
     refreshPushSettings();
     var on = !!(currentUser && oidoAllItems().length);
-    ["settings-oido-field", "settings-oido-note"].forEach(function (id) { var x = document.getElementById(id); if (x) x.hidden = true; }); // in an index.html from before 2026-12-26
+    ["settings-oido-field", "settings-oido-note"].forEach(function (id) { var x = document.getElementById(id); if (x) x.hidden = !on; });
     ["settings-oido-keep-field", "settings-oido-keep-note"].forEach(function (id) { var x = document.getElementById(id); if (x) x.hidden = !on || !("caches" in window); });
     if (on) oidoKeepRender();
     el.settingsOverlay.hidden = false;
@@ -4591,7 +4617,7 @@
     AUDIOS.forEach(function (a) {
       audScene(a).steps.forEach(function (st) {
         var v = TTS_VOICES[a.voice], text = st.es[0];
-        if (!seen[v + "\u0000" + text]) { seen[v + "\u0000" + text] = true; out.push({ text: text, voice: v }); }
+        if (st.r === "x" && !seen[v + "\u0000" + text]) { seen[v + "\u0000" + text] = true; out.push({ text: text, voice: v }); }
       });
     });
     return out;
@@ -4985,6 +5011,12 @@
   var EL_RATE_KEY = "vosea-el-rate";
   function elRate() { try { var r = Number(localStorage.getItem(EL_RATE_KEY)); return r >= 0.05 && r <= 3 ? r : 0; } catch (e) { return 0; } }
   function elSetRate(r) { try { localStorage.setItem(EL_RATE_KEY, String(Math.round(r * 1000) / 1000)); } catch (e) {} }
+  // why a premium voice couldn't say it: in plain words when there's something to do
+  function elWhy(e, vk) {
+    var m = (e && e.message) || "";
+    if (e && (e.code === "unknown_action" || e.code === "unknown_voice")) return t("el_old_fn");
+    return /voice[_ ]not[_ ]found/i.test(m) ? t("el_no_voice", { voice: ELEVEN_VOICES[vk] ? ELEVEN_VOICES[vk].label : vk }) : m;
+  }
   function elCredits(chars) { return Math.ceil(chars * (elRate() || 1)); }
   function elCall(body) {
     return supabaseClient.functions.invoke("tts", { body: body }).then(function (res) {
@@ -5038,7 +5070,7 @@
       sec.appendChild(uNode("p", "usage-note el-rate", rate ? t("el_rate", { r: progNum(rate, 2) }) : t("el_rate_unknown")));
     }
     if (!elevenVoicesSql) sec.appendChild(uNode("p", "usage-problem", t("el_sql")));
-    var vks = Object.keys(ELEVEN_VOICES), run = elState.run, busy = !!(run && run.running);
+    var vks = elevenOffered(), run = elState.run, busy = !!(run && run.running);
     if (vks.length > 1) {
       var vt = uNode("div", "lang-toggle el-voices");
       vks.forEach(function (vk) {
@@ -5114,13 +5146,29 @@
       });
       var oa = uNode("div", "form-actions"); oa.appendChild(ogo); sec.appendChild(oa);
     }
-    // the audios (2026-12-26), each in the voice that goes with who sends it
+    // the audios (2026-12-26), each in its own voice
     var au = audUnits(), aTodo = au.filter(function (u) { return elevenUnitsReady[u.vk + "|" + u.sc.id + "|" + u.role] !== u.sig; }), aChars = 0, al = uNode("ul", "el-units el-audios");
     au.forEach(function (u) {
       var ready = aTodo.indexOf(u) === -1, li = uNode("li", "el-unit" + (ready ? " is-ready" : "") + (run && run.cur === u.sc.id + "|" + u.role ? " is-now" : ""));
       li.setAttribute("data-unit", u.vk + "|" + u.sc.id);
-      li.appendChild(uNode("span", "el-unit-n", u.name + " · " + ELEVEN_VOICES[u.vk].label));
-      li.appendChild(uNode("span", "count", ready ? "✓ " + t("el_ready") : t("el_unit_cost", { n: progNum(u.texts.length), c: progNum(u.chars) })));
+      var who = uNode("span", "el-unit-n", u.name);
+      who.appendChild(uNode("span", "count", ELEVEN_VOICES[u.vk].label + " · " + (ready ? "✓ " + t("el_ready") : t("el_unit_credits", { k: progNum(elCredits(u.chars)) }))));
+      li.appendChild(who);
+      if (!ready) {
+        var one = uNode("button", "btn-secondary el-one", t("el_aud_one"));
+        one.type = "button";
+        one.setAttribute("aria-label", t("el_aud_one_aria", { name: u.name }));
+        one.disabled = busy || !st.limit || !!st.error || !elevenVoicesSql;
+        one.addEventListener("click", function () { elevenRun([u], { at: "aud" }); });
+        li.appendChild(one);
+      } else {
+        var hear = uNode("button", "btn-secondary el-one", t("play_listen"));
+        hear.type = "button";
+        hear.setAttribute("aria-label", t("el_aud_hear_aria", { name: u.name }));
+        hear.addEventListener("click", function () { audOpen(AUDIOS.filter(function (a) { return a.id === u.aud; })[0], hear); });
+        li.appendChild(hear);
+      }
+      li.title = t("el_unit_cost", { n: progNum(u.texts.length), c: progNum(u.chars) });
       al.appendChild(li);
       if (!ready) aChars += u.chars;
     });
@@ -5128,6 +5176,7 @@
       sec.appendChild(uNode("h5", "el-sub", t("el_aud_title")));
       sec.appendChild(uNode("p", "usage-note", t("el_aud_note")));
       sec.appendChild(al);
+      elRunNews(sec, run, "aud"); // how it's going, next to what's being made
     }
     if (aTodo.length) {
       var ago = uNode("button", "btn-secondary", t("el_aud_go", { k: progNum(elCredits(aChars)) }));
@@ -5135,7 +5184,7 @@
       ago.disabled = busy || !st.limit || !!st.error || !elevenVoicesSql;
       ago.addEventListener("click", function () {
         if (!window.confirm(t("el_oido_confirm", { what: aTodo.map(function (u) { return u.name; }).join("; "), k: progNum(elCredits(aChars)) }))) return;
-        elevenRun(audUnits());
+        elevenRun(audUnits(), { at: "aud" });
       });
       var aa = uNode("div", "form-actions"); aa.appendChild(ago); sec.appendChild(aa);
     }
@@ -5178,8 +5227,12 @@
     go.addEventListener("click", function () { if (busy) { elState.run.stop = true; go.disabled = true; } else elevenRun(); });
     actions.appendChild(go);
     sec.appendChild(actions);
-    if (run && run.msg) sec.appendChild(uNode("p", run.bad ? "usage-problem" : "warm-progress", run.msg));
-    if (run && run.low && !run.running) sec.appendChild(elOverBox(run.low));
+    elRunNews(sec, run, "");
+  }
+  function elRunNews(sec, run, at) {
+    if (!run || run.at !== at) return;
+    if (run.msg) sec.appendChild(uNode("p", run.bad ? "usage-problem" : "warm-progress", run.msg));
+    if (run.low && !run.running) sec.appendChild(elOverBox(run.low));
   }
   // «Frases» (2026-12-12): made / total per voice, one button for both
   function renderElevenFrases(sec, st, busy) { renderElevenStored(sec, st, busy, "frases"); }
@@ -5298,18 +5351,18 @@
     var acts = uNode("div", "form-actions");
     var go = uNode("button", "btn-secondary el-over-go", t(short ? "el_over_go_short" : "el_over_go"));
     go.type = "button"; go.id = "el-over-go";
-    go.addEventListener("click", function () { elevenRun(low.rest, { reserve: true, forceFirst: short }); });
+    go.addEventListener("click", function () { elevenRun(low.rest, { reserve: true, forceFirst: short, at: low.at }); });
     acts.appendChild(go);
     box.appendChild(acts);
     return box;
   }
   // queue: the units to make (default: the chosen voice's scene roles);
   // opts.reserve: may use the last 10 % (the narrated welcome, asked for
-  // explicitly, like a retake)
+  // explicitly, like a retake); opts.at: where the page says how it's going
   function elevenRun(queueIn, opts) {
     if (elState.run && elState.run.running) return;
     opts = opts || {};
-    var run = elState.run = { running: true, stop: false, msg: "", bad: false, cur: "", finished: 0, sent: 0, baseUsed: null, low: null, unitN: 0 };
+    var run = elState.run = { running: true, stop: false, msg: "", bad: false, cur: "", finished: 0, sent: 0, baseUsed: null, low: null, unitN: 0, at: opts.at || "" };
     var queue = (queueIn || elevenSceneUnits(elState.vk)).filter(function (u) { return elevenUnitsReady[u.vk + "|" + u.sc.id + "|" + u.role] !== u.sig; });
     function say(key, vars, bad) { run.msg = t(key, vars); run.bad = !!bad; renderEleven(); }
     function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
@@ -5325,7 +5378,9 @@
     function makeOne(it, tries) {
       var body = { text: it.text, voice: it.voice, tag: it.tag, take: it.take, gen: true };
       if (it.lang) body.lang = it.lang;
+      if (it.after) body.ctx = it.after();
       return elCall(body).then(function (d) {
+        it.rid = d.rid;
         if (d.stored === false) throw new Error("not_stored: " + (d.store_error || ""));
         return d.chars || elevenSpoken(it.text, it.tag).length;
       }, function (e) {
@@ -5338,7 +5393,10 @@
       run.cur = u.tema ? "tema|" + u.tema : u.sc.id + "|" + u.role;
       say("el_checking", { unit: name });
       var vk = u.vk;
-      var items = u.texts.map(function (tx) { var it = { text: tx, tag: u.tag, take: elevenTakeOf(vk, u.tag, tx), voice: "eleven:" + vk }; if (u.lang === "en") it.lang = "en"; return it; });
+      var items = (u.order || u.texts).map(function (tx) { var it = { text: tx, tag: u.tag, take: elevenTakeOf(vk, u.tag, tx), voice: "eleven:" + vk }; if (u.lang === "en") it.lang = "en"; return it; });
+      // An audio (2026-12-27): its lines one after another, each knowing the
+      // ones before it, so the voice and its mood carry on; then its answers.
+      if (u.order) items.forEach(function (it, j) { it.after = function () { return audContext(items, j, u.lines); }; it.first = j < u.lines; });
       return have(items).then(function (h) {
         var missing = items.filter(function (it, i) { return !h[i]; });
         var need = 0;
@@ -5363,21 +5421,22 @@
             var real = Math.max(0, (Number(stt.limit) || 0) - (Number(stt.used) || 0)), restChars = 0;
             queue.slice(i).forEach(function (q) { restChars += q.chars; });
             run.stop = true; run.end = "low"; run.msg = ""; run.bad = false;
-            run.low = { unit: name, need: need, all: need + elCredits(restChars), units: queue.length - i + 1, real: real, cap: !opts.reserve, date: elDate(stt && stt.reset_unix), rest: queue.slice(i - 1) };
+            run.low = { unit: name, need: need, all: need + elCredits(restChars), units: queue.length - i + 1, real: real, cap: !opts.reserve, at: run.at, date: elDate(stt && stt.reset_unix), rest: queue.slice(i - 1) };
             renderEleven();
             return false;
           }
-          var done = items.length - missing.length, spent = 0, k = 0, failed = null;
-          function worker() {
-            if (failed || run.stop || k >= missing.length) return Promise.resolve();
-            var it = missing[k++];
+          var done = items.length - missing.length, spent = 0, failed = null;
+          var inOrder = missing.filter(function (it) { return it.first; }), rest = missing.filter(function (it) { return !it.first; });
+          function worker(list) {
+            if (failed || run.stop || !list.length) return Promise.resolve();
+            var it = list.shift();
             return makeOne(it, 0).then(function (c) {
               spent += c; done++; run.sent += c;
               say("el_progress", { unit: name, done: progNum(done), total: progNum(items.length), spent: progNum(spent) });
-              return worker();
+              return worker(list);
             }, function (e) { failed = e; });
           }
-          return Promise.all([worker(), worker(), worker()]).then(function () {
+          return worker(inOrder).then(function () { return Promise.all([worker(rest), worker(rest), worker(rest)]); }).then(function () {
             if (failed) throw failed;
             if (run.stop) return false;
             var doneBody = { action: "eleven_unit_done", voice: vk, scene: u.sc.id, role: u.role, sig: u.sig, tag: u.tag, clips: items.length, chars: u.chars };
@@ -5392,7 +5451,7 @@
         });
       }).catch(function (e) {
         run.stop = true; run.end = "fail";
-        say(e && e.code === "voices_sql_missing" ? "el_sql" : e && e.code === "voices_sql_tag" ? "el_sql_tag" : "el_fail", { unit: name, msg: (e && e.message) || "" }, true);
+        say(e && e.code === "voices_sql_missing" ? "el_sql" : e && e.code === "voices_sql_tag" ? "el_sql_tag" : "el_fail", { unit: name, msg: elWhy(e, u.vk) }, true);
         return false;
       });
     }
@@ -7250,7 +7309,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "269";
+  var VOSEA_BUILD = "271";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -10888,6 +10947,12 @@
       caches.delete(OIDO_CACHE).then(oidoKeepRender, oidoKeepRender);
     });
   })();
+  // Configuración → Práctica → «Escuchar las escenas…» (the settings
+  // window closes first)
+  (function () {
+    var b = document.getElementById("settings-oido");
+    if (b) b.addEventListener("click", function () { closeSettings(); openOido(); });
+  })();
   window.voseaOido = { open: function () { openOido(); }, state: function () { return { view: oido.view, state: oido.state, idx: oido.idx, seq: oido.seq.length, items: oido.items.map(function (x) { return { key: x.key, es: x.es, en: x.en, voices: x.voices }; }), soft: !!oido.soft, missing: oido.missing, heard: oido.heard, rate: oido.audio ? oido.audio.playbackRate : 0, pitch: oido.audio ? oido.audio.preservesPitch !== false : null }; }, skip: oidoSkip, toggle: oidoToggle, seq: function () { return oido.seq; } }; // tests
 
   // The welcome speaks by itself (2026-10-18). The button mutes; muted is
@@ -12853,7 +12918,7 @@
     var idx = {};
     ["valeria", "agustin"].forEach(function (vk) {
       if (!ELEVEN_VOICES[vk]) return;
-      try { elevenUnits(vk).forEach(function (u) { premiumAdd(idx, u); }); } catch (e) {}
+      try { elevenUnits(vk).forEach(function (u) { if (!u.sc.audio) premiumAdd(idx, u); }); } catch (e) {} // an audio's lines are whispered, hoarse…
     });
     try { oidoUnits().forEach(function (u) { if (u.lang !== "en" && u.role !== "en") premiumAdd(idx, u); }); } catch (e) {}
     premiumBase = idx; premiumBaseFor = sig;
@@ -13096,7 +13161,7 @@
         // an ElevenLabs line that hasn't been made: the same-gender Azure
         // voice says it (nothing is remembered for the ElevenLabs key)
         if (eleven && res.error && res.error.context && res.error.context.status === 404) {
-          return ttsResolveUrl(text, force, ELEVEN_VOICES[vk].fallback).then(function (r) { return { url: r.url, how: r.how + " (ElevenLabs line not made yet)", fallback: true }; });
+          return ttsResolveUrl((opts && opts.plain) || text, force, ELEVEN_VOICES[vk].fallback).then(function (r) { return { url: r.url, how: r.how + " (ElevenLabs line not made yet)", fallback: true }; });
         }
         if (res.error && res.error.context && res.error.context.status === 429) {
           return limitCodeOf(res.error).then(function (code) {
@@ -13139,7 +13204,7 @@
   // downloaded, or the plain public URL as a fallback (the <audio> element
   // then streams it itself).
   function ttsLoadAudio(text, vk, opts) {
-    if (vk && ELEVEN_VOICES[vk]) opts = { tag: (opts && opts.tag) || "", take: elevenTakeOf(vk, (opts && opts.tag) || "", text), lang: opts && opts.lang === "en" ? "en" : "es" };
+    if (vk && ELEVEN_VOICES[vk]) opts = { tag: (opts && opts.tag) || "", take: elevenTakeOf(vk, (opts && opts.tag) || "", text), lang: opts && opts.lang === "en" ? "en" : "es", plain: opts && opts.plain }; // plain: the words without their effects
     else opts = null;
     var key = ttsKey(text, vk, opts);
     if (ttsBlobUrls[key]) return Promise.resolve({ src: ttsBlobUrls[key], how: "already downloaded" });
@@ -19677,9 +19742,8 @@
     // Escenas first: the "use it" part of the loop (flow plan, 2026-10-11)
     if (ESCENAS.length) row(t("esc_title"), escRowStat(), t("esc_row_def"), function () { openEscenas(true); }).id = "play-escenas-row";
     if (escCharlas().length) row(t("ch_title"), chRowStat(), t("ch_row_def"), function () { openCharlas(true); }).id = "play-charlas-row";
-    // to listen (2026-12-26): Al oído was in Configuración until now
+    // to listen (2026-12-26). Al oído isn't here: it's in Configuración until it's finished
     if (AUDIOS.length) row(t("aud_title"), audRowStat(), t("aud_row_def"), function () { openAudios(true); }).id = "play-audios-row";
-    if (oidoAllItems().length) row(t("set_oido_label"), "", t("oido_row_def"), openOido).id = "play-oido-row";
     var stat = b.n ? t(b.best ? "pt_row_stat" : "pt_row_stat_cards", { cards: b.cards, best: b.best }) : "";
     var p = row(t("pt_name"), stat, t(quietMode ? "pt_row_def_quiet" : "pt_row_def"), ptStart);
     p.id = "play-partida";
@@ -19927,7 +19991,7 @@
     sc.roles.forEach(function (r) {
       if (out[r.key]) return;
       var g = ESC_VOICE_G[r.voice] || "f";
-      var prem = Object.keys(ELEVEN_VOICES).filter(function (vk) { return !used[vk] && escElevenReady(sc, r.key, vk); });
+      var prem = elevenOffered().filter(function (vk) { return !used[vk] && escElevenReady(sc, r.key, vk); });
       prem.sort(function (a, b) { return (ELEVEN_VOICES[a].g === g ? 0 : 1) - (ELEVEN_VOICES[b].g === g ? 0 : 1); });
       out[r.key] = prem[0] || r.voice || ttsVoiceKey;
       used[out[r.key]] = true;
@@ -20054,7 +20118,7 @@
   // every unit of one voice, in Camino order
   function elevenUnits(vk) {
     var out = [], later = [];
-    escPathOrder().forEach(function (sc) {
+    if (!ELEVEN_VOICES[vk].audios) escPathOrder().forEach(function (sc) {
       if (sc.premium && sc.premium.indexOf(vk) === -1) return; // only the voices it asks for
       sc.roles.forEach(function (r) { (sc.oculta ? later : out).push(elevenUnit(sc, r.key, vk)); });
     });
@@ -20368,7 +20432,7 @@
       li.appendChild(b);
       list.appendChild(li);
     }
-    var prem = Object.keys(ELEVEN_VOICES);
+    var prem = elevenOffered();
     if (prem.length) {
       group(t("esc_voice_premium"), "is-premium");
       prem.forEach(function (vk) { row(vk, escElevenReady(base, pk.role, vk)); });
@@ -20640,7 +20704,7 @@
   function escSay(text, vk, bubble, roleKey) {
     escStopAudio();
     escAudioWake();
-    return ttsLoadAudio(text, vk, escTtsOpts(escPlay, roleKey, vk, text)).then(function (r) {
+    return (escPlay && escPlay.aud ? audSaid(escPlay, text) : ttsLoadAudio(text, vk, escTtsOpts(escPlay, roleKey, vk, text))).then(function (r) {
       escAudioWake();
       return new Promise(function (resolve) {
         if (!escAudio) escAudio = new Audio();
@@ -21872,9 +21936,9 @@
   }
 
   // ================= Audios (2026-12-26) =================
-  // Voice messages like the ones people send here (audios.js): 20 to 45
+  // Voice messages like the ones people send here (audios.js): 30 to 50
   // seconds, the longest thing in the app to listen to. You hear one without
-  // its text, answer two questions, read it line by line, and answer it out
+  // its text, answer a few questions, read it line by line, and answer it out
   // loud if you want.
   //
   // It plays on the scenes' screen, with their bubbles, voices and
@@ -21882,6 +21946,12 @@
   // never listed among the scenes. What you hear is one sound, made of the
   // clips of its lines with a pause between them: so it has a waveform, you
   // can go back to any part of it, and each line knows where it starts.
+  // Behind it, very low, is the place it's sent from, if it has one.
+  //
+  // Two readings (2026-12-27): "x", the words as they're written, and "v",
+  // the same words for the premium voice, with their effects ([laughs],
+  // [whispers]…) and the message's mood. Only "v" is made now: the first two
+  // had been made without effects, and that one plays until "v" is there.
   //
   // The first answer to each question is logged like a card (item_kind
   // "topic", item_key "audio-<id>", form_key "q0", "q1"…) and the reply too
@@ -21896,22 +21966,48 @@
   function audScene(a) {
     if (!audScenes[a.id]) {
       var V = window.VOSEA_AUDIOS, said = a.lines.concat(a.say ? a.say.to.concat(V.otra, V.fin) : []), name = { es: a.who, en: a.who };
-      audScenes[a.id] = { id: "audio-" + a.id, audio: true, name: name, roles: [{ key: "x", voice: a.voice, tag: a.tag, name: name, sub: a.sub }],
-        steps: said.map(function (l) { return { r: "x", es: [l.es] }; }) };
+      audScenes[a.id] = { id: "audio-" + a.id, audio: true, name: name,
+        roles: [{ key: "x", voice: a.voice, tag: a.tag, name: name, sub: a.sub }, { key: "v", voice: a.voice, tag: a.mood, name: name, sub: a.sub }],
+        steps: said.map(function (l) { return { r: "x", es: [l.es] }; }).concat(said.map(function (l) { return { r: "v", es: [audText(l, "v")] }; })) };
     }
     return audScenes[a.id];
   }
-  // each message in the premium voice that goes with who sends it
+  function audText(l, read) { return read === "v" ? l.v || l.es : l.es; }
+  // the premium voice that goes by gender: they all had that one until 2026-12-27
+  function audByG(a) { return PREMIUM_ES_VOICES.filter(function (k) { return ELEVEN_VOICES[k] && ELEVEN_VOICES[k].g === ESC_VOICE_G[a.voice]; })[0]; }
+  // and the one that reads it: the one it names
+  function audPremium(a) { return ELEVEN_VOICES[a.premium] ? a.premium : audByG(a); }
+  // each message to make: order has its texts as they're said, first the
+  // message (lines: how many are), then what they can answer
   function audUnits() {
     return AUDIOS.map(function (a) {
-      var vk = PREMIUM_ES_VOICES.filter(function (k) { return ELEVEN_VOICES[k] && ELEVEN_VOICES[k].g === ESC_VOICE_G[a.voice]; })[0];
-      return vk ? Object.assign(elevenUnit(audScene(a), "x", vk), { aud: a.id, name: a.who + ", " + topicText(a.sub) }) : null;
+      var vk = audPremium(a), sc = audScene(a), order = [];
+      if (!vk) return null;
+      sc.steps.forEach(function (st) { if (st.r === "v" && order.indexOf(st.es[0]) === -1) order.push(st.es[0]); });
+      return Object.assign(elevenUnit(sc, "v", vk), { aud: a.id, name: a.who + ", " + topicText(a.sub), order: order, lines: a.lines.length });
     }).filter(Boolean);
   }
-  // the premium one once all its lines are made; Elena or Tomás until then
+  // What comes around a line, for the premium voice to follow on from: the
+  // three before it, by their request if they've just been made, or their
+  // text. An answer comes after the end of the message.
+  function audContext(items, j, lines) {
+    var to = Math.min(j, lines), ids = [], from = Math.max(0, to - 3);
+    for (var i = to - 1; i >= from && items[i].rid; i--) ids.unshift(items[i].rid);
+    return { ids: ids, before: items.slice(from, to).map(function (x) { return x.text; }).join(" "), after: j < lines - 1 ? items[j + 1].text : "" };
+  }
+  // { vk, read }: its premium voice once all its lines are made. Until then,
+  // the one it was made in before, if it was; or Elena or Tomás
   function audVoice(a) {
-    var u = audUnits().filter(function (x) { return x.aud === a.id; })[0];
-    return u && escElevenReady(u.sc, "x", u.vk) ? u.vk : a.voice;
+    var sc = audScene(a), g = audByG(a);
+    return [{ vk: audPremium(a), read: "v" }, { vk: g, read: "v" }, { vk: g, read: "x" }].filter(function (o) { return escElevenReady(sc, o.read, o.vk); })[0] || { vk: a.voice, read: "x" };
+  }
+  function audClip(a, l, how) {
+    return ttsLoadAudio(audText(l, how.read), how.vk, ELEVEN_VOICES[how.vk] ? { tag: escRoleTag(audScene(a), how.read), plain: l.es } : null);
+  }
+  // one of the things they say, by its text: all a bubble knows
+  function audSaid(p, es) {
+    var V = window.VOSEA_AUDIOS, l = p.aud.lines.concat(p.aud.say ? p.aud.say.to : [], V.otra, V.fin).filter(function (x) { return x.es === es; })[0];
+    return audClip(p.aud, l || { es: es }, p.how);
   }
 
   // ---- which ones you've heard ----
@@ -21943,7 +22039,7 @@
   function audClock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
   // how long it is: known once it's been put together, about right until then
   function audSecs(a) {
-    var tk = audTracks[a.id + "|" + audVoice(a)];
+    var tk = audTracks[audKey(a, audVoice(a))];
     return Math.round(tk ? tk.dur : a.lines.reduce(function (n, l, i) { return n + l.es.length / 14.5 + (i ? AUD_PAUSE : 0) + (l.gap || 0); }, 0));
   }
   function audSub(a) { var s = topicText(a.sub); return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -21980,39 +22076,91 @@
   }
 
   // ---- one sound out of its lines ----
-  // "id|voice" -> { src, dur, segs: [{ t0, t1 }], bars }. Each is about 1.5 MB,
+  // audKey -> { src, dur, segs: [{ t0, t1 }], bars }. Each is about 2 MB,
   // so only the last three stay in memory.
   var audTracks = {}, audTracking = {};
-  function audTrack(a, vk) {
-    var key = a.id + "|" + vk;
+  function audKey(a, how) { return a.id + "|" + how.vk + "|" + how.read; }
+  function audTrack(a, how) {
+    var key = audKey(a, how);
     if (audTracks[key]) return Promise.resolve(audTracks[key]);
     if (audTracking[key]) return audTracking[key];
+    var room = audRoom(a.place);
     var p = Promise.all(a.lines.map(function (l) {
-      return ttsLoadAudio(l.es, vk, { tag: a.tag }).then(function (r) { return fetch(r.src); }).then(function (res) {
+      return audClip(a, l, how).then(function (r) { return fetch(r.src); }).then(function (res) {
         if (!res.ok) throw new Error("http_" + res.status);
         return res.arrayBuffer();
-      }).then(function (ab) { return waveDecode(ab, AUD_RATE); }).then(function (buf) { return audTrim(buf.getChannelData(0), buf.sampleRate); });
+      }).then(function (ab) { return waveDecode(ab, AUD_RATE); }).then(function (buf) { return audTrim(buf.getChannelData(0), buf.sampleRate, how.read === "v"); });
     })).then(function (parts) {
-      var rate = parts[0].rate, n = 0, segs = [];
+      // the place never holds the message up: without it, it's only the voice
+      return Promise.race([room, new Promise(function (go) { setTimeout(go, 2500); })]).then(function (r) { return { parts: parts, room: r && r.rate === parts[0].rate ? r : null }; });
+    }).then(function (got) {
+      var parts = got.parts, room = got.room, rate = parts[0].rate, n = room ? Math.round(AUD_ROOM_EDGE * rate) : 0, segs = [];
       parts.forEach(function (x, i) {
         segs.push({ t0: n / rate, t1: (n + x.data.length) / rate });
         n += x.data.length + (i < parts.length - 1 ? Math.round((AUD_PAUSE + (a.lines[i].gap || 0)) * rate) : 0);
       });
-      var all = new Float32Array(n);
+      if (room) n += Math.round(AUD_ROOM_EDGE * rate);
+      var all = new Float32Array(n), bars;
       parts.forEach(function (x, i) { all.set(x.data, Math.round(segs[i].t0 * rate)); });
+      bars = audBars(all, 40);
+      if (room) audUnder(all, room.data, rate, a.id);
       var old = Object.keys(audTracks).filter(function (k) { return !escPlay || escPlay.track !== audTracks[k]; });
       if (old.length > 2) { URL.revokeObjectURL(audTracks[old[0]].src); delete audTracks[old[0]]; }
-      return (audTracks[key] = { src: URL.createObjectURL(new Blob([speechEncodeWav(all, rate)], { type: "audio/wav" })), dur: n / rate, segs: segs, bars: audBars(all, 40) });
+      return (audTracks[key] = { src: URL.createObjectURL(new Blob([speechEncodeWav(all, rate)], { type: "audio/wav" })), dur: n / rate, segs: segs, bars: bars });
     });
     audTracking[key] = p;
     var clear = function () { delete audTracking[key]; };
     p.then(clear, clear);
     return p;
   }
+  // Where it's sent from: the scenes' recordings (ruido/), about as low as
+  // their «Bajo». [file, start and end of its seamless part]
+  var AUD_PLACES = { calle: ["kiosco", 0.15, 68.16], vereda: ["portero", 0.15, 67.02], casa: ["depto", 0.15, 68.92], bar: ["cafe", 0.15, 56.06], consultorio: ["medico", 0.15, 56.22] };
+  var AUD_ROOM = 0.11;      // next to the voice (about −19 dB)
+  var AUD_ROOM_EDGE = 0.35; // seconds of it alone, before and after
+  var audLastRoom = null;   // { place, p }: only one stays in memory
+  function audRoom(place) {
+    var f = AUD_PLACES[place];
+    if (!f) return Promise.resolve(null);
+    if (!audLastRoom || audLastRoom.place !== place) {
+      var mine = audLastRoom = { place: place, p: fetch("ruido/" + f[0] + ".mp3").then(function (res) {
+        if (!res.ok) throw new Error("http_" + res.status);
+        return res.arrayBuffer();
+      }).then(function (ab) { return waveDecode(ab, AUD_RATE); }).then(function (buf) {
+        return { rate: buf.sampleRate, data: buf.getChannelData(0).slice(Math.round(f[1] * buf.sampleRate), Math.round(f[2] * buf.sampleRate)) };
+      }).catch(function (err) {
+        console.warn("[audios] the background:", err && err.message);
+        if (audLastRoom === mine) audLastRoom = null; // it's asked for again next time
+        return null;
+      }) };
+    }
+    return audLastRoom.p;
+  }
+  // how loud it is while there's something to hear
+  function audLoud(x, rate) {
+    var win = Math.round(rate / 20), all = [], max = 0;
+    for (var i = 0; i + win <= x.length; i += win) {
+      var s = 0;
+      for (var j = i; j < i + win; j++) s += x[j] * x[j];
+      all.push(s / win);
+      if (s / win > max) max = s / win;
+    }
+    all = all.filter(function (v) { return v > max * 0.01; });
+    return all.length ? Math.sqrt(all.reduce(function (n, v) { return n + v; }, 0) / all.length) : 0;
+  }
+  function audUnder(x, bed, rate, id) {
+    var voice = audLoud(x, rate), low = audLoud(bed, rate), from = 0;
+    if (!voice || !low) return;
+    for (var c = 0; c < id.length; c++) from = (from * 31 + id.charCodeAt(c)) % 99991; // each message from its own part of it
+    var gain = AUD_ROOM * voice / low, fade = Math.round(0.3 * rate), n = x.length;
+    from = Math.round(from / 99991 * bed.length);
+    for (var i = 0; i < n; i++) x[i] += bed[(from + i) % bed.length] * gain * Math.min(1, i / fade, (n - 1 - i) / fade);
+  }
   // A clip starts and ends with silence, more or less of it each time: it's
-  // cut, so the pauses between lines are the ones set here.
-  function audTrim(x, rate) {
-    var win = Math.round(rate / 100), loud = [], max = 0;
+  // cut, so the pauses between lines are the ones set here. With effects, a
+  // breath or a sigh at either end stays.
+  function audTrim(x, rate, soft) {
+    var win = Math.round(rate / 100), loud = [], max = 0, cut = soft ? 0.006 : 0.02;
     for (var i = 0; i < x.length; i += win) {
       var s = 0, n = Math.min(win, x.length - i);
       for (var j = 0; j < n; j++) s += x[i + j] * x[i + j];
@@ -22021,8 +22169,8 @@
       if (s > max) max = s;
     }
     var a = 0, b = loud.length - 1;
-    while (a < b && loud[a] < max * 0.02) a++;
-    while (b > a && loud[b] < max * 0.02) b--;
+    while (a < b && loud[a] < max * cut) a++;
+    while (b > a && loud[b] < max * cut) b--;
     return { rate: rate, data: x.subarray(Math.max(0, (a - 4) * win), Math.min(x.length, (b + 11) * win)) };
   }
   function audBars(x, n) {
@@ -22037,27 +22185,31 @@
   }
 
   // ---- hearing it ----
-  function audOpen(a) {
+  // from: the button on Uso (2026-12-27), to check how a voice came out: on
+  // top of that page, straight to the text, with no questions
+  function audOpen(a, from) {
     escUnlockAudio(); // inside the tap: an iPhone only plays on its own what a tap started
-    var sc = audScene(a), p = escPlay = {
-      sc: sc, aud: a, id: practiceUuid(), session: practiceUuid(), started: Date.now(), voices: { x: audVoice(a) }, vals: {}, lines: {}, picks: {},
-      i: 0, turnN: 0, total: a.say ? 3 : 2, results: [], pending: [], cur: null, rec: null, busy: false, done: false,
+    var how = audVoice(a), p = escPlay = {
+      sc: audScene(a), aud: a, how: how, id: practiceUuid(), session: practiceUuid(), started: Date.now(), voices: { x: how.vk }, vals: {}, lines: {}, picks: {},
+      i: 0, turnN: 0, total: (a.say ? 3 : 2) - (from ? 1 : 0), results: [], pending: [], cur: null, rec: null, busy: false, done: false, from: from || null,
       qi: 0, first: [], kept: [], asks: 0, at: 0, stopAt: 0, rate: 1, raf: 0
     };
     el.escOverlay.hidden = false;
     document.body.classList.add("esc-open");
     el.escOverlay.classList.remove("is-end");
     el.escOverlay.classList.add("is-audio");
+    el.escOverlay.classList.toggle("is-top", !!from);
     el.escTitle.textContent = audTitle(a);
     el.escChat.textContent = "";
     el.escEnd.textContent = "";
     el.escChat.setAttribute("aria-live", "off"); // or a screen reader would read the whole text over the sound
     escUpdateTop();
     audBubble(p);
-    audAsk(p);
+    audStep(p);
     audLoad(p);
     el.escClose.focus({ preventScroll: true });
   }
+  function audStep(p) { if (p.from || p.qi >= p.aud.q.length) audRead(p); else audAsk(p); }
   function audBubble(p) {
     var a = p.aud, wrap = progEl("div", "esc-msg esc-them aud-msg"), line = progEl("div", "esc-line"), bub = progEl("div", "esc-bub aud-bub");
     var u = p.ui = { bub: bub, play: progEl("button", "esc-play aud-play"), wave: progEl("span", "aud-wave"), time: progEl("span", "aud-time", audClock(audSecs(a))), rate: progEl("button", "aud-rate") };
@@ -22083,12 +22235,12 @@
   function audLoad(p) {
     p.ui.bub.classList.add("is-loading");
     p.ui.play.disabled = true;
-    audTrack(p.aud, p.voices.x).then(function (tk) {
+    audTrack(p.aud, p.how).then(function (tk) {
       if (!escAlive(p)) return;
       p.track = tk;
       p.ui.bub.classList.remove("is-loading");
       p.ui.play.disabled = false;
-      tk.bars.forEach(function (v, i) { p.ui.wave.children[i].style.height = Math.max(3, Math.round(v * 28)) + "px"; });
+      audHeights(p);
       audSource(p);
       audPaint(p);
       if (!quietMode) audPlay(p);
@@ -22102,9 +22254,10 @@
       var why = progEl("p", "esc-hint", err && err.limit ? ttsLimitText(err.limit) : t("aud_error"));
       why.setAttribute("role", "status");
       box.appendChild(why);
-      box.appendChild(audBtns([progButton(t("esc_try_again"), true, function () { audAsk(p); audLoad(p); })]));
+      box.appendChild(audBtns([progButton(t("esc_try_again"), true, function () { audStep(p); audLoad(p); })]));
     });
   }
+  function audHeights(p) { p.track.bars.forEach(function (v, i) { p.ui.wave.children[i].style.height = Math.max(3, Math.round(v * 28)) + "px"; }); }
   function audSource(p) {
     var a = escAudio;
     if (!a || a._src === p.track.src) return;
@@ -22172,7 +22325,7 @@
     if (u.now !== now) { u.now = now; u.lines.forEach(function (li, i) { li.classList.toggle("is-now", i === now); }); }
   }
 
-  // ---- two questions ----
+  // ---- the questions ----
   function audBtns(list) { var row = progEl("div", "esc-after"); list.forEach(function (b) { row.appendChild(b); }); return row; }
   // The panel's new: the keyboard's focus goes with it.
   function audPanel(cls) {
@@ -22238,8 +22391,9 @@
   function audRead(p) {
     var ol = progEl("ol", "aud-lines"), done = audPanel("is-read"), box = el.escTurn;
     p.cur = null;
-    p.turnN = 1;
+    p.turnN = p.total - (p.aud.say ? 2 : 1);
     escUpdateTop();
+    if (p.ui.list) p.ui.list.remove(); // it couldn't be loaded before
     p.ui.list = ol;
     p.ui.lines = p.aud.lines.map(function (l, i) {
       var li = progEl("li", "aud-line"), b = progEl("button", "aud-line-t", l.es);
@@ -22254,7 +22408,8 @@
     el.escChat.appendChild(ol);
     el.escChat.scrollTop = 0;
     box.appendChild(progEl("p", "esc-hint", t("aud_read_hint")));
-    box.appendChild(audBtns(p.aud.say ? [progButton(t("aud_finish"), false, function () { audEnd(p); }), progButton(t("aud_reply"), true, function () { audReply(p); })]
+    if (p.from) box.appendChild(audBtns([progButton(t("aud_reply"), false, function () { audReply(p); }), progButton(t("close"), true, escClose)].slice(p.aud.say ? 0 : 1)));
+    else box.appendChild(audBtns(p.aud.say ? [progButton(t("aud_finish"), false, function () { audEnd(p); }), progButton(t("aud_reply"), true, function () { audReply(p); })]
       : [progButton(t("aud_finish"), true, function () { audEnd(p); })]));
     done();
     if (!quietMode) audPlay(p, 0);
@@ -22272,6 +22427,7 @@
       en.lang = "en";
       add.appendChild(en);
       (l.keep || []).forEach(function (it) { add.appendChild(audKeepRow(p, it)); });
+      if (usageRole.can_view_usage && p.how.read === "v") add.appendChild(audTakes(p, i));
       li.appendChild(add);
     }
     // It stays where you tapped it when the one above closes, and then all of
@@ -22282,11 +22438,61 @@
     box.scrollTop = y;
     if (seg && !quietMode) audPlay(p, seg.t0, seg.t1);
   }
+  // Another take of a line (2026-12-27), for whoever makes the voices: an
+  // effect doesn't come out right every time. Any take it has had can be
+  // the one everybody hears.
+  function audTakes(p, i) {
+    var vk = p.how.vk, tag = escRoleTag(audScene(p.aud), "v"), texts = p.aud.lines.map(function (l) { return audText(l, "v"); }), row = progEl("div", "aud-takes"), busy = false;
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", t("aud_takes"));
+    p.tops = p.tops || {};
+    function use(take) {
+      elevenTakes[vk + "\u0000" + tag + "\u0000" + textPrint(texts[i])] = take;
+      elevenAnyTakes = true;
+      p.tops[i] = Math.max(p.tops[i] || 0, take);
+      delete audTracks[audKey(p.aud, p.how)];
+      return audTrack(p.aud, p.how).then(function (tk) {
+        if (!escAlive(p)) return;
+        var old = p.track;
+        p.track = tk;
+        audHeights(p);
+        if (quietMode) { audSource(p); p.at = tk.segs[i].t0; audPaint(p); } else audPlay(p, tk.segs[i].t0, tk.segs[i].t1);
+        if (old && old !== tk) URL.revokeObjectURL(old.src);
+      });
+    }
+    function ask(body) {
+      if (busy) return;
+      busy = true;
+      draw("");
+      elCall(Object.assign({ voice: "eleven:" + vk, tag: tag, text: texts[i] }, body)).then(function (d) { return use(d.take); })
+        .then(function () { busy = false; draw(""); }, function (e) { busy = false; draw(t("aud_take_bad", { msg: elWhy(e, vk) })); });
+    }
+    function draw(bad) {
+      var cur = elevenTakeOf(vk, tag, texts[i]), top = Math.max(cur, p.tops[i] || 0), had = row.contains(document.activeElement);
+      row.textContent = "";
+      for (var n = 0; top && n <= top; n++) (function (n) {
+        var b = progEl("button", "chip" + (n === cur ? " is-on" : ""), t("aud_take", { n: n + 1 }));
+        b.type = "button";
+        b.setAttribute("aria-pressed", n === cur ? "true" : "false");
+        b.addEventListener("click", function () { if (n !== cur) ask({ action: "eleven_take", take: n }); });
+        row.appendChild(b);
+      })(n);
+      var more = progEl("button", "chip aud-take-new", busy ? t("aud_take_busy") : t("aud_take_new", { k: progNum(elCredits(elevenSpoken(texts[i], tag).length)) }));
+      more.type = "button";
+      more.setAttribute("aria-disabled", busy ? "true" : "false");
+      more.addEventListener("click", function () { ask({ action: "eleven_retake", ctx: { ids: [], before: texts.slice(Math.max(0, i - 3), i).join(" "), after: texts[i + 1] || "" } }); });
+      row.appendChild(more);
+      if (bad) row.appendChild(progEl("span", "aud-bad", bad)).setAttribute("role", "status");
+      if (had) more.focus({ preventScroll: true });
+    }
+    draw("");
+    return row;
+  }
   // Something to keep: it's written in full in audios.js, so + saves it as it
   // is, with no lookup.
   function audKeepRow(p, it) {
     var kind = it.word ? "word" : "phrase", es = it.word || it.phrase, row = progEl("div", "aud-keep"), text = progEl("span");
-    var shown = it.gender === "femenino" ? "la " + es : it.gender === "masculino" ? "el " + es : es, name = progEl("b", null, shown);
+    var shown = it.show ? it.show : it.gender === "femenino" ? "la " + es : it.gender === "masculino" ? "el " + es : es, name = progEl("b", null, shown);
     name.lang = "es";
     text.appendChild(name);
     text.appendChild(document.createTextNode(" · " + it.definition));
@@ -22330,27 +22536,53 @@
   // What you said, after speechNorm (so with no accents). A clear no comes
   // first («no la puedo buscar»), then anything that says yes, and a doubtful
   // no («trabajo», «no») last: «salgo del trabajo y los busco» is a yes.
-  var AUD_NO = new RegExp("\\bno (?:(?:me|te|se|la|lo|las|los|le|les|nos|yo|creo que|se si|voy a|vamos a) )*" +
-    "(?:pued|pod|lleg[ou]|llegar|llegamos|alcanz|da\\b|sirve|queda|viene|conviene|creo(?! que hay)|voy\\b(?! a\\b)|est(?:oy|ar|amos)\\b(?! ocupad| trabaj))" +
+  var AUD_NO = new RegExp("\\bno (?:(?:me|te|se|la|lo|las|los|le|les|nos|yo|creo que|se si|voy a|vamos a|va a|van a) )*" +
+    "(?:pued|pod|lleg[ou]|llegar|llegamos|alcanz|da\\b|sirve|queda|viene|conviene|creo(?! que hay)|v(?:oy|amos|an)\\b(?! a\\b)|est(?:oy|ar|amos)\\b(?! ocupad| trabaj))" +
     "|\\bque no\\b(?! (?:hay|te|pasa|tengo|es))|\\b(?:imposible|otro dia|prefiero|se me (?:complic|hace)|mejor (?:a la|al|el|otro|pasado|mas)\\b)");
-  var AUD_YES = new RegExp("\\b(?:(?:dale|claro|obvio|de una|por supuesto|joya|buenisimo|genial|barbaro|listo|ok|okey|okay|de acuerdo|como no|puedo|podria|podemos|voy yo|yo voy|no pasa nada|me (?:ocupo|encargo)|conta conmigo)\\b" +
+  var AUD_YES = new RegExp("\\b(?:(?:dale|claro|obvio|de una|por supuesto|joya|buenisimo|genial|barbaro|listo|ok|okey|okay|de acuerdo|como no|con (?:mucho )?gusto|encantad[oa]s?|puedo|podria|podemos|voy yo|yo voy|no pasa nada|me (?:ocupo|encargo)|conta conmigo)\\b" +
     "|si\\b(?! (?:queres|podes|quieres|puedes|te))|bueno\\b(?! no\\b)|perfect|tranqui|no te (?:preocup|hag)|(?:no hay|no tengo|no es|ningun|sin) (?:ningun )?(?:problema|drama)|(?:esta|me parece) (?:muy |re )?bien)");
-  var AUD_HMM = /\bno\b(?! (?:se|entend|entiend|escuch|te escuch))|\b(?:trabaj|ocupad|perdon|disculp|lo siento|lament|lastima|que pena|tengo (?:que|una?|turno|clase|medico|reunion|cosas)\b)/;
+  var AUD_HMM = /\bno\b(?! (?:(?:te|lo|se) )?(?:se\b|entend|entiend|escuch|oig|oi\b))|\b(?:trabaj|ocupad|perdon|disculp|lo siento|lament|lastima|que pena|tengo (?:que|una?|turno|clase|medico|reunion|cosas)\b)/;
   function audTo(a, heard) {
-    var h = speechNorm(heard), hit = null, no = a.say.to.filter(function (x) { return x.is === "no"; })[0];
-    function has(x) { return !!x.has && new RegExp("\\b(?:" + x.has + ")").test(h); }
-    if (no && AUD_NO.test(h)) return no;
-    a.say.to.some(function (x) { if (x !== no && (has(x) || (x.is === "yes" && AUD_YES.test(h)))) hit = x; return !!hit; });
-    return hit || (no && (has(no) || AUD_HMM.test(h)) ? no : null);
+    var h = speechNorm(heard), to = a.say.to, no = to.filter(function (x) { return x.is === "no"; })[0], yes = to.filter(function (x) { return x !== no; })[0];
+    function has(re) { return !!re && new RegExp("\\b(?:" + re + ")").test(h); }
+    if (!no) return audWhich(to, heard);
+    if (has(no.sure) || AUD_NO.test(h)) return no;
+    if (has(yes.has) || AUD_YES.test(h)) return yes;
+    return has(no.has) || AUD_HMM.test(h) ? no : null;
+  }
+  // One of two (2026-12-27: today or tomorrow, by train or by car): the
+  // first you mention and don't rule out («el jueves no puedo, el lunes sí»).
+  // Ruling one out is choosing the other. The commas say what goes with what.
+  function audWhich(to, heard) {
+    var h = " " + speechNorm(String(heard).replace(/[.,;:!?¿¡…]+/g, " | ")) + " ", found = [], taken = false;
+    to.forEach(function (x) {
+      var re = new RegExp("\\b(?:" + x.has + ")\\w*", "g"), m;
+      while ((m = re.exec(h))) found.push({ x: x, a: m.index, b: m.index + m[0].length });
+    });
+    found.sort(function (p, q) { return p.a - q.a; });
+    found.forEach(function (f, i) {
+      var next = i + 1 < found.length, before = h.slice(i ? found[i - 1].b : 0, f.a).split("|").pop(), after = h.slice(f.b, next ? found[i + 1].a : h.length);
+      var said = after.replace(/^ \| /, " ").split("|")[0], joined = after.indexOf("|") === -1;
+      // «no puedo el lunes», unless that no was the one before's («el jueves no puedo el lunes sí»)
+      f.no = !taken && /\b(?:no|ni|tampoco)(?: (?:me|te|nos|puedo|podemos|voy|vamos|llego|llegamos|va|queda|sirve|conviene|es|quiero|tengo|hay|a|en|el|la|para|ir|pasar|por))* $/.test(before);
+      taken = false;
+      if (!/^(?: \w+){0,3}? (?:no(?! (?:hay|pasa|te preoc|es problema))|imposible|tampoco|se me (?:complic\w*|hace))\b/.test(said) && !/^(?: yo)? (?:trabaj|viaj|tengo )/.test(said)) return;
+      if (next && joined && /^ (?:no|ni)(?: (?:a|en|el|la))* $/.test(after) && /\b(?:voy|vamos|paso|tomo|prefiero|mejor)(?: \w+)? $/.test(before)) return; // «voy en tren no en auto»
+      f.no = true;
+      taken = joined;
+    });
+    var yes = found.filter(function (f) { return !f.no; })[0], left = to.filter(function (x) { return !found.some(function (f) { return f.x === x; }); });
+    return yes ? yes.x : found.length && left.length === 1 ? left[0] : null;
   }
   window.voseAudio = { to: function (id, heard) { var x = audTo(AUDIOS.filter(function (a) { return a.id === id; })[0], heard); return x ? x.is : null; }, state: audState, pick: function () { return (audPick() || {}).id || null; },
-    now: function () { var p = escPlay && escPlay.aud ? escPlay : null; return p ? { id: p.aud.id, at: p.at, on: audOn(p), dur: p.track ? p.track.dur : 0, segs: p.track ? p.track.segs : [], voice: p.voices.x, rate: escAudio.playbackRate, stopAt: p.stopAt } : null; },
-    units: function () { return audUnits().map(function (u) { return u.vk + "|" + u.sc.id + "|" + u.role + "|" + u.texts.length + "|" + u.chars; }); } }; // tests
+    now: function () { var p = escPlay && escPlay.aud ? escPlay : null; return p ? { id: p.aud.id, at: p.at, on: audOn(p), dur: p.track ? p.track.dur : 0, segs: p.track ? p.track.segs : [], voice: p.how.vk, read: p.how.read, rate: escAudio.playbackRate, stopAt: p.stopAt } : null; },
+    units: function () { return audUnits().map(function (u) { return u.vk + "|" + u.sc.id + "|" + u.role + "|" + u.texts.length + "|" + u.chars; }); },
+    order: function (id) { return audUnits().filter(function (u) { return u.aud === id; }).map(function (u) { return u.order; })[0]; }, trim: audTrim, loud: audLoud, under: audUnder }; // tests
 
   function audReply(p) {
     var say = p.aud.say, all = say.to.reduce(function (n, x) { return n.concat(x.ways); }, []);
     escStopAudio();
-    p.turnN = 2;
+    p.turnN = p.total - 1;
     escUpdateTop();
     p.ui.list.remove();
     p.ui.lines = null;
@@ -22432,7 +22664,7 @@
   // ---- the end ----
   function audEnd(p) {
     var ok = p.first.filter(Boolean).length, n = p.aud.q.length, st = audState(), done;
-    var next = AUDIOS.filter(function (a) { return a.id !== p.aud.id && !st.done[a.id]; })[0];
+    var next = p.from ? null : AUDIOS.filter(function (a) { return a.id !== p.aud.id && !st.done[a.id]; })[0];
     if (audOn(p)) escAudio.pause();
     p.at = p.stopAt = 0; // ▶ plays it from the start again
     audPaint(p);
@@ -22444,8 +22676,8 @@
     done = audPanel("is-over");
     var box = el.escTurn;
     box.appendChild(progEl("div", "esc-turn-lbl", t("aud_end")));
-    box.appendChild(progEl("p", "esc-cue", ok === n ? t("aud_end_all") : t("aud_end_some", { n: ok, total: n })));
-    var tip = p.kept.length ? t(p.kept.length === 1 ? "aud_kept_one" : "aud_kept", { list: joinNames(audQuote(p.kept)) }) : ok < n ? t("aud_end_tip") : "";
+    if (!p.from) box.appendChild(progEl("p", "esc-cue", ok === n ? t("aud_end_all") : t("aud_end_some", { n: ok, total: n })));
+    var tip = p.kept.length ? t(p.kept.length === 1 ? "aud_kept_one" : "aud_kept", { list: joinNames(audQuote(p.kept)) }) : ok < n && !p.from ? t("aud_end_tip") : "";
     if (tip) box.appendChild(progEl("p", "esc-hint", tip));
     box.appendChild(audBtns(next ? [progButton(t("close"), false, escClose), progButton(t("aud_next"), true, function () { audClose(p); audOpen(next); })] : [progButton(t("close"), true, escClose)]));
     if (!p.ui.lines) escScroll();
@@ -22456,11 +22688,11 @@
   function audClose(p) {
     cancelAnimationFrame(p.raf);
     escStopAudio();
-    el.escOverlay.classList.remove("is-audio");
+    el.escOverlay.classList.remove("is-audio", "is-top");
     el.escChat.setAttribute("aria-live", "polite");
     // back to where it was opened from, for the keyboard (the page is drawn again first)
     setTimeout(function () {
-      var b = document.querySelector('.aud-row[data-audio="' + p.aud.id + '"]') || document.querySelector("#hoy-play .hoy-btn");
+      var b = p.from || document.querySelector('.aud-row[data-audio="' + p.aud.id + '"]') || document.querySelector("#hoy-play .hoy-btn");
       if (!escPlay && b && b.offsetParent && document.activeElement === document.body) b.focus({ preventScroll: true });
     }, 100);
     if (!escAudio) return;

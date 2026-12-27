@@ -2581,6 +2581,9 @@
   .el-unit .count { flex: none; font-size: 12.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .el-unit.is-ready .count { color: var(--teal); }
   .el-unit.is-now { font-weight: 600; }
+  .el-audios .el-unit { align-items: center; }
+  .el-audios .count { display: block; }
+  .el-one { flex: none; padding: 6px 12px; font-size: 13px; }
   .el-voices { margin: 0 0 10px; }
   /* stopped at the cutoff: real credits, the estimate, «Generar igual» (2026-11-06) */
   .el-over { margin: 10px 0 0; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); background: var(--gold-soft); border-radius: 10px; }
@@ -3776,6 +3779,11 @@ button.tr-plus.is-ok { cursor: pointer; }
 .aud-en { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); }
 .aud-keep { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; color: var(--ink); }
 .aud-bad { display: block; font-size: 13px; color: var(--danger); }
+.esc-overlay.is-top { z-index: 210; }
+.aud-takes { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+.aud-takes .aud-bad { flex: 1 1 100%; }
+.aud-takes .chip.is-on { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--accent-ink); }
+.aud-take-new[aria-disabled="true"] { opacity: .6; cursor: default; }
 .esc-text .esc-sub { font-size: 13px; }
 /* under the microphone */
 .aud-ideas > span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.45; color: var(--ink); }
