@@ -5378,9 +5378,7 @@
     function makeOne(it, tries) {
       var body = { text: it.text, voice: it.voice, tag: it.tag, take: it.take, gen: true };
       if (it.lang) body.lang = it.lang;
-      if (it.after) body.ctx = it.after();
       return elCall(body).then(function (d) {
-        it.rid = d.rid;
         if (d.stored === false) throw new Error("not_stored: " + (d.store_error || ""));
         return d.chars || elevenSpoken(it.text, it.tag).length;
       }, function (e) {
@@ -5393,10 +5391,7 @@
       run.cur = u.tema ? "tema|" + u.tema : u.sc.id + "|" + u.role;
       say("el_checking", { unit: name });
       var vk = u.vk;
-      var items = (u.order || u.texts).map(function (tx) { var it = { text: tx, tag: u.tag, take: elevenTakeOf(vk, u.tag, tx), voice: "eleven:" + vk }; if (u.lang === "en") it.lang = "en"; return it; });
-      // An audio (2026-12-27): its lines one after another, each knowing the
-      // ones before it, so the voice and its mood carry on; then its answers.
-      if (u.order) items.forEach(function (it, j) { it.after = function () { return audContext(items, j, u.lines); }; it.first = j < u.lines; });
+      var items = u.texts.map(function (tx) { var it = { text: tx, tag: u.tag, take: elevenTakeOf(vk, u.tag, tx), voice: "eleven:" + vk }; if (u.lang === "en") it.lang = "en"; return it; });
       return have(items).then(function (h) {
         var missing = items.filter(function (it, i) { return !h[i]; });
         var need = 0;
@@ -5425,18 +5420,17 @@
             renderEleven();
             return false;
           }
-          var done = items.length - missing.length, spent = 0, failed = null;
-          var inOrder = missing.filter(function (it) { return it.first; }), rest = missing.filter(function (it) { return !it.first; });
-          function worker(list) {
-            if (failed || run.stop || !list.length) return Promise.resolve();
-            var it = list.shift();
+          var done = items.length - missing.length, spent = 0, k = 0, failed = null;
+          function worker() {
+            if (failed || run.stop || k >= missing.length) return Promise.resolve();
+            var it = missing[k++];
             return makeOne(it, 0).then(function (c) {
               spent += c; done++; run.sent += c;
               say("el_progress", { unit: name, done: progNum(done), total: progNum(items.length), spent: progNum(spent) });
-              return worker(list);
+              return worker();
             }, function (e) { failed = e; });
           }
-          return worker(inOrder).then(function () { return Promise.all([worker(rest), worker(rest), worker(rest)]); }).then(function () {
+          return Promise.all([worker(), worker(), worker()]).then(function () {
             if (failed) throw failed;
             if (run.stop) return false;
             var doneBody = { action: "eleven_unit_done", voice: vk, scene: u.sc.id, role: u.role, sig: u.sig, tag: u.tag, clips: items.length, chars: u.chars };
@@ -7309,7 +7303,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "271";
+  var VOSEA_BUILD = "272";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -21946,7 +21940,8 @@
   // never listed among the scenes. What you hear is one sound, made of the
   // clips of its lines with a pause between them: so it has a waveform, you
   // can go back to any part of it, and each line knows where it starts.
-  // Behind it, very low, is the place it's sent from, if it has one.
+  // Behind it, very low, is the place it's sent from, if it has one, and it
+  // all sounds like it came through a phone.
   //
   // Two readings (2026-12-27): "x", the words as they're written, and "v",
   // the same words for the premium voice, with their effects ([laughs],
@@ -21977,23 +21972,12 @@
   function audByG(a) { return PREMIUM_ES_VOICES.filter(function (k) { return ELEVEN_VOICES[k] && ELEVEN_VOICES[k].g === ESC_VOICE_G[a.voice]; })[0]; }
   // and the one that reads it: the one it names
   function audPremium(a) { return ELEVEN_VOICES[a.premium] ? a.premium : audByG(a); }
-  // each message to make: order has its texts as they're said, first the
-  // message (lines: how many are), then what they can answer
+  // each message to make: what it says, and what they can answer
   function audUnits() {
     return AUDIOS.map(function (a) {
-      var vk = audPremium(a), sc = audScene(a), order = [];
-      if (!vk) return null;
-      sc.steps.forEach(function (st) { if (st.r === "v" && order.indexOf(st.es[0]) === -1) order.push(st.es[0]); });
-      return Object.assign(elevenUnit(sc, "v", vk), { aud: a.id, name: a.who + ", " + topicText(a.sub), order: order, lines: a.lines.length });
+      var vk = audPremium(a);
+      return vk ? Object.assign(elevenUnit(audScene(a), "v", vk), { aud: a.id, name: a.who + ", " + topicText(a.sub) }) : null;
     }).filter(Boolean);
-  }
-  // What comes around a line, for the premium voice to follow on from: the
-  // three before it, by their request if they've just been made, or their
-  // text. An answer comes after the end of the message.
-  function audContext(items, j, lines) {
-    var to = Math.min(j, lines), ids = [], from = Math.max(0, to - 3);
-    for (var i = to - 1; i >= from && items[i].rid; i--) ids.unshift(items[i].rid);
-    return { ids: ids, before: items.slice(from, to).map(function (x) { return x.text; }).join(" "), after: j < lines - 1 ? items[j + 1].text : "" };
   }
   // { vk, read }: its premium voice once all its lines are made. Until then,
   // the one it was made in before, if it was; or Elena or Tomás
@@ -22004,10 +21988,16 @@
   function audClip(a, l, how) {
     return ttsLoadAudio(audText(l, how.read), how.vk, ELEVEN_VOICES[how.vk] ? { tag: escRoleTag(audScene(a), how.read), plain: l.es } : null);
   }
-  // one of the things they say, by its text: all a bubble knows
+  // One of the things they say on its own (an answer, «¿Cómo?», a goodbye),
+  // by its text: all a bubble knows. It sounds like the message did.
   function audSaid(p, es) {
-    var V = window.VOSEA_AUDIOS, l = p.aud.lines.concat(p.aud.say ? p.aud.say.to : [], V.otra, V.fin).filter(function (x) { return x.es === es; })[0];
-    return audClip(p.aud, l || { es: es }, p.how);
+    var V = window.VOSEA_AUDIOS, l = p.aud.lines.concat(p.aud.say ? p.aud.say.to : [], V.otra, V.fin).filter(function (x) { return x.es === es; })[0] || { es: es };
+    if (!p.said[es]) p.said[es] = audPart(p.aud, l, p.how).then(function (x) { return audMake(p.aud, [x]); }).catch(function (err) {
+      console.warn("[audios] an answer as its clip came:", err && err.message);
+      delete p.said[es];
+      return audClip(p.aud, l, p.how);
+    });
+    return p.said[es];
   }
 
   // ---- which ones you've heard ----
@@ -22084,39 +22074,44 @@
     var key = audKey(a, how);
     if (audTracks[key]) return Promise.resolve(audTracks[key]);
     if (audTracking[key]) return audTracking[key];
-    var room = audRoom(a.place);
-    var p = Promise.all(a.lines.map(function (l) {
-      return audClip(a, l, how).then(function (r) { return fetch(r.src); }).then(function (res) {
-        if (!res.ok) throw new Error("http_" + res.status);
-        return res.arrayBuffer();
-      }).then(function (ab) { return waveDecode(ab, AUD_RATE); }).then(function (buf) { return audTrim(buf.getChannelData(0), buf.sampleRate, how.read === "v"); });
-    })).then(function (parts) {
-      // the place never holds the message up: without it, it's only the voice
-      return Promise.race([room, new Promise(function (go) { setTimeout(go, 2500); })]).then(function (r) { return { parts: parts, room: r && r.rate === parts[0].rate ? r : null }; });
-    }).then(function (got) {
-      var parts = got.parts, room = got.room, rate = parts[0].rate, n = room ? Math.round(AUD_ROOM_EDGE * rate) : 0, segs = [];
-      parts.forEach(function (x, i) {
-        segs.push({ t0: n / rate, t1: (n + x.data.length) / rate });
-        n += x.data.length + (i < parts.length - 1 ? Math.round((AUD_PAUSE + (a.lines[i].gap || 0)) * rate) : 0);
-      });
-      if (room) n += Math.round(AUD_ROOM_EDGE * rate);
-      var all = new Float32Array(n), bars;
-      parts.forEach(function (x, i) { all.set(x.data, Math.round(segs[i].t0 * rate)); });
-      bars = audBars(all, 40);
-      if (room) audUnder(all, room.data, rate, a.id);
+    audRoom(a.place); // on its way, together with the lines
+    var p = Promise.all(a.lines.map(function (l) { return audPart(a, l, how); })).then(function (parts) { return audMake(a, parts); }).then(function (tk) {
       var old = Object.keys(audTracks).filter(function (k) { return !escPlay || escPlay.track !== audTracks[k]; });
       if (old.length > 2) { URL.revokeObjectURL(audTracks[old[0]].src); delete audTracks[old[0]]; }
-      return (audTracks[key] = { src: URL.createObjectURL(new Blob([speechEncodeWav(all, rate)], { type: "audio/wav" })), dur: n / rate, segs: segs, bars: bars });
+      return (audTracks[key] = tk);
     });
     audTracking[key] = p;
     var clear = function () { delete audTracking[key]; };
     p.then(clear, clear);
     return p;
   }
+  // one line's clip, without the silence around it
+  function audPart(a, l, how) {
+    return audClip(a, l, how).then(function (r) { return fetch(r.src); }).then(function (res) {
+      if (!res.ok) throw new Error("http_" + res.status);
+      return res.arrayBuffer();
+    }).then(function (ab) { return waveDecode(ab, AUD_RATE); }).then(function (buf) { return audTrim(buf.getChannelData(0), buf.sampleRate, how.read === "v"); });
+  }
+  // one or more of them → one sound. The place never holds it up: if it
+  // isn't there in time, it's only the voice.
+  function audMake(a, parts) {
+    return Promise.race([audRoom(a.place), new Promise(function (go) { setTimeout(go, 2500); })]).then(function (room) {
+      var rate = parts[0].rate, bed = room && room.rate === rate ? room.data : null, edge = bed ? Math.round(AUD_ROOM_EDGE * rate) : 0, n = edge;
+      var spots = parts.map(function (x, i) {
+        var from = n;
+        n += x.data.length + (i < parts.length - 1 ? Math.round((AUD_PAUSE + (a.lines[i].gap || 0)) * rate) : edge);
+        return [from, from + x.data.length];
+      });
+      var all = new Float32Array(n), bars;
+      parts.forEach(function (x, i) { all.set(x.data, spots[i][0]); });
+      bars = audSound(all, spots, rate, bed, a.id);
+      return { src: URL.createObjectURL(new Blob([speechEncodeWav(all, rate)], { type: "audio/wav" })), dur: n / rate, segs: spots.map(function (s) { return { t0: s[0] / rate, t1: s[1] / rate }; }), bars: bars };
+    });
+  }
   // Where it's sent from: the scenes' recordings (ruido/), about as low as
   // their «Bajo». [file, start and end of its seamless part]
   var AUD_PLACES = { calle: ["kiosco", 0.15, 68.16], vereda: ["portero", 0.15, 67.02], casa: ["depto", 0.15, 68.92], bar: ["cafe", 0.15, 56.06], consultorio: ["medico", 0.15, 56.22] };
-  var AUD_ROOM = 0.11;      // next to the voice (about −19 dB)
+  var AUD_ROOM = 0.07;      // next to the voice, in what gets through the phone (about −21 dB)
   var AUD_ROOM_EDGE = 0.35; // seconds of it alone, before and after
   var audLastRoom = null;   // { place, p }: only one stays in memory
   function audRoom(place) {
@@ -22127,7 +22122,7 @@
         if (!res.ok) throw new Error("http_" + res.status);
         return res.arrayBuffer();
       }).then(function (ab) { return waveDecode(ab, AUD_RATE); }).then(function (buf) {
-        return { rate: buf.sampleRate, data: buf.getChannelData(0).slice(Math.round(f[1] * buf.sampleRate), Math.round(f[2] * buf.sampleRate)) };
+        return { rate: buf.sampleRate, data: audMic(buf.getChannelData(0).slice(Math.round(f[1] * buf.sampleRate), Math.round(f[2] * buf.sampleRate)), buf.sampleRate) };
       }).catch(function (err) {
         console.warn("[audios] the background:", err && err.message);
         if (audLastRoom === mine) audLastRoom = null; // it's asked for again next time
@@ -22136,18 +22131,88 @@
     }
     return audLastRoom.p;
   }
-  // how loud it is while there's something to hear
+  // ---- how it sounds (2026-12-27) ----
+  // Every message comes out just as loud, however loud its voice's clips are:
+  // each line goes most of the way to the same loudness (a whisper is still
+  // the softest one, but it's heard too) and what's left is evened out, like
+  // a phone's own microphone does. Then the phone itself, over the voice and
+  // the place behind it: only what a call lets through, and a bit of its
+  // edge. It's all done here and not in the clips, so it's the same for every
+  // voice and can change without making anything again.
+  var AUD_LEVEL = 0.155;       // how loud the voice ends up (1: the loudest there is)
+  var AUD_EVEN = 0.7;          // how much of the difference between two lines goes away
+  var AUD_PHONE = [300, 3800]; // what gets through, in Hz (a real call stops at 3,400: by then the s, the f and the sh are harder to tell apart)
+  // a filter's numbers: "high" cuts what's below hz, "low" what's above, and
+  // "bell" lifts what's around it by db
+  function audTune(type, hz, q, rate, db) {
+    var w = 2 * Math.PI * hz / rate, c = Math.cos(w), s = Math.sin(w) / (2 * q), g = Math.pow(10, (db || 0) / 40);
+    var a = type === "bell" ? [1 + s * g, -2 * c, 1 - s * g, 1 + s / g, 1 - s / g] : type === "high" ? [(1 + c) / 2, -1 - c, (1 + c) / 2, 1 + s, 1 - s] : [(1 - c) / 2, 1 - c, (1 - c) / 2, 1 + s, 1 - s];
+    return [a[0] / a[3], a[1] / a[3], a[2] / a[3], -2 * c / a[3], a[4] / a[3]];
+  }
+  function audPass(x, filters) {
+    filters.forEach(function (f) {
+      var b0 = f[0], b1 = f[1], b2 = f[2], a1 = f[3], a2 = f[4], p = 0, q = 0;
+      for (var i = 0; i < x.length; i++) {
+        var v = x[i] + 1e-20, y = b0 * v + p; // (never quite zero: that's slow to work out)
+        p = b1 * v - a1 * y + q;
+        q = b2 * v - a2 * y;
+        x[i] = y;
+      }
+    });
+    return x;
+  }
+  // the phone's microphone: nothing below, and the voice brought forward
+  function audMic(x, rate) { return audPass(x, [audTune("high", AUD_PHONE[0], 0.54, rate), audTune("high", AUD_PHONE[0], 1.31, rate), audTune("bell", 2000, 0.8, rate, 4)]); }
+  // and the line: a bit of edge, and nothing above
+  function audWire(x, rate) {
+    var g = 0.24 / (audLoud(x, rate) || 1);
+    for (var i = 0; i < x.length; i++) x[i] = Math.tanh(x[i] * g);
+    return audPass(x, [0.52, 0.71, 1.93].map(function (q) { return audTune("low", AUD_PHONE[1], q, rate); }));
+  }
+  // the loud parts come down (3 to 1), quickly, and go back up slowly
+  function audSqueeze(x, rate) {
+    var n = Math.round(rate / 1000), env = 0, gain = 1, over = 0.16;
+    for (var i = 0; i < x.length; i += n) {
+      var end = Math.min(x.length, i + n), top = 0, j;
+      for (j = i; j < end; j++) top = Math.max(top, Math.abs(x[j]));
+      env = top + (env - top) * (top > env ? 0.78 : 0.992);
+      var step = ((env > over ? Math.pow(env / over, -2 / 3) : 1) - gain) / (end - i);
+      for (j = i; j < end; j++) { gain += step; x[j] *= gain; }
+    }
+  }
+  // the lines, one after another → the message (changes all in place)
+  function audSound(all, spots, rate, bed, id) {
+    audMic(all, rate);
+    var whole = audLoud(all, rate), k;
+    spots.forEach(function (s) {
+      var line = all.subarray(s[0], s[1]), loud = audLoud(line, rate), g = loud ? 0.1 / loud * Math.pow(loud / whole, 1 - AUD_EVEN) : 1;
+      for (var i = 0; i < line.length; i++) line[i] *= g;
+    });
+    audSqueeze(all, rate);
+    var bars = audBars(all, 40);
+    if (bed) audUnder(all, bed, rate, id);
+    audWire(all, rate);
+    k = AUD_LEVEL / (audLoud(all, rate) || 1);
+    for (var i = 0; i < all.length; i++) { // the last peaks bend instead of breaking
+      var v = all[i] * k, m = Math.abs(v);
+      all[i] = m > 0.7 ? (v < 0 ? -1 : 1) * (0.7 + 0.27 * Math.tanh((m - 0.7) / 0.27)) : v;
+    }
+    return bars;
+  }
+  // how loud it is while there's something to hear (what's higher sounds
+  // louder, so it counts for more)
   function audLoud(x, rate) {
-    var win = Math.round(rate / 20), all = [], max = 0;
+    var win = Math.round(rate / 20), all = [], max = 0, was = 0;
     for (var i = 0; i + win <= x.length; i += win) {
       var s = 0;
-      for (var j = i; j < i + win; j++) s += x[j] * x[j];
+      for (var j = i; j < i + win; j++) { var v = 2.2 * (x[j] - 0.6 * was); was = x[j]; s += v * v; }
       all.push(s / win);
       if (s / win > max) max = s / win;
     }
     all = all.filter(function (v) { return v > max * 0.01; });
     return all.length ? Math.sqrt(all.reduce(function (n, v) { return n + v; }, 0) / all.length) : 0;
   }
+  // the place, under the voice
   function audUnder(x, bed, rate, id) {
     var voice = audLoud(x, rate), low = audLoud(bed, rate), from = 0;
     if (!voice || !low) return;
@@ -22192,7 +22257,7 @@
     var how = audVoice(a), p = escPlay = {
       sc: audScene(a), aud: a, how: how, id: practiceUuid(), session: practiceUuid(), started: Date.now(), voices: { x: how.vk }, vals: {}, lines: {}, picks: {},
       i: 0, turnN: 0, total: (a.say ? 3 : 2) - (from ? 1 : 0), results: [], pending: [], cur: null, rec: null, busy: false, done: false, from: from || null,
-      qi: 0, first: [], kept: [], asks: 0, at: 0, stopAt: 0, rate: 1, raf: 0
+      qi: 0, first: [], kept: [], asks: 0, at: 0, stopAt: 0, rate: 1, raf: 0, said: {}
     };
     el.escOverlay.hidden = false;
     document.body.classList.add("esc-open");
@@ -22480,7 +22545,7 @@
       var more = progEl("button", "chip aud-take-new", busy ? t("aud_take_busy") : t("aud_take_new", { k: progNum(elCredits(elevenSpoken(texts[i], tag).length)) }));
       more.type = "button";
       more.setAttribute("aria-disabled", busy ? "true" : "false");
-      more.addEventListener("click", function () { ask({ action: "eleven_retake", ctx: { ids: [], before: texts.slice(Math.max(0, i - 3), i).join(" "), after: texts[i + 1] || "" } }); });
+      more.addEventListener("click", function () { ask({ action: "eleven_retake" }); });
       row.appendChild(more);
       if (bad) row.appendChild(progEl("span", "aud-bad", bad)).setAttribute("role", "status");
       if (had) more.focus({ preventScroll: true });
@@ -22575,9 +22640,9 @@
     return yes ? yes.x : found.length && left.length === 1 ? left[0] : null;
   }
   window.voseAudio = { to: function (id, heard) { var x = audTo(AUDIOS.filter(function (a) { return a.id === id; })[0], heard); return x ? x.is : null; }, state: audState, pick: function () { return (audPick() || {}).id || null; },
-    now: function () { var p = escPlay && escPlay.aud ? escPlay : null; return p ? { id: p.aud.id, at: p.at, on: audOn(p), dur: p.track ? p.track.dur : 0, segs: p.track ? p.track.segs : [], voice: p.how.vk, read: p.how.read, rate: escAudio.playbackRate, stopAt: p.stopAt } : null; },
+    now: function () { var p = escPlay && escPlay.aud ? escPlay : null; return p ? { id: p.aud.id, at: p.at, on: audOn(p), dur: p.track ? p.track.dur : 0, segs: p.track ? p.track.segs : [], voice: p.how.vk, read: p.how.read, rate: escAudio.playbackRate, stopAt: p.stopAt, src: p.track ? p.track.src : "" } : null; },
     units: function () { return audUnits().map(function (u) { return u.vk + "|" + u.sc.id + "|" + u.role + "|" + u.texts.length + "|" + u.chars; }); },
-    order: function (id) { return audUnits().filter(function (u) { return u.aud === id; }).map(function (u) { return u.order; })[0]; }, trim: audTrim, loud: audLoud, under: audUnder }; // tests
+    said: function (es) { return audSaid(escPlay, es); }, trim: audTrim, loud: audLoud, under: audUnder, sound: audSound }; // tests
 
   function audReply(p) {
     var say = p.aud.say, all = say.to.reduce(function (n, x) { return n.concat(x.ways); }, []);
@@ -22688,6 +22753,7 @@
   function audClose(p) {
     cancelAnimationFrame(p.raf);
     escStopAudio();
+    Object.keys(p.said).forEach(function (k) { p.said[k].then(function (r) { if (/^blob:/.test(r.src) && r.segs) URL.revokeObjectURL(r.src); }, function () {}); });
     el.escOverlay.classList.remove("is-audio", "is-top");
     el.escChat.setAttribute("aria-live", "polite");
     // back to where it was opened from, for the keyboard (the page is drawn again first)
