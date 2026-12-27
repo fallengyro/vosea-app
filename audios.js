@@ -7,15 +7,23 @@
 //   list: [{
 //     id, level  the id is for good: it's in the practice history
 //     who, sub   who sends it: the name, and who they are
-//     voice      elena or tomas, until the premium one is made
-//     premium    the premium voice that suits who's talking (2026-12-27):
-//                valeria (young, cheerful), mariana (deep, clear, firm but
-//                sweet), agustin (natural, for a casual chat) or diego (warm,
-//                for telling, explaining and selling). The same gender as voice
-//     mood       how the premium voice reads all of it, in English: one or
-//                two words (2026-12-27). It goes in front of every line, and
-//                after a long one the voice says some words twice. Flor's was
-//                made before that and came out fine
+//     voice      elena or tomas, until there's a better one
+//     file, by   the message comes with its recording (2026-12-27):
+//                audios/<id>.mp3, with all they say one thing after another
+//                (the lines, the two answers, and otra and fin at the end).
+//                file is where each one starts in it, in seconds, and at the
+//                end where the last one stops: always in the middle of a
+//                silence. by is whose voice it is. A new recording needs the
+//                same text as here, and its own times
+//     usted      true when they call you usted: they have their own otra and fin
+//     premium    without a recording, the premium voice that suits who's
+//                talking (2026-12-27): valeria (young, cheerful), mariana
+//                (deep, clear, firm but sweet), agustin (natural, for a casual
+//                chat) or diego (warm, for telling, explaining and selling).
+//                The same gender as voice
+//     mood       how it's read in either, in English: one or two words
+//                (2026-12-27). It goes in front of every line, and after a
+//                long one the voice says some words twice
 //     tag        only in the first two: how they were read before the effects
 //     place      what's heard behind, if anything (AUD_PLACES in app.js)
 //     lines      what they say, a sentence or two each:
@@ -42,6 +50,7 @@
 //       es, v, en  what they say back
 //   }],
 //   otra, fin    when they can't make out your reply, and the second time
+//   usted        the same two, from whoever calls you usted
 // }
 // Texts are { es, en }, or one text when it's the same in both. Nothing is
 // gender-marked toward the learner.
@@ -50,7 +59,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "caro-jardin", "level": "A2",
       "who": "Caro", "sub": { "es": "la mamá de Juli, del jardín", "en": "Juli's mom, from preschool" },
-      "voice": "elena", "premium": "valeria", "tag": "casual, friendly", "mood": "casual, warm",
+      "voice": "elena", "by": "Valeria", "file": [0.0, 4.32, 10.32, 15.84, 21.92, 27.76, 31.92, 35.44, 39.12, 43.12], "tag": "casual, friendly", "mood": "casual, warm",
       "lines": [
         { "es": "¡Hola! ¿Cómo andás? Che, te aviso por si no viste el grupo.",
           "v": "[cheerful] ¡Hola! ¿Cómo andás? Che, te aviso por si no viste el grupo.",
@@ -94,7 +103,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "daniel-plomero", "level": "A2",
       "who": "Daniel", "sub": { "es": "el plomero", "en": "the plumber" },
-      "voice": "tomas", "premium": "diego", "tag": "casual, friendly", "mood": "friendly, unhurried",
+      "voice": "tomas", "by": "Diego", "file": [0.0, 4.8, 9.76, 14.32, 19.84, 27.2, 30.48, 34.96, 38.32, 42.08, 45.76], "tag": "casual, friendly", "mood": "friendly, unhurried",
       "lines": [
         { "es": "Hola, ¿qué tal? Te habla Daniel, el plomero, por la canilla de la cocina.",
           "en": "Hi, how are you? This is Daniel, the plumber, about the kitchen faucet.",
@@ -142,7 +151,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "lu-cena", "level": "A2",
       "who": "Lu", "sub": { "es": "una amiga", "en": "a friend" },
-      "voice": "elena", "premium": "valeria", "mood": "hoarse, tired",
+      "voice": "elena", "by": "Valeria", "file": [0.0, 7.12, 13.76, 20.56, 27.2, 35.2, 42.16, 49.44, 55.92, 61.52, 65.76, 70.8], "mood": "hoarse, tired",
       "lines": [
         { "es": "Hola, ¿cómo estás? Perdoná la voz, estoy re engripada.",
           "v": "[coughs] Hola, ¿cómo estás? [sniffles] Perdoná la voz, estoy RE engripada.",
@@ -192,7 +201,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "lucas-pedido", "level": "A2",
       "who": "Lucas", "sub": { "es": "el repartidor", "en": "the delivery guy" },
-      "voice": "tomas", "premium": "agustin", "mood": "hurried, friendly",
+      "voice": "tomas", "by": "Agustín", "file": [0.0, 5.92, 12.4, 18.48, 23.84, 28.24, 33.36, 37.52, 41.28, 45.2, 48.64, 51.92], "mood": "hurried, friendly",
       "place": "calle",
       "lines": [
         { "es": "Hola, ¿qué tal? Te traigo el pedido. Estoy abajo, en la puerta, pero no anda el timbre.",
@@ -244,7 +253,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "susana-vecina", "level": "A2",
       "who": "Susana", "sub": { "es": "la vecina del cuarto B", "en": "the neighbor in 4B" },
-      "voice": "elena", "premium": "mariana", "mood": "warm, chatty",
+      "voice": "elena", "by": "Gladys", "file": [0.0, 4.88, 11.92, 22.0, 27.52, 33.2, 38.32, 45.52, 50.96, 54.64, 58.64, 62.64], "mood": "warm, chatty",
       "place": "casa",
       "lines": [
         { "es": "¡Hola! ¿Cómo te va? Soy Susana, la vecina del cuarto B.",
@@ -293,7 +302,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "fede-futbol", "level": "A2",
       "who": "Fede", "sub": { "es": "un amigo", "en": "a friend" },
-      "voice": "tomas", "premium": "agustin", "mood": "energetic, friendly",
+      "voice": "tomas", "by": "Agustín", "file": [0.0, 5.6, 10.88, 15.92, 21.12, 26.0, 30.24, 36.08, 40.32, 44.08, 47.84, 51.36], "mood": "energetic, friendly",
       "lines": [
         { "es": "¡Hola! ¿Todo bien? Che, ¿te prendés a un fútbol esta noche? Nos falta uno.",
           "v": "[excited] ¡Hola! ¿Todo bien? Che, ¿te prendés a un fútbol esta noche? [pleading] Nos falta UNO.",
@@ -344,7 +353,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "vicky-cumple", "level": "A2",
       "who": "Vicky", "sub": { "es": "la mamá de Olivia", "en": "Olivia's mom" },
-      "voice": "elena", "premium": "valeria", "mood": "cheerful, busy",
+      "voice": "elena", "by": "Valeria", "file": [0.0, 5.2, 10.72, 15.36, 22.32, 27.12, 32.48, 38.0, 42.64, 47.6, 51.12, 54.56], "mood": "cheerful, busy",
       "lines": [
         { "es": "¡Hola! Soy Vicky, la mamá de Olivia. ¿Sabés que el sábado cumple cinco?",
           "v": "[excited] ¡Hola! Soy Vicky, la mamá de Olivia. ¿Sabés que el sábado cumple CINCO?",
@@ -394,7 +403,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "ramon-encargado", "level": "A2",
       "who": "Ramón", "sub": { "es": "el encargado del edificio", "en": "the building super" },
-      "voice": "tomas", "premium": "diego", "mood": "polite, matter-of-fact",
+      "usted": true, "voice": "tomas", "by": "Diego", "file": [0.0, 6.08, 11.12, 17.92, 22.96, 29.44, 36.32, 40.96, 45.2, 49.28, 53.36, 57.28], "mood": "polite, matter-of-fact",
       "place": "vereda",
       "lines": [
         { "es": "Buenas, ¿cómo le va? Habla Ramón, el encargado. Le aviso un par de cosas.",
@@ -445,16 +454,15 @@ window.VOSEA_AUDIOS = {
     {
       "id": "flor-sala", "level": "A2",
       "who": "Flor", "sub": { "es": "la seño de Benja", "en": "Benja's preschool teacher" },
-      "voice": "elena", "premium": "mariana", "mood": "soft, calm, speaking quietly near sleeping children",
+      "voice": "elena", "by": "Neidi", "file": [0, 6.8, 11.36, 16, 23.6, 30, 34.56, 40, 43.68, 48.96, 52.64, 56.56], "mood": "calm, caring",
       "lines": [
         { "es": "Hola, ¿cómo estás? Soy Flor, la seño de Benja. No te asustes, no es nada grave.",
-          "v": "[softly] Hola, ¿cómo estás? Soy Flor, la seño de Benja. [reassuring] No te asustes, no es nada grave.",
+          "v": "Hola, ¿cómo estás? Soy Flor, la seño de Benja. [reassuring] No te asustes, no es nada grave.",
           "en": "Hi, how are you? It's Flor, Benja's teacher. Don't worry, it's nothing serious.",
           "keep": [{ "phrase": "No te asustes", "definition": "don't be scared, don't worry", "function": "cortesía", "example": "No te asustes, es solo el viento." }] },
-        { "es": "Te hablo bajito porque están durmiendo la siesta.",
-          "v": "[whispers] Te hablo bajito porque están durmiendo la siesta.",
-          "en": "I'm talking quietly because they're having their nap.",
-          "keep": [{ "word": "bajito", "definition": "quietly, in a low voice; (adj.) short, low", "part_of_speech": "adverbio", "gender": "", "register": "coloquial", "example": "Hablá bajito, que el bebé duerme." }] },
+        { "es": "Te mando un audio y no te llamo porque están durmiendo la siesta.",
+          "en": "I'm sending you a voice message instead of calling because they're taking their nap.",
+          "keep": [{ "phrase": "Te mando un audio", "definition": "I'll send you a voice message", "function": "otro", "example": "Ahora no puedo hablar. Después te mando un audio." }] },
         { "es": "Te aviso que Benja casi no comió, y dice que le duele la panza.",
           "v": "[concerned] Te aviso que Benja casi no comió, y dice que le duele la panza.",
           "en": "I'm letting you know that Benja hardly ate, and he says his tummy hurts.",
@@ -464,14 +472,14 @@ window.VOSEA_AUDIOS = {
           "en": "I took his temperature and it's thirty-seven and a half. It's not much, but he's a bit under the weather.",
           "keep": [{ "phrase": "Está medio caído", "definition": "he's a bit under the weather", "function": "otro", "register": "coloquial", "notes": "medio = un poco", "example": "El nene está medio caído, capaz tiene algo." }] },
         { "es": "¿Podés venir a buscarlo un rato antes? Salimos a las cuatro, pero si venís a las tres, mejor.",
-          "v": "[gently] ¿Podés venir a buscarlo un rato antes? Salimos a las cuatro, pero si venís a las TRES, mejor.",
+          "v": "[kindly] ¿Podés venir a buscarlo un rato antes? Salimos a las cuatro, pero si venís a las TRES, mejor.",
           "en": "Can you come and get him a bit early? We finish at four, but if you come at three, even better." },
         { "es": "Y traeme una muda de ropa para la mochila, que ayer usamos la que tenía.",
           "en": "And bring me a change of clothes for his backpack, because we used the one he had yesterday.",
           "keep": [{ "word": "muda de ropa", "definition": "change of clothes", "part_of_speech": "sustantivo", "gender": "femenino", "example": "Siempre llevo una muda de ropa para los chicos." },
             { "word": "mochila", "definition": "backpack", "part_of_speech": "sustantivo", "gender": "femenino", "example": "Dejé el celular en la mochila." }] },
         { "es": "Cualquier cosa, llamame al jardín, que el celular lo dejo en silencio. ¡Gracias!",
-          "v": "[whispers] Cualquier cosa, llamame al jardín, que el celular lo dejo en silencio. ¡Gracias!",
+          "v": "Cualquier cosa, llamame al jardín, que el celular lo dejo en silencio. [warmly] ¡Gracias!",
           "en": "If you need anything, call me at the preschool, because I keep my cell on silent. Thanks!" }
       ],
       "q": [
@@ -484,17 +492,17 @@ window.VOSEA_AUDIOS = {
         "to": [
           { "is": "no", "sure": "a las cuatro", "has": "mi suegra|la abuela|el abuelo|mi (?:marido|mujer|mama|papa)", "did": { "es": "Que no llego a las tres", "en": "That I can't make it at three" },
             "ways": ["A las tres no llego. ¿Puede ir la abuela?", "Estoy trabajando. Voy a las cuatro.", "Uy, no puedo salir antes.", "No llego, pero va mi suegra."],
-            "es": "No te preocupes, se queda conmigo hasta que lleguen.", "v": "[softly] No te preocupes, se queda conmigo hasta que lleguen.", "en": "Don't worry, he'll stay with me until someone gets here." },
+            "es": "No te preocupes, se queda conmigo hasta que lleguen.", "v": "[reassuring] No te preocupes, se queda conmigo hasta que lleguen.", "en": "Don't worry, he'll stay with me until someone gets here." },
           { "is": "yes", "has": "a las tres|salgo|voy|paso a buscar|lo busco|estoy ahi", "did": { "es": "Que voy a las tres", "en": "That I'll be there at three" },
             "ways": ["Dale, a las tres estoy ahí.", "Sí, salgo para allá.", "Sí, ahora voy. ¡Gracias, Flor!", "Perfecto, lo paso a buscar a las tres."],
-            "es": "Buenísimo. No toques el timbre, que se despiertan. Yo te abro.", "v": "[whispers] Buenísimo. No toques el timbre, que se despiertan. Yo te abro.", "en": "Great. Don't ring the bell, or they'll wake up. I'll let you in." }
+            "es": "Buenísimo. No toques el timbre, que se despiertan. Yo te abro.", "v": "[pleased] Buenísimo. No toques el timbre, que se despiertan. Yo te abro.", "en": "Great. Don't ring the bell, or they'll wake up. I'll let you in." }
         ]
       }
     },
     {
       "id": "santi-casa", "level": "A2",
       "who": "Santi", "sub": { "es": "un amigo que vive en Olivos", "en": "a friend who lives in Olivos" },
-      "voice": "tomas", "premium": "agustin", "mood": "cheerful, relaxed",
+      "voice": "tomas", "by": "Agustín", "file": [0.0, 5.6, 11.84, 17.12, 22.88, 28.24, 35.52, 40.08, 43.92, 48.24, 52.08, 55.76], "mood": "cheerful, relaxed",
       "place": "casa",
       "lines": [
         { "es": "¡Hola! Te explico cómo llegar a casa, que el mapa te manda para cualquier lado.",
@@ -545,14 +553,14 @@ window.VOSEA_AUDIOS = {
     {
       "id": "meli-ninera", "level": "A2",
       "who": "Meli", "sub": { "es": "la chica que cuida a los chicos", "en": "the babysitter" },
-      "voice": "elena", "premium": "valeria", "mood": "breathless, apologetic",
+      "voice": "elena", "by": "Valeria", "file": [0.0, 5.76, 10.88, 16.88, 21.6, 27.84, 32.48, 37.52, 42.24, 46.24, 50.0, 53.92], "mood": "breathless, apologetic",
       "place": "calle",
       "lines": [
         { "es": "Hola, soy Meli. Perdoná que te hable así, es que vengo corriendo.",
           "v": "[panting] Hola, soy Meli. Perdoná que te hable así... es que vengo corriendo.",
           "en": "Hi, it's Meli. Sorry for talking like this, I've been running." },
         { "es": "Hay paro de subte, y me enteré recién, cuando vi la estación cerrada.",
-          "v": "[annoyed] Hay PARO de subte, y me enteré recién, cuando vi la estación cerrada.",
+          "v": "Hay paro de SUBTE, [annoyed] y me enteré recién, cuando vi la estación cerrada.",
           "en": "There's a subway strike, and I only just found out, when I saw the station was closed.",
           "keep": [{ "word": "paro", "definition": "strike (people not working, as a protest)", "part_of_speech": "sustantivo", "gender": "masculino", "example": "Mañana hay paro de trenes." },
             { "phrase": "Me enteré", "definition": "I found out", "function": "otro", "example": "Me enteré por el grupo del jardín." }] },
@@ -594,7 +602,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "martin-bici", "level": "A2",
       "who": "Martín", "sub": { "es": "el que vende la bici", "en": "the guy selling the bike" },
-      "voice": "tomas", "premium": "diego", "mood": "easygoing, casual",
+      "voice": "tomas", "by": "Diego", "file": [0.0, 6.64, 12.8, 19.76, 25.84, 31.2, 36.24, 42.24, 47.68, 51.36, 55.44, 59.04], "mood": "easygoing, casual",
       "place": "casa",
       "lines": [
         { "es": "Hola, ¿qué tal? Soy Martín, el de la bici. Recién vi tu mensaje. Sí, todavía la tengo.",
@@ -644,7 +652,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "paula-profe", "level": "A2",
       "who": "Paula", "sub": { "es": "la profe de castellano", "en": "the Spanish teacher" },
-      "voice": "elena", "premium": "mariana", "mood": "warm, encouraging",
+      "voice": "elena", "by": "Julieta", "file": [0.0, 6.4, 12.96, 17.84, 23.04, 28.0, 34.64, 38.72, 42.0, 46.48, 50.08, 53.84], "mood": "warm, encouraging",
       "lines": [
         { "es": "¡Hola! Soy Paula, la profe de castellano. ¡Te felicito! Hoy hablaste un montón.",
           "v": "[cheerful] ¡Hola! Soy Paula, la profe de castellano. [proud] ¡Te FELICITO! Hoy hablaste un MONTÓN.",
@@ -667,7 +675,7 @@ window.VOSEA_AUDIOS = {
           "keep": [{ "word": "nomás", "definition": "just, only; go ahead (after a command)", "part_of_speech": "adverbio", "gender": "", "register": "coloquial", "example": "Pasá nomás, está abierto." },
             { "phrase": "Si te equivocás", "definition": "if you make a mistake", "function": "otro", "example": "Si te equivocás, empezá de nuevo." }] },
         { "es": "Ah, y el jueves empezamos media hora más tarde, a las siete y media, porque tengo dentista.",
-          "v": "Ah, y el jueves empezamos media hora más tarde, a las siete y media, [groans] porque tengo dentista.",
+          "v": "[remembering] Ah, y el jueves empezamos media hora más tarde, a las siete y media, [groans] porque tengo dentista.",
           "en": "Oh, and on Thursday we start half an hour later, at seven thirty, because I have a dentist appointment." },
         { "es": "¿Te sirve igual ese horario? Avisame. ¡Que descanses!",
           "v": "[curious] ¿Te sirve igual ese horario? Avisame. [warmly] ¡Que descanses!",
@@ -695,7 +703,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "guille-natacion", "level": "A2",
       "who": "Guille", "sub": { "es": "el profe de natación de los chicos", "en": "the kids' swimming teacher" },
-      "voice": "tomas", "premium": "agustin", "mood": "upbeat, friendly",
+      "voice": "tomas", "by": "Agustín", "file": [0.0, 4.8, 12.16, 16.24, 20.88, 27.76, 33.6, 38.56, 42.16, 46.72, 50.56, 53.92], "mood": "upbeat, friendly",
       "lines": [
         { "es": "¡Hola, familias! ¿Cómo están? Soy Guille, el profe de natación.",
           "v": "[cheerful] ¡Hola, familias! ¿Cómo están? Soy Guille, el profe de natación.",
@@ -746,7 +754,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "marisa-turno", "level": "A2",
       "who": "Marisa", "sub": { "es": "la secretaria de la pediatra", "en": "the pediatrician's receptionist" },
-      "voice": "elena", "premium": "mariana", "mood": "polite, professional",
+      "usted": true, "voice": "elena", "by": "Agustina", "file": [0.0, 5.6, 10.96, 15.6, 21.2, 26.88, 32.88, 37.68, 41.68, 46.8, 50.88, 54.96], "mood": "polite, professional",
       "place": "consultorio",
       "lines": [
         { "es": "Hola, buenas tardes. Le habla Marisa, del consultorio de la doctora Ferrari, la pediatra.",
@@ -795,7 +803,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "ruben-taller", "level": "B1",
       "who": "Rubén", "sub": { "es": "el mecánico", "en": "the mechanic" },
-      "voice": "tomas", "premium": "agustin", "mood": "gruff, friendly",
+      "voice": "tomas", "by": "Agustín", "file": [0.0, 9.12, 14.96, 20.72, 27.84, 33.36, 40.4, 44.88, 49.44, 53.52, 57.12, 60.56], "mood": "gruff, friendly",
       "lines": [
         { "es": "Hola, ¿qué tal? Rubén, del taller. Ya estuve mirando tu auto. ¡Pará un poco con eso, Cacho! Perdón.",
           "v": "Hola, ¿qué tal? Rubén, del taller. Ya estuve mirando tu auto. [hammering on metal] [shouts] ¡Pará un poco con eso, CACHO! [sighs] Perdón.",
@@ -847,10 +855,10 @@ window.VOSEA_AUDIOS = {
     {
       "id": "sole-reunion", "level": "B1",
       "who": "Sole", "sub": { "es": "una compañera de trabajo", "en": "a coworker" },
-      "voice": "elena", "premium": "valeria", "mood": "whispering, amused",
+      "voice": "elena", "by": "Valeria", "file": [0.0, 4.16, 10.96, 16.8, 22.56, 27.76, 32.72, 39.36, 44.32, 48.48, 52.16, 56.0], "mood": "discreet, amused",
       "lines": [
         { "es": "Che, te hablo bajito porque estoy en la reunión. ¿Dónde estás?",
-          "v": "[whispers] Che, te hablo bajito porque estoy en la reunión. ¿Dónde ESTÁS?",
+          "v": "[clearly] Che, te hablo bajito porque estoy en la reunión. ¿Dónde ESTÁS?",
           "en": "Hey, I'm talking quietly because I'm in the meeting. Where are you?" },
         { "es": "Al final empezó a las tres, no a las tres y media. Recién entró el jefe y ya preguntó por vos.",
           "v": "Al final empezó a las TRES, no a las tres y media. [nervous] Recién entró el jefe y ya preguntó por vos.",
@@ -870,7 +878,7 @@ window.VOSEA_AUDIOS = {
           "en": "Careful, it's not on ten, it's on eleven. They're fixing the AC on ten.",
           "keep": [{ "word": "aire", "definition": "air; (short for «aire acondicionado») air conditioning", "part_of_speech": "sustantivo", "gender": "masculino", "example": "Abrí la ventana, que falta aire. / Prendé el aire, que hace calor." }] },
         { "es": "Entrá por la puerta de atrás, sentate al lado mío y hacé como si nada.",
-          "v": "[conspiratorial] Entrá por la puerta de atrás, sentate al lado mío, y hacé como si nada.",
+          "v": "[playful] Entrá por la puerta de atrás, sentate al lado mío, y hacé como si nada.",
           "en": "Come in through the back door, sit next to me and act like nothing happened.",
           "keep": [{ "phrase": "como si nada", "definition": "as if nothing had happened", "function": "otro", "example": "Se cayó, se levantó y siguió como si nada." }] },
         { "es": "¿Llegás en diez minutos, o les digo que se te complicó? Uy, me están mirando. ¡Chau!",
@@ -887,7 +895,7 @@ window.VOSEA_AUDIOS = {
         "to": [
           { "is": "no", "sure": "media hora|una hora|veinte minutos|recien salgo|se me complico|me cubris|decile|enferm|me quede", "did": { "es": "Que no llego", "en": "That I won't make it" },
             "ways": ["No llego, estoy en el subte.", "Me falta media hora. ¿Me cubrís?", "Uy, recién salgo de casa.", "No, deciles que se me complicó."],
-            "es": "Uh… Bueno, les digo algo. Vos vení igual.", "v": "[sighs] Uh... Bueno, les digo algo. [whispers] Vos vení igual.", "en": "Ugh… OK, I'll tell them something. Come anyway." },
+            "es": "Uh… Bueno, les digo algo. Vos vení igual.", "v": "[sighs] Uh... Bueno, les digo algo. Vos vení igual.", "en": "Ugh… OK, I'll tell them something. Come anyway." },
           { "is": "yes", "has": "en (?:diez|cinco|dos)|(?:diez|cinco|dos) minutos|llego|llegando|en el ascensor|en la (?:esquina|puerta|entrada)|abajo|subiendo|entrando|(?:ya|ahi) (?:subo|entro|estoy|voy)|guardame", "did": { "es": "Que ya llego", "en": "That I'm almost there" },
             "ways": ["Sí, en diez estoy ahí.", "Estoy en el ascensor.", "Ya llego, guardame un lugar.", "Sí, estoy en la esquina."],
             "es": "¡Buenísimo! Apurate, que Gastón ya está terminando.", "v": "[excited] ¡Buenísimo! Apurate, que Gastón ya está terminando.", "en": "Great! Hurry up, Gastón's almost done." }
@@ -897,7 +905,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "pablo-depto", "level": "B1",
       "who": "Pablo", "sub": { "es": "el de la inmobiliaria", "en": "the real estate agent" },
-      "voice": "tomas", "premium": "diego", "mood": "smooth, upbeat",
+      "voice": "tomas", "by": "Diego", "file": [0.0, 5.76, 13.6, 19.84, 26.16, 32.56, 37.36, 43.44, 47.04, 50.88, 54.48, 58.24], "mood": "smooth, upbeat",
       "place": "vereda",
       "lines": [
         { "es": "Hola, ¿cómo estás? Te habla Pablo, de la inmobiliaria, por el departamento de Villa Crespo.",
@@ -950,7 +958,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "graciela-depto", "level": "B1",
       "who": "Graciela", "sub": { "es": "la dueña del departamento", "en": "the landlady" },
-      "voice": "elena", "premium": "mariana", "mood": "polite, embarrassed",
+      "voice": "elena", "by": "Carolina", "file": [0.0, 6.24, 13.6, 20.64, 27.76, 36.88, 43.68, 48.8, 53.52, 58.48, 62.32, 66.72], "mood": "polite, embarrassed",
       "place": "casa",
       "lines": [
         { "es": "Hola, buen día. Habla Graciela, la dueña del departamento. ¿Cómo andan por ahí?",
@@ -968,8 +976,8 @@ window.VOSEA_AUDIOS = {
           "v": "Después hay que dejar la ventana abierta y NO usar la ducha hasta el otro día. [apologetic] Es un LÍO, ya sé.",
           "en": "Afterwards you have to leave the window open and not use the shower until the next day. It's a hassle, I know.",
           "keep": [{ "word": "lío", "definition": "mess, hassle; trouble", "part_of_speech": "sustantivo", "gender": "masculino", "example": "¡Qué lío hay en esta pieza!" }] },
-        { "es": "Y lo otro… a partir del mes que viene sube el alquiler, por el índice. Queda en seiscientos ochenta mil.",
-          "v": "[sighs] Y lo otro... a partir del mes que viene sube el alquiler, por el índice. Queda en... seiscientos ochenta mil.",
+        { "es": "Y lo otro: a partir del mes que viene sube el alquiler, por el índice. Queda en seiscientos ochenta mil.",
+          "v": "Y lo otro: a partir del mes que viene sube el alquiler, por el índice. [sighs] Queda en... seiscientos ochenta mil.",
           "en": "And the other thing… starting next month the rent goes up, because of the index. It'll be six hundred and eighty thousand.",
           "keep": [{ "word": "alquiler", "definition": "rent", "part_of_speech": "sustantivo", "gender": "masculino", "example": "Pago el alquiler del uno al cinco." }] },
         { "es": "Las expensas siguen igual, por suerte. Si tenés alguna duda, me llamás y lo charlamos.",
@@ -1001,7 +1009,7 @@ window.VOSEA_AUDIOS = {
     {
       "id": "juanchi-celular", "level": "B1",
       "who": "Juanchi", "sub": { "es": "un amigo, con una anécdota", "en": "a friend, with a story to tell" },
-      "voice": "tomas", "premium": "diego", "mood": "amused, playful",
+      "voice": "tomas", "by": "Diego", "file": [0.0, 4.72, 12.08, 20.24, 27.44, 33.76, 40.48, 47.6, 51.44, 56.08, 60.16, 64.16], "mood": "amused, playful",
       "place": "bar",
       "lines": [
         { "es": "¡No sabés lo que me pasó! Escuchá, que te vas a reír.",
@@ -1052,5 +1060,9 @@ window.VOSEA_AUDIOS = {
     }
   ],
   "otra": { "es": "¿Cómo? Se escuchó cortado. ¿Me lo repetís?", "v": "[confused] ¿Cómo? Se escuchó cortado. ¿Me lo repetís?", "en": "What? It came through choppy. Can you say that again?" },
-  "fin": { "es": "Bueno, dale, después hablamos. ¡Chau, chau!", "v": "Bueno, dale, después hablamos. [warmly] ¡Chau, chau!", "en": "OK, well, let's talk later. Bye!" }
+  "fin": { "es": "Bueno, dale, después hablamos. ¡Chau, chau!", "v": "Bueno, dale, después hablamos. [warmly] ¡Chau, chau!", "en": "OK, well, let's talk later. Bye!" },
+  "usted": {
+    "otra": { "es": "¿Perdón? Se escuchó cortado. ¿Me lo repite, por favor?", "v": "[confused] ¿Perdón? Se escuchó cortado. ¿Me lo repite, por favor?", "en": "Sorry? It came through choppy. Could you say that again, please?" },
+    "fin": { "es": "Bueno, no hay problema, después hablamos. ¡Hasta luego!", "v": "Bueno, no hay problema, después hablamos. [warmly] ¡Hasta luego!", "en": "OK, no problem, we'll talk later. Goodbye!" }
+  }
 };

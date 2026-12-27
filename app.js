@@ -850,7 +850,7 @@
       aud_next: "Otro audio",
       flash_next_audio: "Escuchar un audio de {name}",
       el_aud_title: "Audios",
-      el_aud_note: "Los mensajes de voz de Jugar, cada uno en la voz que mejor le queda a quien habla, con risas, susurros y pausas. Generá uno y escuchalo antes de seguir con el resto. Hasta que esté, suena con Elena o Tomás.",
+      el_aud_note: "Los mensajes de voz de Jugar que todavía no tienen su grabación, cada uno en la voz que mejor le queda a quien habla. Generá uno y escuchalo antes de seguir con el resto. Hasta que esté, suena con Elena o Tomás.",
       el_aud_go: "Generar todos los Audios (≈ {k} créditos)",
       el_aud_one: "Generar",
       el_aud_one_aria: "Generar {name}",
@@ -2529,7 +2529,7 @@
       aud_next: "Another one",
       flash_next_audio: "Hear a voice message from {name}",
       el_aud_title: "Audios",
-      el_aud_note: "The voice messages in Jugar, each in the voice that suits whoever is talking, with laughs, whispers and pauses. Generate one and listen to it before you go on with the rest. Until it's made, Elena or Tomás plays.",
+      el_aud_note: "The voice messages in Jugar that don't have their recording yet, each in the voice that suits whoever is talking. Generate one and listen to it before you go on with the rest. Until it's made, Elena or Tomás plays.",
       el_aud_go: "Generate all the Audios (≈ {k} credits)",
       el_aud_one: "Generate",
       el_aud_one_aria: "Generate {name}",
@@ -4615,6 +4615,7 @@
       }
     });
     AUDIOS.forEach(function (a) {
+      if (a.file) return; // it comes with its recording
       audScene(a).steps.forEach(function (st) {
         var v = TTS_VOICES[a.voice], text = st.es[0];
         if (st.r === "x" && !seen[v + "\u0000" + text]) { seen[v + "\u0000" + text] = true; out.push({ text: text, voice: v }); }
@@ -5146,7 +5147,8 @@
       });
       var oa = uNode("div", "form-actions"); oa.appendChild(ogo); sec.appendChild(oa);
     }
-    // the audios (2026-12-26), each in its own voice
+    // the audios (2026-12-26) that don't come with their recording, each in
+    // its own voice
     var au = audUnits(), aTodo = au.filter(function (u) { return elevenUnitsReady[u.vk + "|" + u.sc.id + "|" + u.role] !== u.sig; }), aChars = 0, al = uNode("ul", "el-units el-audios");
     au.forEach(function (u) {
       var ready = aTodo.indexOf(u) === -1, li = uNode("li", "el-unit" + (ready ? " is-ready" : "") + (run && run.cur === u.sc.id + "|" + u.role ? " is-now" : ""));
@@ -7303,7 +7305,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "272";
+  var VOSEA_BUILD = "274";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -14482,7 +14484,10 @@
     if (!OAC) return Promise.reject(new Error("no_audio_context"));
     var ctx;
     try { ctx = new OAC(1, 1, rate || 44100); } catch (e) { ctx = new OAC(1, 1, 44100); } // an old Safari takes no less
-    return new Promise(function (resolve, reject) { ctx.decodeAudioData(ab, resolve, reject); });
+    return new Promise(function (resolve, reject) {
+      var also = ctx.decodeAudioData(ab, resolve, reject); // newer browsers give a promise too, and it fails on its own
+      if (also && also.catch) also.catch(function () {});
+    });
   }
   function wavePeaksFrom(buf) {
     var data = buf.getChannelData(0), win = Math.max(1, Math.round(buf.sampleRate * WAVE_STEP_S)), out = [];
@@ -21947,6 +21952,8 @@
   // the same words for the premium voice, with their effects ([laughs],
   // [whispers]…) and the message's mood. Only "v" is made now: the first two
   // had been made without effects, and that one plays until "v" is there.
+  // Every message comes with its recording, already read that way, so there's
+  // nothing to make (audFile). Making one is for a new one without it.
   //
   // The first answer to each question is logged like a card (item_kind
   // "topic", item_key "audio-<id>", form_key "q0", "q1"…) and the reply too
@@ -21958,9 +21965,14 @@
 
   function audTitle(a) { return t("aud_from", { name: a.who }); }
   var audScenes = {};
+  // «¿Cómo?» and the goodbye, for when they can't make out your reply:
+  // { otra, fin }. Whoever calls you usted has their own
+  function audAgain(a) { return a.usted ? window.VOSEA_AUDIOS.usted : window.VOSEA_AUDIOS; }
+  // all they say: the message, the answers and those two
+  function audAll(a) { return a.lines.concat(a.say ? a.say.to.concat(audAgain(a).otra, audAgain(a).fin) : []); }
   function audScene(a) {
     if (!audScenes[a.id]) {
-      var V = window.VOSEA_AUDIOS, said = a.lines.concat(a.say ? a.say.to.concat(V.otra, V.fin) : []), name = { es: a.who, en: a.who };
+      var said = audAll(a), name = { es: a.who, en: a.who };
       audScenes[a.id] = { id: "audio-" + a.id, audio: true, name: name,
         roles: [{ key: "x", voice: a.voice, tag: a.tag, name: name, sub: a.sub }, { key: "v", voice: a.voice, tag: a.mood, name: name, sub: a.sub }],
         steps: said.map(function (l) { return { r: "x", es: [l.es] }; }).concat(said.map(function (l) { return { r: "v", es: [audText(l, "v")] }; })) };
@@ -21975,13 +21987,15 @@
   // each message to make: what it says, and what they can answer
   function audUnits() {
     return AUDIOS.map(function (a) {
-      var vk = audPremium(a);
+      var vk = a.file ? null : audPremium(a);
       return vk ? Object.assign(elevenUnit(audScene(a), "v", vk), { aud: a.id, name: a.who + ", " + topicText(a.sub) }) : null;
     }).filter(Boolean);
   }
-  // { vk, read }: its premium voice once all its lines are made. Until then,
-  // the one it was made in before, if it was; or Elena or Tomás
-  function audVoice(a) {
+  // { vk, read }: its recording, if it comes with one. If not (or it couldn't
+  // be fetched: made), its premium voice once all its lines are made. Until
+  // then, the one it was made in before, if it was; or Elena or Tomás
+  function audVoice(a, made) {
+    if (a.file && !made) return { vk: a.voice, read: "v", file: true };
     var sc = audScene(a), g = audByG(a);
     return [{ vk: audPremium(a), read: "v" }, { vk: g, read: "v" }, { vk: g, read: "x" }].filter(function (o) { return escElevenReady(sc, o.read, o.vk); })[0] || { vk: a.voice, read: "x" };
   }
@@ -21991,11 +22005,11 @@
   // One of the things they say on its own (an answer, «¿Cómo?», a goodbye),
   // by its text: all a bubble knows. It sounds like the message did.
   function audSaid(p, es) {
-    var V = window.VOSEA_AUDIOS, l = p.aud.lines.concat(p.aud.say ? p.aud.say.to : [], V.otra, V.fin).filter(function (x) { return x.es === es; })[0] || { es: es };
+    var l = audAll(p.aud).filter(function (x) { return x.es === es; })[0] || { es: es };
     if (!p.said[es]) p.said[es] = audPart(p.aud, l, p.how).then(function (x) { return audMake(p.aud, [x]); }).catch(function (err) {
       console.warn("[audios] an answer as its clip came:", err && err.message);
       delete p.said[es];
-      return audClip(p.aud, l, p.how);
+      return audClip(p.aud, l, p.how.file ? audVoice(p.aud, true) : p.how);
     });
     return p.said[es];
   }
@@ -22069,7 +22083,7 @@
   // audKey -> { src, dur, segs: [{ t0, t1 }], bars }. Each is about 2 MB,
   // so only the last three stay in memory.
   var audTracks = {}, audTracking = {};
-  function audKey(a, how) { return a.id + "|" + how.vk + "|" + how.read; }
+  function audKey(a, how) { return a.id + "|" + (how.file ? "file" : how.vk) + "|" + how.read; }
   function audTrack(a, how) {
     var key = audKey(a, how);
     if (audTracks[key]) return Promise.resolve(audTracks[key]);
@@ -22078,15 +22092,38 @@
     var p = Promise.all(a.lines.map(function (l) { return audPart(a, l, how); })).then(function (parts) { return audMake(a, parts); }).then(function (tk) {
       var old = Object.keys(audTracks).filter(function (k) { return !escPlay || escPlay.track !== audTracks[k]; });
       if (old.length > 2) { URL.revokeObjectURL(audTracks[old[0]].src); delete audTracks[old[0]]; }
+      tk.how = how;
       return (audTracks[key] = tk);
+    });
+    if (how.file) p = p.catch(function (err) {
+      console.warn("[audios] its recording:", err && err.message);
+      return audTrack(a, audVoice(a, true));
     });
     audTracking[key] = p;
     var clear = function () { delete audTracking[key]; };
     p.then(clear, clear);
     return p;
   }
+  // The recording a message comes with: audios/<id>.mp3, everything they say
+  // one thing after another. Only the last one stays in memory.
+  var audLastFile = null; // { id, p }
+  function audFile(a) {
+    if (!audLastFile || audLastFile.id !== a.id) {
+      var mine = audLastFile = { id: a.id, p: fetch("audios/" + a.id + ".mp3").then(function (res) {
+        if (!res.ok) throw new Error("http_" + res.status);
+        return res.arrayBuffer();
+      }).then(function (ab) { return waveDecode(ab, AUD_RATE); }).then(function (buf) { return { rate: buf.sampleRate, data: buf.getChannelData(0) }; }) };
+      mine.p.catch(function () { if (audLastFile === mine) audLastFile = null; }); // it's asked for again next time
+    }
+    return audLastFile.p;
+  }
   // one line's clip, without the silence around it
   function audPart(a, l, how) {
+    if (how.file) return audFile(a).then(function (f) {
+      var i = audAll(a).indexOf(l);
+      if (i === -1) throw new Error("not_in_file");
+      return audTrim(f.data.subarray(Math.round(a.file[i] * f.rate), Math.round(a.file[i + 1] * f.rate)), f.rate, true);
+    });
     return audClip(a, l, how).then(function (r) { return fetch(r.src); }).then(function (res) {
       if (!res.ok) throw new Error("http_" + res.status);
       return res.arrayBuffer();
@@ -22303,6 +22340,8 @@
     audTrack(p.aud, p.how).then(function (tk) {
       if (!escAlive(p)) return;
       p.track = tk;
+      p.how = tk.how; // the answers in the same voice, whichever it was
+      p.voices.x = p.how.vk;
       p.ui.bub.classList.remove("is-loading");
       p.ui.play.disabled = false;
       audHeights(p);
@@ -22492,7 +22531,7 @@
       en.lang = "en";
       add.appendChild(en);
       (l.keep || []).forEach(function (it) { add.appendChild(audKeepRow(p, it)); });
-      if (usageRole.can_view_usage && p.how.read === "v") add.appendChild(audTakes(p, i));
+      if (usageRole.can_view_usage && p.how.read === "v" && !p.how.file) add.appendChild(audTakes(p, i));
       li.appendChild(add);
     }
     // It stays where you tapped it when the one above closes, and then all of
@@ -22640,7 +22679,7 @@
     return yes ? yes.x : found.length && left.length === 1 ? left[0] : null;
   }
   window.voseAudio = { to: function (id, heard) { var x = audTo(AUDIOS.filter(function (a) { return a.id === id; })[0], heard); return x ? x.is : null; }, state: audState, pick: function () { return (audPick() || {}).id || null; },
-    now: function () { var p = escPlay && escPlay.aud ? escPlay : null; return p ? { id: p.aud.id, at: p.at, on: audOn(p), dur: p.track ? p.track.dur : 0, segs: p.track ? p.track.segs : [], voice: p.how.vk, read: p.how.read, rate: escAudio.playbackRate, stopAt: p.stopAt, src: p.track ? p.track.src : "" } : null; },
+    now: function () { var p = escPlay && escPlay.aud ? escPlay : null; return p ? { id: p.aud.id, at: p.at, on: audOn(p), dur: p.track ? p.track.dur : 0, segs: p.track ? p.track.segs : [], voice: p.how.vk, read: p.how.read, file: !!p.how.file, rate: escAudio.playbackRate, stopAt: p.stopAt, src: p.track ? p.track.src : "" } : null; },
     units: function () { return audUnits().map(function (u) { return u.vk + "|" + u.sc.id + "|" + u.role + "|" + u.texts.length + "|" + u.chars; }); },
     said: function (es) { return audSaid(escPlay, es); }, trim: audTrim, loud: audLoud, under: audUnder, sound: audSound }; // tests
 
@@ -22690,7 +22729,7 @@
     var said = speechCleanShown(r.heard_display || r.heard), to = audTo(p.aud, r.heard_display || r.heard) || audTo(p.aud, r.heard);
     if (to) { audAnswer(p, to, r); return; }
     // not clear what you said: they ask, and the second time they leave it
-    var V = window.VOSEA_AUDIOS, last = ++p.asks > 1, cur = p.cur;
+    var V = audAgain(p.aud), last = ++p.asks > 1, cur = p.cur;
     escMine("said", said);
     escTurnPanel("listen");
     p.cur = null;
