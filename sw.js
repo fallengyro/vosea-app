@@ -12,7 +12,7 @@
 // from cache immediately if we have it (fast, works offline), and in the
 // background fetch a fresh copy to store for next time.
 
-var CACHE_NAME = "vosea-shell-v268";
+var CACHE_NAME = "vosea-shell-v269";
 
 var SHELL_FILES = [
   "./",
@@ -21,6 +21,7 @@ var SHELL_FILES = [
   "./temas.js",
   "./lecciones.js",
   "./escenas.js",
+  "./audios.js",
   "./app.js",
   "./config.js",
   "./manifest.webmanifest",

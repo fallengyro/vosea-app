@@ -815,6 +815,38 @@
       play_album_how: "Cómo se ganan",
       play_album_back: "‹ Jugar",
       // Escenas (2026-10-10)
+      aud_title: "Audios",
+      aud_row_def: "Mensajes de voz como los que te mandan acá: los escuchás y después los leés.",
+      aud_row_stat: "{n} de {total}",
+      aud_desc: "Primero lo escuchás, sin texto, y contestás dos preguntas. Después lo leés línea por línea.",
+      aud_from: "Un audio de {name}",
+      aud_hoy_sub: "{n} segundos, {q} preguntas",
+      aud_all: "Todos los audios ›",
+      aud_heard: "Escuchado",
+      aud_quiet: "El modo silencioso está activado: el audio suena igual cuando tocás ▶. Usá auriculares.",
+      aud_speed: "Velocidad: {n}",
+      aud_error: "No se pudo cargar el audio.",
+      aud_q_label: "¿Qué entendiste? · {n} de {total}",
+      aud_again: "Escuchá esa parte otra vez.",
+      aud_read_hint: "Tocá una línea para escucharla sola y ver el inglés.",
+      aud_reply: "Contestarle",
+      aud_finish: "Terminar",
+      aud_ideas: "Ver ideas",
+      aud_skip: "Terminar sin contestar",
+      aud_no_mic: "Decilo en voz alta. ¿Qué le dijiste?",
+      aud_eg: "Por ejemplo",
+      aud_end: "Listo",
+      aud_end_all: "Entendiste todo",
+      aud_end_some: "Entendiste {n} de {total} a la primera",
+      aud_end_tip: "Escuchalo una vez más: ahora vas a entender más.",
+      aud_kept_one: "Sumaste {list}: vuelve en tu próxima práctica.",
+      aud_kept: "Sumaste {list}: vuelven en tu próxima práctica.",
+      aud_next: "Otro audio",
+      flash_next_audio: "Escuchar un audio de {name}",
+      oido_row_def: "Solo escuchar, también con el teléfono bloqueado: las respuestas de las escenas, en inglés y en cuatro voces.",
+      el_aud_title: "Audios",
+      el_aud_note: "Los mensajes de voz de Jugar, con Valeria o Agustín según quién habla. Hasta que estén, suenan con Elena y Tomás.",
+      el_aud_go: "Generar Audios (≈ {k} créditos)",
       esc_title: "Escenas",
       esc_row_def: "Conversaciones cortas de todos los días, hablando.",
       esc_row_stat: "{n} de {total} · ★ {stars}",
@@ -1217,7 +1249,7 @@
       warm_set_precios: "Precios",
       warm_set_hora: "La hora",
       warm_set_fechas: "Fechas (sin año)",
-      warm_set_escenas: "Escenas: todo lo que dicen los personajes",
+      warm_set_escenas: "Escenas y Audios: todo lo que dicen los personajes",
       warm_set_oido: "Al oído: respuestas de las escenas",
       warm_set_count: "{n} clips · ~{mb} MB",
       warm_voices_both: "Las dos voces",
@@ -1298,8 +1330,6 @@
       el_oido_go: "Generar Al oído (≈ {k} créditos)",
       el_oido_confirm: "Esto genera {what} (≈ {k} créditos). ¿Seguir?",
       set_oido_label: "Al oído",
-      set_oido_btn: "Escuchar las escenas…",
-      set_oido_note: "Solo escuchar: el inglés y la respuesta en cuatro voces, con el teléfono bloqueado. En prueba.",
       oido_lead: "Cada respuesta: el inglés literal, la frase en castellano con Elena, Tomás, Valeria y Agustín (a distintas velocidades) y otra vez el inglés.",
       oido_scenes_label: "Escenas",
       oido_all: "Todas",
@@ -1311,7 +1341,7 @@
       oido_prep: "Preparando… {done} de {total} audios",
       oido_prep_short: "Preparando…",
       oido_loading: "Cargando el próximo audio…",
-      set_oido_keep_label: "Guardar los audios en este teléfono",
+      set_oido_keep_label: "Al oído: guardar los audios en este teléfono",
       set_oido_keep_note: "Así repetir una escena no descarga nada. Ocupan lugar en el teléfono; podés borrarlos cuando quieras.",
       set_oido_keep_off: "No",
       set_oido_keep_on: "Sí",
@@ -2454,6 +2484,38 @@
       play_album_how: "How to win them",
       play_album_back: "‹ Play",
       // Escenas (2026-10-10)
+      aud_title: "Audios",
+      aud_row_def: "Voice messages like the ones people send here: you hear them, then you read them.",
+      aud_row_stat: "{n} of {total}",
+      aud_desc: "First you hear it, with no text, and answer two questions. Then you read it line by line.",
+      aud_from: "A voice message from {name}",
+      aud_hoy_sub: "{n} seconds, {q} questions",
+      aud_all: "All voice messages ›",
+      aud_heard: "Heard",
+      aud_quiet: "Quiet mode is on: the message still plays when you tap ▶. Use earbuds.",
+      aud_speed: "Speed: {n}",
+      aud_error: "Couldn't load the message.",
+      aud_q_label: "What did you understand? · {n} of {total}",
+      aud_again: "Listen to that part again.",
+      aud_read_hint: "Tap a line to hear just that one and see the English.",
+      aud_reply: "Reply",
+      aud_finish: "Finish",
+      aud_ideas: "See ideas",
+      aud_skip: "Finish without replying",
+      aud_no_mic: "Say it out loud. What did you say?",
+      aud_eg: "For example",
+      aud_end: "Done",
+      aud_end_all: "You understood everything",
+      aud_end_some: "You got {n} of {total} on the first try",
+      aud_end_tip: "Listen to it one more time: you'll catch more now.",
+      aud_kept_one: "You added {list}: it comes back in your next practice.",
+      aud_kept: "You added {list}: they come back in your next practice.",
+      aud_next: "Another one",
+      flash_next_audio: "Hear a voice message from {name}",
+      oido_row_def: "Listening only, even with your phone locked: the scenes' answers, in English and in four voices.",
+      el_aud_title: "Audios",
+      el_aud_note: "The voice messages in Jugar, in Valeria or Agustín, whoever is talking. Until they're made, Elena and Tomás play.",
+      el_aud_go: "Generate Audios (≈ {k} credits)",
       esc_title: "Escenas",
       esc_row_def: "Short everyday conversations, spoken.",
       esc_row_stat: "{n} of {total} · ★ {stars}",
@@ -2856,7 +2918,7 @@
       warm_set_precios: "Prices",
       warm_set_hora: "Telling time",
       warm_set_fechas: "Dates (without the year)",
-      warm_set_escenas: "Escenas: everything the characters say",
+      warm_set_escenas: "Escenas and Audios: everything the characters say",
       warm_set_oido: "Al oído: scene answers",
       warm_set_count: "{n} clips · ~{mb} MB",
       warm_voices_both: "Both voices",
@@ -2937,8 +2999,6 @@
       el_oido_go: "Generate Al oído (≈ {k} credits)",
       el_oido_confirm: "This makes {what} (≈ {k} credits). Continue?",
       set_oido_label: "Al oído",
-      set_oido_btn: "Listen to the scenes…",
-      set_oido_note: "Listening only: the English and the answer in four voices, with the phone locked. Being tried out.",
       oido_lead: "Each answer: the literal English, the Spanish in Elena, Tomás, Valeria and Agustín (at different speeds), then the English again.",
       oido_scenes_label: "Scenes",
       oido_all: "All",
@@ -2950,7 +3010,7 @@
       oido_prep: "Getting ready… {done} of {total} clips",
       oido_prep_short: "Getting ready…",
       oido_loading: "Loading the next clip…",
-      set_oido_keep_label: "Keep the clips on this phone",
+      set_oido_keep_label: "Al oído: keep the clips on this phone",
       set_oido_keep_note: "Then replaying a scene downloads nothing. They take up space on the phone; you can delete them anytime.",
       set_oido_keep_off: "No",
       set_oido_keep_on: "Yes",
@@ -3858,9 +3918,8 @@
     renderBackupStatus();
     refreshBackupStatus();
     refreshPushSettings();
-    var of = document.getElementById("settings-oido-field"), on = !!(currentUser && oidoAllItems().length);
-    if (of) of.hidden = !on;
-    if (document.getElementById("settings-oido-note")) document.getElementById("settings-oido-note").hidden = !on;
+    var on = !!(currentUser && oidoAllItems().length);
+    ["settings-oido-field", "settings-oido-note"].forEach(function (id) { var x = document.getElementById(id); if (x) x.hidden = true; }); // in an index.html from before 2026-12-26
     ["settings-oido-keep-field", "settings-oido-keep-note"].forEach(function (id) { var x = document.getElementById(id); if (x) x.hidden = !on || !("caches" in window); });
     if (on) oidoKeepRender();
     el.settingsOverlay.hidden = false;
@@ -4529,6 +4588,12 @@
         });
       }
     });
+    AUDIOS.forEach(function (a) {
+      audScene(a).steps.forEach(function (st) {
+        var v = TTS_VOICES[a.voice], text = st.es[0];
+        if (!seen[v + "\u0000" + text]) { seen[v + "\u0000" + text] = true; out.push({ text: text, voice: v }); }
+      });
+    });
     return out;
   }
   window.voseaWarmEscenaPairs = function () { return warmEscenaPairs(); }; // tests
@@ -5048,6 +5113,31 @@
         elevenRun(oidoUnits());
       });
       var oa = uNode("div", "form-actions"); oa.appendChild(ogo); sec.appendChild(oa);
+    }
+    // the audios (2026-12-26), each in the voice that goes with who sends it
+    var au = audUnits(), aTodo = au.filter(function (u) { return elevenUnitsReady[u.vk + "|" + u.sc.id + "|" + u.role] !== u.sig; }), aChars = 0, al = uNode("ul", "el-units el-audios");
+    au.forEach(function (u) {
+      var ready = aTodo.indexOf(u) === -1, li = uNode("li", "el-unit" + (ready ? " is-ready" : "") + (run && run.cur === u.sc.id + "|" + u.role ? " is-now" : ""));
+      li.setAttribute("data-unit", u.vk + "|" + u.sc.id);
+      li.appendChild(uNode("span", "el-unit-n", u.name + " · " + ELEVEN_VOICES[u.vk].label));
+      li.appendChild(uNode("span", "count", ready ? "✓ " + t("el_ready") : t("el_unit_cost", { n: progNum(u.texts.length), c: progNum(u.chars) })));
+      al.appendChild(li);
+      if (!ready) aChars += u.chars;
+    });
+    if (au.length) {
+      sec.appendChild(uNode("h5", "el-sub", t("el_aud_title")));
+      sec.appendChild(uNode("p", "usage-note", t("el_aud_note")));
+      sec.appendChild(al);
+    }
+    if (aTodo.length) {
+      var ago = uNode("button", "btn-secondary", t("el_aud_go", { k: progNum(elCredits(aChars)) }));
+      ago.type = "button"; ago.id = "el-aud-go";
+      ago.disabled = busy || !st.limit || !!st.error || !elevenVoicesSql;
+      ago.addEventListener("click", function () {
+        if (!window.confirm(t("el_oido_confirm", { what: aTodo.map(function (u) { return u.name; }).join("; "), k: progNum(elCredits(aChars)) }))) return;
+        elevenRun(audUnits());
+      });
+      var aa = uNode("div", "form-actions"); aa.appendChild(ago); sec.appendChild(aa);
     }
     // «Mis líneas» (2026-11-17): hidden scenes for your own lines, with
     // their own button, so they don't wait behind the scenes
@@ -7160,7 +7250,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "268";
+  var VOSEA_BUILD = "269";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -9131,11 +9221,14 @@
     if (!old) return t(day.nNew === 1 ? "hoy_done_new_one" : "hoy_done_new", { n: day.nNew });
     return t(day.nNew === 1 ? "hoy_done_both_one" : "hoy_done_both", { n: day.nNew, m: old });
   }
-  // After it: the Tema on Hoy, if you haven't done it today; else the scene.
+  // After it: the Tema on Hoy, if you haven't done it today; else what's in
+  // Hoy's last card.
   function hoyNextStep() {
     var tp = hoyTopicPick();
     if (tp && progDayNum(topicLastDeck(tp.st.rows)) !== progToday()) return { label: t("flash_next_topic", { name: topicText(tp.tp.name) }),
       go: function () { closeFlashcards(); setMainTab("topics"); selectTopic(tp.tp.id); } };
+    var au = audPick();
+    if (au) return { label: t("flash_next_audio", { name: au.who }), go: function () { closeFlashcards(); audOpen(au); } };
     var sp = quietMode ? null : hoyScenePick();
     return sp && sp.sc ? flashToScene(sp.sc.id) : null;
   }
@@ -9221,10 +9314,13 @@
         link: t("hoy_learn_known"), onLink: function () { markTopicKnown(tp.tp); } }));
     }
 
-    // Jugar
-    var sp = hoyScenePick();
+    // Jugar: an audio you haven't heard, one a day (2026-12-26), or a scene
+    var au = audPick(), sp = hoyScenePick();
     var toScenes = function () { setMainTab("play"); openEscenas(true); };
-    if (sp && sp.all3) {
+    if (au) {
+      box.appendChild(hoyCard({ id: "hoy-play", kicker: t("hoy_k_play"), title: audTitle(au), sub: [audSub(au), t("aud_hoy_sub", { n: audSecs(au), q: au.q.length })],
+        btn: t("play_listen"), onGo: function () { audOpen(au); }, link: t("aud_all"), onLink: function () { setMainTab("play"); openAudios(true); } }));
+    } else if (sp && sp.all3) {
       box.appendChild(hoyCard({ id: "hoy-play", kicker: t("hoy_k_play"), title: t("hoy_play_all3"), btn: t("hoy_play_go"), onGo: function () { setMainTab("play"); } }));
     } else if (sp && sp.prep && sp.prep.total && sp.prep.ratio < ESC_PREP_SHARE) {
       // (2026-11-09) not ready yet: Hoy suggests getting ready with its list
@@ -10791,12 +10887,6 @@
       if (!("caches" in window)) return;
       caches.delete(OIDO_CACHE).then(oidoKeepRender, oidoKeepRender);
     });
-  })();
-  // Configuración → Práctica → «Escuchar las escenas…» (the settings
-  // window closes first)
-  (function () {
-    var b = document.getElementById("settings-oido");
-    if (b) b.addEventListener("click", function () { closeSettings(); openOido(); });
   })();
   window.voseaOido = { open: function () { openOido(); }, state: function () { return { view: oido.view, state: oido.state, idx: oido.idx, seq: oido.seq.length, items: oido.items.map(function (x) { return { key: x.key, es: x.es, en: x.en, voices: x.voices }; }), soft: !!oido.soft, missing: oido.missing, heard: oido.heard, rate: oido.audio ? oido.audio.playbackRate : 0, pitch: oido.audio ? oido.audio.preservesPitch !== false : null }; }, skip: oidoSkip, toggle: oidoToggle, seq: function () { return oido.seq; } }; // tests
 
@@ -14328,10 +14418,11 @@
   var wavePeaks = {};    // ttsKey -> number[] (0..1)
   var waveLoading = {};  // ttsKey -> Promise
   var waveRaf = 0;
-  function waveDecode(ab) {
+  function waveDecode(ab, rate) {
     var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!OAC) return Promise.reject(new Error("no_audio_context"));
-    var ctx = new OAC(1, 1, 44100);
+    var ctx;
+    try { ctx = new OAC(1, 1, rate || 44100); } catch (e) { ctx = new OAC(1, 1, 44100); } // an old Safari takes no less
     return new Promise(function (resolve, reject) { ctx.decodeAudioData(ab, resolve, reject); });
   }
   function wavePeaksFrom(buf) {
@@ -19586,6 +19677,9 @@
     // Escenas first: the "use it" part of the loop (flow plan, 2026-10-11)
     if (ESCENAS.length) row(t("esc_title"), escRowStat(), t("esc_row_def"), function () { openEscenas(true); }).id = "play-escenas-row";
     if (escCharlas().length) row(t("ch_title"), chRowStat(), t("ch_row_def"), function () { openCharlas(true); }).id = "play-charlas-row";
+    // to listen (2026-12-26): Al oído was in Configuración until now
+    if (AUDIOS.length) row(t("aud_title"), audRowStat(), t("aud_row_def"), function () { openAudios(true); }).id = "play-audios-row";
+    if (oidoAllItems().length) row(t("set_oido_label"), "", t("oido_row_def"), openOido).id = "play-oido-row";
     var stat = b.n ? t(b.best ? "pt_row_stat" : "pt_row_stat_cards", { cards: b.cards, best: b.best }) : "";
     var p = row(t("pt_name"), stat, t(quietMode ? "pt_row_def_quiet" : "pt_row_def"), ptStart);
     p.id = "play-partida";
@@ -19789,7 +19883,7 @@
     try { if (escRuidoCtx && escRuidoCtx.state !== "running" && escRuidoCtx.state !== "closed") escRuidoCtx.resume(); } catch (e) {}
   }
   function escUnlockAudio(sc) {
-    function silent(a) { try { a.src = SILENT_WAV; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+    function silent(a) { try { a._src = ""; a.src = SILENT_WAV; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
     if (!escAudio) { try { escAudio = new Audio(); } catch (e) {} }
     if (escAudio) silent(escAudio);
     if (!escAudioAlt) { try { escAudioAlt = new Audio(); } catch (e) {} }
@@ -19964,7 +20058,7 @@
       if (sc.premium && sc.premium.indexOf(vk) === -1) return; // only the voices it asks for
       sc.roles.forEach(function (r) { (sc.oculta ? later : out).push(elevenUnit(sc, r.key, vk)); });
     });
-    return out.concat(later); // personal lines after the scenes
+    return out.concat(later, audUnits().filter(function (u) { return u.vk === vk; })); // personal lines after the scenes, then the audios
   }
   function elevenUnitName(u) {
     if (u.name) return u.name;
@@ -19977,7 +20071,7 @@
   window.voseaEscVoices = function (id) { var sc = escById(id); return sc ? escVoices(sc) : null; }; // tests
   // the scenes' units (the main list and «Generar en orden») and the
   // personal ones («Mis líneas», every premium voice they ask for)
-  function elevenSceneUnits(vk) { return elevenUnits(vk).filter(function (u) { return !u.sc.oculta; }); }
+  function elevenSceneUnits(vk) { return elevenUnits(vk).filter(function (u) { return !u.sc.oculta && !u.sc.audio; }); }
   function personalUnits() {
     var out = [];
     Object.keys(ELEVEN_VOICES).forEach(function (vk) {
@@ -20148,7 +20242,7 @@
   function escCanPlay() { return !quietMode && hablarSupported(); }
 
   // ---- the Jugar page: list + start screen ----
-  var escKind = "escena"; // the page shows the scenes or the charlas
+  var escKind = "escena"; // the page shows the scenes, the charlas or the audios
   function openEscenas(open, id) {
     var sc0 = id ? escById(id) : null;
     escKind = sc0 && sc0.charla ? "charla" : "escena";
@@ -20183,6 +20277,7 @@
     var box = el.escBody;
     box.textContent = "";
     if (escSel && escById(escSel)) { drawEscStart(escById(escSel)); return; }
+    if (escKind === "audio") { drawAudios(box); return; }
     var charlas = escKind === "charla";
     el.escHeadTitle.textContent = t(charlas ? "ch_title" : "esc_title");
     el.escHeadDesc.textContent = t(charlas ? "ch_desc" : "esc_desc");
@@ -20728,6 +20823,8 @@
   // listening check, or the buttons after a result.
   function escTurnPanel(mode, extra) {
     var p = escPlay, box = el.escTurn;
+    if (p.aud && mode === "speak" && !p.rec && !p.busy && !micOn()) { audNoMic(p); return; }
+    if (p.aud) p.focus = p.focus || box.contains(document.activeElement); // the keyboard was here
     box.textContent = "";
     box.className = "esc-turn is-" + mode;
     if (mode === "listen") { box.appendChild(progEl("div", "esc-turn-lbl", t("esc_listening"))); return; }
@@ -20773,7 +20870,10 @@
       mic.disabled = p.busy;
       mic.addEventListener("click", escToggleMic);
       box.appendChild(mic);
-      if (extra && extra.skip) {
+      if (p.aud) { // answering is up to you
+        if (!p.rec && !p.busy) box.appendChild(audAside(p));
+        if (p.focus && !mic.disabled) { p.focus = false; mic.focus({ preventScroll: true }); }
+      } else if (extra && extra.skip) {
         var sk = progButton(t("esc_skip"), false, function () { if (p.charla) charlaResolve(p, null, { skipped: true }); else escResolve("otra", null, { skipped: true }); });
         sk.classList.add("esc-skip");
         box.appendChild(sk);
@@ -21025,7 +21125,7 @@
     }
     p.sttT0 = Date.now();
     speechToWav16k(blob).then(function (wav) {
-      payload = { text: step.best, answers: answers.length ? answers : undefined, audio: speechBytesToBase64(wav), assess: p.charla ? [] : ["es-AR"] }; // a charla only needs the words
+      payload = { text: step.best, answers: answers.length ? answers : undefined, audio: speechBytesToBase64(wav), assess: p.charla || p.aud ? [] : ["es-AR"] }; // a charla or an answer to an audio only needs the words
       return send(false);
     }, function (err) { err = err || new Error("decode"); err.local = true; throw err; }).then(function (res) {
       if (!escAlive(p)) return;
@@ -21036,6 +21136,7 @@
       if (r.rule !== "nothing" && !(r.auto_grade === "bien" && r.exact) && (escIsRepeatAsk(r.heard_display) || escIsRepeatAsk(r.heard))) r.repeat_ask = true;
       speechDiagLog(escDiagBase(p, Object.assign(speechDiagFromResult(r), { rec_ms: recMs, detail: recInfo && recInfo.detail, extra: Object.assign(speechDiagResultExtra(r), { mime: recInfo && recInfo.mime, tail_dropped: r.tail_dropped || undefined, wrong: r.wrong ? true : undefined, repeat_ask: r.repeat_ask || undefined, close: r.auto_grade === "bien" && !r.exact ? true : undefined }) })));
       if (r.rule === "nothing") { hablarDropStream(); escTurnPanel("speak", { hint: t("esc_heard_nothing") }); return; }
+      if (p.aud) { audHeard(p, r); return; }
       if (r.repeat_ask && escRepeatLine(p, String(r.heard_display || r.heard || "").trim())) return; // shown as heard: "¿Cómo?"
       if (p.charla) { r.stt_ms = Date.now() - p.sttT0; charlaResolve(p, r, {}); return; }
       if (r.auto_grade === "bien") { escResolve("bien", r, {}); return; }
@@ -21139,7 +21240,7 @@
     p.cur.logged = true;
     var row = {
       id: practiceUuid(), user_id: currentUser.id, session_id: p.session, shown_at: p.cur.shownAt,
-      item_kind: "topic", item_id: null, item_key: "esc-" + p.sc.id, form_key: "t" + p.cur.i,
+      item_kind: "topic", item_id: null, item_key: (p.aud ? "" : "esc-") + p.sc.id, form_key: (p.aud ? "" : "t") + p.cur.i,
       mode: mode, direction: "topic", pass: 1, position: p.turnN + 1, revisit: false,
       grade: grade, grade_auto: !!auto, grade_changes: 0,
       flipped: false, flips: 0, ms_to_flip: null, ms_front: Math.min(600000, Date.now() - p.cur.t0), ms_back: 0,
@@ -21228,6 +21329,7 @@
   }
   function escClose() {
     var p = escPlay;
+    if (p && p.aud) audClose(p);
     escStopAudio();
     escRuidoStop();
     escAudioSession(false);
@@ -21767,6 +21869,603 @@
     close.classList.add("esc-end-close");
     box.appendChild(close);
     rewardEarn("escena:" + (sc._base || sc).id);
+  }
+
+  // ================= Audios (2026-12-26) =================
+  // Voice messages like the ones people send here (audios.js): 20 to 45
+  // seconds, the longest thing in the app to listen to. You hear one without
+  // its text, answer two questions, read it line by line, and answer it out
+  // loud if you want.
+  //
+  // It plays on the scenes' screen, with their bubbles, voices and
+  // microphone. For those a message is a scene with one person (audScene),
+  // never listed among the scenes. What you hear is one sound, made of the
+  // clips of its lines with a pause between them: so it has a waveform, you
+  // can go back to any part of it, and each line knows where it starts.
+  //
+  // The first answer to each question is logged like a card (item_kind
+  // "topic", item_key "audio-<id>", form_key "q0", "q1"…) and the reply too
+  // ("r"). With every question answered, it counts as heard.
+  var AUDIOS = (window.VOSEA_AUDIOS && window.VOSEA_AUDIOS.list) || [];
+  var AUD_RATE = 24000;   // samples a second
+  var AUD_PAUSE = 0.4;    // seconds between two lines, besides a line's own gap
+  var AUD_SLOW = 0.8;
+
+  function audTitle(a) { return t("aud_from", { name: a.who }); }
+  var audScenes = {};
+  function audScene(a) {
+    if (!audScenes[a.id]) {
+      var V = window.VOSEA_AUDIOS, said = a.lines.concat(a.say ? a.say.to.concat(V.otra, V.fin) : []), name = { es: a.who, en: a.who };
+      audScenes[a.id] = { id: "audio-" + a.id, audio: true, name: name, roles: [{ key: "x", voice: a.voice, tag: a.tag, name: name, sub: a.sub }],
+        steps: said.map(function (l) { return { r: "x", es: [l.es] }; }) };
+    }
+    return audScenes[a.id];
+  }
+  // each message in the premium voice that goes with who sends it
+  function audUnits() {
+    return AUDIOS.map(function (a) {
+      var vk = PREMIUM_ES_VOICES.filter(function (k) { return ELEVEN_VOICES[k] && ELEVEN_VOICES[k].g === ESC_VOICE_G[a.voice]; })[0];
+      return vk ? Object.assign(elevenUnit(audScene(a), "x", vk), { aud: a.id, name: a.who + ", " + topicText(a.sub) }) : null;
+    }).filter(Boolean);
+  }
+  // the premium one once all its lines are made; Elena or Tomás until then
+  function audVoice(a) {
+    var u = audUnits().filter(function (x) { return x.aud === a.id; })[0];
+    return u && escElevenReady(u.sc, "x", u.vk) ? u.vk : a.voice;
+  }
+
+  // ---- which ones you've heard ----
+  function audState() {
+    var out = { done: {}, n: 0, today: false };
+    AUDIOS.forEach(function (a) {
+      var got = {}, last = 0;
+      topicRows("audio-" + a.id).forEach(function (r) { if (r.grade && r.form_key !== "r") { got[r.form_key] = true; last = Math.max(last, progDayNum(r.shown_at)); } });
+      if (!a.q.every(function (q, i) { return got["q" + i]; })) return;
+      out.done[a.id] = true;
+      out.n++;
+      if (last === progToday()) out.today = true;
+    });
+    return out;
+  }
+  // The one Hoy offers: one a day, while there are new ones. Someone who has
+  // just started gets them after the first topics.
+  function audPick() {
+    if (quietMode || !AUDIOS.length) return null;
+    var st = audState(), tp;
+    if (st.today) return null;
+    return AUDIOS.filter(function (a) {
+      if (st.done[a.id]) return false;
+      if (a.level === "A1" || startLevel() !== "A1") return true;
+      if (tp === undefined) tp = hoyTopicPick();
+      return !!tp && tp.tp.level !== "A1";
+    })[0] || null;
+  }
+  function audClock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  // how long it is: known once it's been put together, about right until then
+  function audSecs(a) {
+    var tk = audTracks[a.id + "|" + audVoice(a)];
+    return Math.round(tk ? tk.dur : a.lines.reduce(function (n, l, i) { return n + l.es.length / 14.5 + (i ? AUD_PAUSE : 0) + (l.gap || 0); }, 0));
+  }
+  function audSub(a) { var s = topicText(a.sub); return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // ---- the list, on the Jugar tab ----
+  function openAudios(open) {
+    openEscenas(open);
+    escKind = "audio";
+    renderPlay();
+  }
+  function audRowStat() { var n = audState().n; return n ? t("aud_row_stat", { n: n, total: AUDIOS.length }) : ""; }
+  function drawAudios(box) {
+    el.escHeadTitle.textContent = t("aud_title");
+    el.escHeadDesc.textContent = t("aud_desc");
+    el.escBack.textContent = t("play_album_back");
+    if (quietMode) box.appendChild(progEl("p", "flash-mode-note is-warn", t("aud_quiet")));
+    var st = audState(), list = progEl("div", "esc-list");
+    AUDIOS.forEach(function (a) {
+      var row = progEl("button", "esc-row aud-row"), who = progEl("span", "aud-row-who");
+      row.type = "button";
+      row.setAttribute("data-audio", a.id);
+      row.appendChild(progEl("span", "esc-av esc-av-0", a.who.charAt(0))).setAttribute("aria-hidden", "true");
+      who.appendChild(progEl("span", "esc-row-name", a.who));
+      who.appendChild(progEl("span", "esc-row-sub", topicText(a.sub) + " · " + a.level + " · " + audClock(audSecs(a))));
+      row.appendChild(who);
+      if (st.done[a.id]) { var ok = progEl("span", "aud-row-ok", "✓"); ok.setAttribute("aria-label", t("aud_heard")); ok.setAttribute("role", "img"); row.appendChild(ok); }
+      row.addEventListener("click", function () { audOpen(a); });
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    // the next one is on its way while you look at the list
+    var next = AUDIOS.filter(function (a) { return !st.done[a.id]; })[0];
+    if (next) audTrack(next, audVoice(next)).catch(function () {});
+  }
+
+  // ---- one sound out of its lines ----
+  // "id|voice" -> { src, dur, segs: [{ t0, t1 }], bars }. Each is about 1.5 MB,
+  // so only the last three stay in memory.
+  var audTracks = {}, audTracking = {};
+  function audTrack(a, vk) {
+    var key = a.id + "|" + vk;
+    if (audTracks[key]) return Promise.resolve(audTracks[key]);
+    if (audTracking[key]) return audTracking[key];
+    var p = Promise.all(a.lines.map(function (l) {
+      return ttsLoadAudio(l.es, vk, { tag: a.tag }).then(function (r) { return fetch(r.src); }).then(function (res) {
+        if (!res.ok) throw new Error("http_" + res.status);
+        return res.arrayBuffer();
+      }).then(function (ab) { return waveDecode(ab, AUD_RATE); }).then(function (buf) { return audTrim(buf.getChannelData(0), buf.sampleRate); });
+    })).then(function (parts) {
+      var rate = parts[0].rate, n = 0, segs = [];
+      parts.forEach(function (x, i) {
+        segs.push({ t0: n / rate, t1: (n + x.data.length) / rate });
+        n += x.data.length + (i < parts.length - 1 ? Math.round((AUD_PAUSE + (a.lines[i].gap || 0)) * rate) : 0);
+      });
+      var all = new Float32Array(n);
+      parts.forEach(function (x, i) { all.set(x.data, Math.round(segs[i].t0 * rate)); });
+      var old = Object.keys(audTracks).filter(function (k) { return !escPlay || escPlay.track !== audTracks[k]; });
+      if (old.length > 2) { URL.revokeObjectURL(audTracks[old[0]].src); delete audTracks[old[0]]; }
+      return (audTracks[key] = { src: URL.createObjectURL(new Blob([speechEncodeWav(all, rate)], { type: "audio/wav" })), dur: n / rate, segs: segs, bars: audBars(all, 40) });
+    });
+    audTracking[key] = p;
+    var clear = function () { delete audTracking[key]; };
+    p.then(clear, clear);
+    return p;
+  }
+  // A clip starts and ends with silence, more or less of it each time: it's
+  // cut, so the pauses between lines are the ones set here.
+  function audTrim(x, rate) {
+    var win = Math.round(rate / 100), loud = [], max = 0;
+    for (var i = 0; i < x.length; i += win) {
+      var s = 0, n = Math.min(win, x.length - i);
+      for (var j = 0; j < n; j++) s += x[i + j] * x[i + j];
+      s = Math.sqrt(s / n);
+      loud.push(s);
+      if (s > max) max = s;
+    }
+    var a = 0, b = loud.length - 1;
+    while (a < b && loud[a] < max * 0.02) a++;
+    while (b > a && loud[b] < max * 0.02) b--;
+    return { rate: rate, data: x.subarray(Math.max(0, (a - 4) * win), Math.min(x.length, (b + 11) * win)) };
+  }
+  function audBars(x, n) {
+    var out = [], win = x.length / n;
+    for (var i = 0; i < n; i++) {
+      var s = 0, from = Math.floor(i * win), to = Math.floor((i + 1) * win);
+      for (var j = from; j < to; j += 4) s += x[j] * x[j];
+      out.push(Math.sqrt(s / Math.max(1, (to - from) / 4)));
+    }
+    var max = Math.max.apply(null, out.concat(1e-6));
+    return out.map(function (v) { return Math.pow(v / max, 0.8); });
+  }
+
+  // ---- hearing it ----
+  function audOpen(a) {
+    escUnlockAudio(); // inside the tap: an iPhone only plays on its own what a tap started
+    var sc = audScene(a), p = escPlay = {
+      sc: sc, aud: a, id: practiceUuid(), session: practiceUuid(), started: Date.now(), voices: { x: audVoice(a) }, vals: {}, lines: {}, picks: {},
+      i: 0, turnN: 0, total: a.say ? 3 : 2, results: [], pending: [], cur: null, rec: null, busy: false, done: false,
+      qi: 0, first: [], kept: [], asks: 0, at: 0, stopAt: 0, rate: 1, raf: 0
+    };
+    el.escOverlay.hidden = false;
+    document.body.classList.add("esc-open");
+    el.escOverlay.classList.remove("is-end");
+    el.escOverlay.classList.add("is-audio");
+    el.escTitle.textContent = audTitle(a);
+    el.escChat.textContent = "";
+    el.escEnd.textContent = "";
+    el.escChat.setAttribute("aria-live", "off"); // or a screen reader would read the whole text over the sound
+    escUpdateTop();
+    audBubble(p);
+    audAsk(p);
+    audLoad(p);
+    el.escClose.focus({ preventScroll: true });
+  }
+  function audBubble(p) {
+    var a = p.aud, wrap = progEl("div", "esc-msg esc-them aud-msg"), line = progEl("div", "esc-line"), bub = progEl("div", "esc-bub aud-bub");
+    var u = p.ui = { bub: bub, play: progEl("button", "esc-play aud-play"), wave: progEl("span", "aud-wave"), time: progEl("span", "aud-time", audClock(audSecs(a))), rate: progEl("button", "aud-rate") };
+    wrap.appendChild(progEl("div", "esc-who", a.who + ", " + topicText(a.sub)));
+    line.appendChild(progEl("span", "esc-av esc-av-0", a.who.charAt(0))).setAttribute("aria-hidden", "true");
+    u.play.type = u.rate.type = "button";
+    u.play.addEventListener("click", function () { if (audOn(p)) escAudio.pause(); else audPlay(p); audPaint(p); });
+    u.wave.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 40; i++) u.wave.appendChild(progEl("i"));
+    // a tap on the waveform goes to that part
+    u.wave.addEventListener("click", function (e) {
+      var r = u.wave.getBoundingClientRect();
+      if (p.track) audPlay(p, p.track.dur * Math.max(0, Math.min(0.99, (e.clientX - r.left) / Math.max(1, r.width))));
+    });
+    u.rate.addEventListener("click", function () { p.rate = p.rate === 1 ? AUD_SLOW : 1; audSpeed(p); });
+    [u.play, u.wave, u.time, u.rate].forEach(function (x) { bub.appendChild(x); });
+    line.appendChild(bub);
+    wrap.appendChild(line);
+    el.escChat.appendChild(wrap);
+    audSpeed(p);
+    audPaint(p);
+  }
+  function audLoad(p) {
+    p.ui.bub.classList.add("is-loading");
+    p.ui.play.disabled = true;
+    audTrack(p.aud, p.voices.x).then(function (tk) {
+      if (!escAlive(p)) return;
+      p.track = tk;
+      p.ui.bub.classList.remove("is-loading");
+      p.ui.play.disabled = false;
+      tk.bars.forEach(function (v, i) { p.ui.wave.children[i].style.height = Math.max(3, Math.round(v * 28)) + "px"; });
+      audSource(p);
+      audPaint(p);
+      if (!quietMode) audPlay(p);
+    }, function (err) {
+      if (!escAlive(p)) return;
+      console.warn("[audios] couldn't load it:", err && err.message);
+      p.ui.bub.classList.remove("is-loading");
+      var box = el.escTurn;
+      box.textContent = "";
+      box.className = "esc-turn is-trouble";
+      var why = progEl("p", "esc-hint", err && err.limit ? ttsLimitText(err.limit) : t("aud_error"));
+      why.setAttribute("role", "status");
+      box.appendChild(why);
+      box.appendChild(audBtns([progButton(t("esc_try_again"), true, function () { audAsk(p); audLoad(p); })]));
+    });
+  }
+  function audSource(p) {
+    var a = escAudio;
+    if (!a || a._src === p.track.src) return;
+    a.src = p.track.src;
+    a._src = p.track.src;
+    try { a.load(); } catch (e) {}
+  }
+  function audOn(p) { var a = escAudio; return !!(a && p.track && a._src === p.track.src && !a.paused && !a.ended); }
+  // From where it was, or from a time; with an end, only that part.
+  function audPlay(p, from, to) {
+    var tk = p.track, a = escAudio;
+    if (!tk || !a) return;
+    escStopAudio();
+    audSource(p);
+    if (from === undefined && p.at > tk.dur - 0.15) from = 0;
+    if (from !== undefined) p.at = from;
+    p.stopAt = to || 0;
+    p.replays = (p.replays || 0) + 1;
+    audSpeed(p);
+    var at = p.at;
+    function go() { a.removeEventListener("loadedmetadata", go); p.hold = false; if (a._src === tk.src) a.currentTime = at; }
+    if (a.readyState) go();
+    else { p.hold = true; a.addEventListener("loadedmetadata", go); } // before its length is known there's nowhere to go to
+    a.onended = function () { p.at = p.stopAt = 0; audPaint(p); };
+    a.onerror = null;
+    a.onplay = function () { audFollow(p); }; // also from the lock screen
+    a.ontimeupdate = function () { audCut(p); }; // with the screen off there are no frames
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function (err) { escAudioFails++; console.warn("[audios] the browser didn't play it:", err && err.name); audPaint(p); });
+    audFollow(p);
+  }
+  function audSpeed(p) {
+    var a = escAudio, slow = p.rate !== 1;
+    p.ui.rate.textContent = slow ? (currentLang === "es" ? "0,8×" : "0.8×") : "1×";
+    p.ui.rate.classList.toggle("is-on", slow);
+    p.ui.rate.setAttribute("aria-label", t("aud_speed", { n: p.ui.rate.textContent }));
+    if (!a) return;
+    try { a.preservesPitch = a.webkitPreservesPitch = true; a.defaultPlaybackRate = a.playbackRate = p.rate; } catch (e) {}
+  }
+  function audCut(p) {
+    if (p.hold || !audOn(p)) return;
+    p.at = escAudio.currentTime;
+    if (p.stopAt && p.at >= p.stopAt) { p.stopAt = 0; escAudio.pause(); }
+  }
+  function audFollow(p) {
+    cancelAnimationFrame(p.raf);
+    (function step() {
+      if (escPlay !== p) return;
+      if (!escAudio.seeking) audCut(p);
+      audPaint(p);
+      if (audOn(p)) p.raf = requestAnimationFrame(step);
+    })();
+  }
+  function audPaint(p) {
+    var u = p.ui, tk = p.track, on = audOn(p), label = t(on ? "oido_pause_aria" : "play_listen");
+    if (u.play.getAttribute("aria-label") !== label) { u.play.innerHTML = on ? OIDO_ICONS.pause : OIDO_ICONS.play; u.play.setAttribute("aria-label", label); }
+    if (!tk) return;
+    var clock = audClock(on || p.at ? p.at : tk.dur);
+    if (u.time.textContent !== clock) u.time.textContent = clock;
+    var bars = u.wave.children, n = Math.round(p.at / tk.dur * bars.length);
+    if (u.n !== n) { u.n = n; for (var i = 0; i < bars.length; i++) bars[i].classList.toggle("on", i < n); }
+    if (!u.lines) return;
+    var now = -1;
+    if (on) tk.segs.forEach(function (s, i) { if (p.at >= s.t0 - 0.05) now = i; });
+    if (u.now !== now) { u.now = now; u.lines.forEach(function (li, i) { li.classList.toggle("is-now", i === now); }); }
+  }
+
+  // ---- two questions ----
+  function audBtns(list) { var row = progEl("div", "esc-after"); list.forEach(function (b) { row.appendChild(b); }); return row; }
+  // The panel's new: the keyboard's focus goes with it.
+  function audPanel(cls) {
+    var box = el.escTurn, p = escPlay, had = box.contains(document.activeElement) || (p.focus && document.activeElement === document.body);
+    p.focus = false;
+    box.textContent = "";
+    box.className = "esc-turn " + cls;
+    return function () { var b = box.querySelector("button:not([disabled])"); if (had && b) b.focus({ preventScroll: true }); };
+  }
+  // It's there from the start: it says what to listen for.
+  function audAsk(p) {
+    var q = p.aud.q[p.qi], done = audPanel("is-ask"), box = el.escTurn;
+    p.cur = { i: "q" + p.qi, step: q, tries: 0, shownAt: new Date().toISOString(), t0: Date.now(), logged: false };
+    p.wait = false;
+    if (quietMode) box.appendChild(progEl("p", "esc-hint", t("aud_quiet")));
+    box.appendChild(progEl("div", "esc-turn-lbl", t("aud_q_label", { n: p.qi + 1, total: p.aud.q.length })));
+    var cue = progEl("p", "esc-cue", q.q), opts = progEl("div", "esc-opts aud-opts"), tip = progEl("p", "esc-hint aud-tip");
+    cue.id = "aud-cue";
+    cue.lang = opts.lang = "es";
+    opts.setAttribute("role", "group");
+    opts.setAttribute("aria-labelledby", "aud-cue");
+    shuffleArray([q.ok].concat(q.no)).forEach(function (x) {
+      var b = progEl("button", "esc-opt", x);
+      b.type = "button";
+      b.addEventListener("click", function () { audChoose(p, b, x === q.ok); });
+      opts.appendChild(b);
+    });
+    tip.setAttribute("role", "status");
+    [cue, opts, tip].forEach(function (x) { box.appendChild(x); });
+    done();
+  }
+  function audMark(b, cls, mark) { b.classList.add(cls); b.insertBefore(progEl("span", "esc-mark", mark + " "), b.firstChild); }
+  // A miss plays the part that says it, and you choose again. Only the first
+  // try counts.
+  function audChoose(p, b, right) {
+    if (!escAlive(p) || p.wait || !p.cur) return;
+    var box = el.escTurn, opts = [].slice.call(box.querySelectorAll(".esc-opt")), seg = p.track && p.track.segs[p.cur.step.at];
+    if (p.first[p.qi] === undefined) { p.first[p.qi] = right; escLog(p, right ? "bien" : "otra", "escuchar", null, true); }
+    if (!right) {
+      var had = document.activeElement === b;
+      audMark(b, "is-no", "≠");
+      b.disabled = true;
+      if (had) opts.filter(function (x) { return !x.disabled; })[0].focus({ preventScroll: true });
+      box.querySelector(".aud-tip").textContent = t("aud_again");
+      if (!seg) return;
+      if (quietMode) { p.at = seg.t0; audPaint(p); } else audPlay(p, seg.t0, seg.t1);
+      return;
+    }
+    p.wait = true;
+    audMark(b, "is-yes", "✓");
+    box.querySelector(".aud-tip").textContent = "";
+    opts.forEach(function (x) { if (x !== b) x.disabled = true; });
+    setTimeout(function () {
+      if (!escAlive(p)) return;
+      p.qi++;
+      if (p.qi < p.aud.q.length) audAsk(p); else audRead(p);
+    }, 1000);
+  }
+
+  // ---- line by line ----
+  // It plays again, now with its text. A tap on a line plays only that one
+  // and shows its English, with what's worth keeping.
+  function audRead(p) {
+    var ol = progEl("ol", "aud-lines"), done = audPanel("is-read"), box = el.escTurn;
+    p.cur = null;
+    p.turnN = 1;
+    escUpdateTop();
+    p.ui.list = ol;
+    p.ui.lines = p.aud.lines.map(function (l, i) {
+      var li = progEl("li", "aud-line"), b = progEl("button", "aud-line-t", l.es);
+      b.type = "button";
+      b.lang = "es";
+      b.setAttribute("aria-expanded", "false");
+      b.addEventListener("click", function () { audLine(p, i); });
+      li.appendChild(b);
+      ol.appendChild(li);
+      return li;
+    });
+    el.escChat.appendChild(ol);
+    el.escChat.scrollTop = 0;
+    box.appendChild(progEl("p", "esc-hint", t("aud_read_hint")));
+    box.appendChild(audBtns(p.aud.say ? [progButton(t("aud_finish"), false, function () { audEnd(p); }), progButton(t("aud_reply"), true, function () { audReply(p); })]
+      : [progButton(t("aud_finish"), true, function () { audEnd(p); })]));
+    done();
+    if (!quietMode) audPlay(p, 0);
+  }
+  function audLine(p, i) {
+    var l = p.aud.lines[i], seg = p.track && p.track.segs[i], box = el.escChat, li = p.ui.lines[i], top = li.getBoundingClientRect().top;
+    p.ui.lines.forEach(function (x, j) {
+      var more = x.querySelector(".aud-more");
+      if (j !== i && more) more.remove();
+      x.classList.toggle("is-open", j === i);
+      x.querySelector(".aud-line-t").setAttribute("aria-expanded", j === i ? "true" : "false");
+    });
+    if (!li.querySelector(".aud-more")) {
+      var add = progEl("div", "aud-more"), en = progEl("p", "aud-en", l.en);
+      en.lang = "en";
+      add.appendChild(en);
+      (l.keep || []).forEach(function (it) { add.appendChild(audKeepRow(p, it)); });
+      li.appendChild(add);
+    }
+    // It stays where you tapped it when the one above closes, and then all of
+    // it comes into view.
+    var y = box.scrollTop + li.getBoundingClientRect().top - top, r = li.getBoundingClientRect(), b = box.getBoundingClientRect(), under = top + r.height + 6 - b.bottom;
+    if (under > 0) y += Math.min(under, top - b.top - 6);
+    else if (top < b.top) y += top - b.top - 6;
+    box.scrollTop = y;
+    if (seg && !quietMode) audPlay(p, seg.t0, seg.t1);
+  }
+  // Something to keep: it's written in full in audios.js, so + saves it as it
+  // is, with no lookup.
+  function audKeepRow(p, it) {
+    var kind = it.word ? "word" : "phrase", es = it.word || it.phrase, row = progEl("div", "aud-keep"), text = progEl("span");
+    var shown = it.gender === "femenino" ? "la " + es : it.gender === "masculino" ? "el " + es : es, name = progEl("b", null, shown);
+    name.lang = "es";
+    text.appendChild(name);
+    text.appendChild(document.createTextNode(" · " + it.definition));
+    row.appendChild(text);
+    var saving = false;
+    (function draw(state) {
+      var old = row.querySelector(".tr-plus"), have = p.kept.indexOf(shown) !== -1 || trOwns({ kind: kind, es: es }), b = progEl("button", "tr-plus" + (have ? " is-ok" : state ? " is-wait" : ""));
+      b.type = "button";
+      b.innerHTML = have ? TR_ICONS.check : TR_ICONS.plus;
+      b.setAttribute("aria-label", t(have ? "tr_have_aria" : state ? "tr_adding" : "tr_add_aria", { es: es }));
+      b.setAttribute("aria-disabled", have || state ? "true" : "false");
+      if (!have && !state) b.addEventListener("click", function () {
+        if (saving) return;
+        saving = true;
+        var said = row.querySelector(".aud-bad");
+        if (said) said.remove();
+        draw(1);
+        audSave(it, kind).then(function (ok) {
+          saving = false;
+          if (ok) p.kept.push(shown);
+          draw(0);
+          if (!ok) text.appendChild(progEl("span", "aud-bad", t("tr_add_error", { es: es }))).setAttribute("role", "status");
+        });
+      });
+      if (!old) { row.appendChild(b); return; }
+      var had = document.activeElement === old;
+      row.replaceChild(b, old);
+      if (had) b.focus({ preventScroll: true });
+    })(0);
+    return row;
+  }
+  function audSave(it, kind) {
+    var bad = [], entry = (kind === "word" ? validateImportWord : validateImportPhrase)(it, 0, bad);
+    if (!entry) { console.warn("[audios] can't be saved:", bad); return Promise.resolve(false); }
+    var ip = { verbs: [], words: [], phrases: [], listName: null, mine: true };
+    ip[TR_PARTS[kind]].push(entry);
+    return runImport(ip, function () {}).then(function (r) { return !!r.ok; }, function (e) { console.warn("[audios] add", e); return false; });
+  }
+
+  // ---- your answer ----
+  // What you said, after speechNorm (so with no accents). A clear no comes
+  // first («no la puedo buscar»), then anything that says yes, and a doubtful
+  // no («trabajo», «no») last: «salgo del trabajo y los busco» is a yes.
+  var AUD_NO = new RegExp("\\bno (?:(?:me|te|se|la|lo|las|los|le|les|nos|yo|creo que|se si|voy a|vamos a) )*" +
+    "(?:pued|pod|lleg[ou]|llegar|llegamos|alcanz|da\\b|sirve|queda|viene|conviene|creo(?! que hay)|voy\\b(?! a\\b)|est(?:oy|ar|amos)\\b(?! ocupad| trabaj))" +
+    "|\\bque no\\b(?! (?:hay|te|pasa|tengo|es))|\\b(?:imposible|otro dia|prefiero|se me (?:complic|hace)|mejor (?:a la|al|el|otro|pasado|mas)\\b)");
+  var AUD_YES = new RegExp("\\b(?:(?:dale|claro|obvio|de una|por supuesto|joya|buenisimo|genial|barbaro|listo|ok|okey|okay|de acuerdo|como no|puedo|podria|podemos|voy yo|yo voy|no pasa nada|me (?:ocupo|encargo)|conta conmigo)\\b" +
+    "|si\\b(?! (?:queres|podes|quieres|puedes|te))|bueno\\b(?! no\\b)|perfect|tranqui|no te (?:preocup|hag)|(?:no hay|no tengo|no es|ningun|sin) (?:ningun )?(?:problema|drama)|(?:esta|me parece) (?:muy |re )?bien)");
+  var AUD_HMM = /\bno\b(?! (?:se|entend|entiend|escuch|te escuch))|\b(?:trabaj|ocupad|perdon|disculp|lo siento|lament|lastima|que pena|tengo (?:que|una?|turno|clase|medico|reunion|cosas)\b)/;
+  function audTo(a, heard) {
+    var h = speechNorm(heard), hit = null, no = a.say.to.filter(function (x) { return x.is === "no"; })[0];
+    function has(x) { return !!x.has && new RegExp("\\b(?:" + x.has + ")").test(h); }
+    if (no && AUD_NO.test(h)) return no;
+    a.say.to.some(function (x) { if (x !== no && (has(x) || (x.is === "yes" && AUD_YES.test(h)))) hit = x; return !!hit; });
+    return hit || (no && (has(no) || AUD_HMM.test(h)) ? no : null);
+  }
+  window.voseAudio = { to: function (id, heard) { var x = audTo(AUDIOS.filter(function (a) { return a.id === id; })[0], heard); return x ? x.is : null; }, state: audState, pick: function () { return (audPick() || {}).id || null; },
+    now: function () { var p = escPlay && escPlay.aud ? escPlay : null; return p ? { id: p.aud.id, at: p.at, on: audOn(p), dur: p.track ? p.track.dur : 0, segs: p.track ? p.track.segs : [], voice: p.voices.x, rate: escAudio.playbackRate, stopAt: p.stopAt } : null; },
+    units: function () { return audUnits().map(function (u) { return u.vk + "|" + u.sc.id + "|" + u.role + "|" + u.texts.length + "|" + u.chars; }); } }; // tests
+
+  function audReply(p) {
+    var say = p.aud.say, all = say.to.reduce(function (n, x) { return n.concat(x.ways); }, []);
+    escStopAudio();
+    p.turnN = 2;
+    escUpdateTop();
+    p.ui.list.remove();
+    p.ui.lines = null;
+    p.at = 0;
+    audPaint(p);
+    p.cur = { i: "r", step: { you: say.cue, best: say.to[say.to.length - 1].ways[0], alts: all }, tries: 0, shownAt: new Date().toISOString(), t0: Date.now(), logged: false };
+    if (micOn()) escAudioSession(true);
+    escTurnPanel("speak"); // the scenes' own turn (escTurnPanel calls audNoMic without a microphone)
+  }
+  // under the microphone: a way to say each answer, and a way out
+  function audAside(p) {
+    var ideas = progButton(t("aud_ideas"), false, function () {
+      var hint = document.getElementById("esc-hint");
+      hint.textContent = "";
+      hint.lang = "es";
+      hint.classList.add("aud-ideas");
+      audQuote(p.aud.say.to.map(function (x) { return x.ways[0]; }).reverse()).forEach(function (x) { hint.appendChild(progEl("span", null, x)); });
+      p.ideas = true;
+      ideas.remove();
+    });
+    var row = audBtns([ideas, progButton(t("aud_skip"), false, function () { hablarRelease(); audEnd(p); })]);
+    row.classList.add("aud-aside");
+    return row;
+  }
+  function audQuote(list) { return list.map(function (x) { return currentLang === "es" ? "«" + x + "»" : "“" + x + "”"; }); }
+  // No microphone: you say it out loud and tell the app which it was.
+  function audNoMic(p) {
+    var done = audPanel("is-speak"), box = el.escTurn;
+    box.appendChild(progEl("div", "esc-turn-lbl", t("esc_your_turn")));
+    box.appendChild(progEl("p", "esc-cue", p.aud.say.cue));
+    var hint = progEl("p", "esc-hint", (micOff() ? micBackText() + " " : "") + t("aud_no_mic"));
+    hint.id = "esc-hint";
+    box.appendChild(hint);
+    box.appendChild(audBtns(p.aud.say.to.map(function (x) { return progButton(topicText(x.did), true, function () { audAnswer(p, x, null); }); }).reverse()));
+    box.appendChild(audAside(p));
+    done();
+  }
+  // What the microphone got (from escAnalyse)
+  function audHeard(p, r) {
+    var said = speechCleanShown(r.heard_display || r.heard), to = audTo(p.aud, r.heard_display || r.heard) || audTo(p.aud, r.heard);
+    if (to) { audAnswer(p, to, r); return; }
+    // not clear what you said: they ask, and the second time they leave it
+    var V = window.VOSEA_AUDIOS, last = ++p.asks > 1, cur = p.cur;
+    escMine("said", said);
+    escTurnPanel("listen");
+    p.cur = null;
+    audSays(p, last ? V.fin : V.otra).then(function () {
+      if (!escAlive(p)) return;
+      if (last) { audEnd(p); return; }
+      p.cur = cur;
+      escTurnPanel("speak");
+      escScroll(); // the panel is taller now
+    });
+  }
+  function audAnswer(p, to, r) {
+    var said = r ? speechCleanShown(r.heard_display || r.heard) : to.ways[0];
+    var mine = escMine(r ? "ok" : "said", said, r ? "" : t("aud_eg"));
+    escAltsInto(mine, { best: to.ways[0], alts: to.ways.slice(1) }, said, false, null);
+    if (r) escLog(p, "bien", "hablar", r, true);
+    p.cur = null;
+    p.replied = true;
+    hablarRelease(); // or the iPhone plays their answer more quietly
+    escTurnPanel("listen");
+    setTimeout(function () { if (escAlive(p)) audSays(p, to).then(function () { if (escAlive(p)) audEnd(p); }); }, 500);
+  }
+  function audSays(p, line) {
+    var b = escBubble(p, "x", line.es);
+    try { escAudio.defaultPlaybackRate = escAudio.playbackRate = 1; } catch (e) {}
+    return (quietMode ? Promise.resolve() : escSay(line.es, p.voices.x, b, "x")).then(function () {
+      if (!escAlive(p)) return;
+      var en = progEl("span", "esc-sub", line.en);
+      en.lang = "en";
+      b.querySelector(".esc-text").appendChild(en);
+      b.reveal();
+      escScroll();
+    });
+  }
+
+  // ---- the end ----
+  function audEnd(p) {
+    var ok = p.first.filter(Boolean).length, n = p.aud.q.length, st = audState(), done;
+    var next = AUDIOS.filter(function (a) { return a.id !== p.aud.id && !st.done[a.id]; })[0];
+    if (audOn(p)) escAudio.pause();
+    p.at = p.stopAt = 0; // ▶ plays it from the start again
+    audPaint(p);
+    p.done = true;
+    p.cur = null;
+    p.turnN = p.total;
+    escUpdateTop();
+    if (currentUser) practiceFlush();
+    done = audPanel("is-over");
+    var box = el.escTurn;
+    box.appendChild(progEl("div", "esc-turn-lbl", t("aud_end")));
+    box.appendChild(progEl("p", "esc-cue", ok === n ? t("aud_end_all") : t("aud_end_some", { n: ok, total: n })));
+    var tip = p.kept.length ? t(p.kept.length === 1 ? "aud_kept_one" : "aud_kept", { list: joinNames(audQuote(p.kept)) }) : ok < n ? t("aud_end_tip") : "";
+    if (tip) box.appendChild(progEl("p", "esc-hint", tip));
+    box.appendChild(audBtns(next ? [progButton(t("close"), false, escClose), progButton(t("aud_next"), true, function () { audClose(p); audOpen(next); })] : [progButton(t("close"), true, escClose)]));
+    if (!p.ui.lines) escScroll();
+    done();
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && escPlay && escPlay.aud) escClose(); });
+  // what's left running when it closes (escClose does the rest)
+  function audClose(p) {
+    cancelAnimationFrame(p.raf);
+    escStopAudio();
+    el.escOverlay.classList.remove("is-audio");
+    el.escChat.setAttribute("aria-live", "polite");
+    // back to where it was opened from, for the keyboard (the page is drawn again first)
+    setTimeout(function () {
+      var b = document.querySelector('.aud-row[data-audio="' + p.aud.id + '"]') || document.querySelector("#hoy-play .hoy-btn");
+      if (!escPlay && b && b.offsetParent && document.activeElement === document.body) b.focus({ preventScroll: true });
+    }, 100);
+    if (!escAudio) return;
+    escAudio.onplay = escAudio.ontimeupdate = escAudio.onended = null;
+    try { escAudio.defaultPlaybackRate = escAudio.playbackRate = 1; } catch (e) {}
   }
 
   // ================= Contrarreloj (2026-10-06) =================
