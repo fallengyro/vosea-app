@@ -821,17 +821,17 @@
       play_album_how: "Cómo se ganan",
       play_album_back: "‹ Jugar",
       // Escenas (2026-10-10)
-      aud_title: "Mensajes de voz",
-      aud_row_def: "Como los que te mandan acá: los escuchás y después los leés.",
+      aud_title: "Audios",
+      aud_row_def: "Mensajes de voz como los que te mandan acá: los escuchás y después los leés.",
       aud_row_stat: "{n} de {total}",
       aud_desc: "Primero lo escuchás, sin texto, y contestás unas preguntas. Después lo leés línea por línea.",
-      aud_from: "Mensaje de voz de {name}",
+      aud_from: "Un audio de {name}",
       aud_hoy_sub: "{n} segundos, {q} preguntas",
-      aud_all: "Todos los mensajes ›",
+      aud_all: "Todos los audios ›",
       aud_heard: "Escuchado",
-      aud_quiet: "El modo silencioso está activado: el mensaje suena igual cuando tocás ▶. Usá auriculares.",
+      aud_quiet: "El modo silencioso está activado: el audio suena igual cuando tocás ▶. Usá auriculares.",
       aud_speed: "Velocidad: {n}",
-      aud_error: "No se pudo cargar el mensaje.",
+      aud_error: "No se pudo cargar el audio.",
       aud_q_label: "¿Qué entendiste? · {n} de {total}",
       aud_again: "Escuchá esa parte otra vez.",
       aud_read_hint: "Tocá una línea para escucharla sola y ver el inglés.",
@@ -847,11 +847,11 @@
       aud_end_tip: "Escuchalo una vez más: ahora vas a entender más.",
       aud_kept_one: "Sumaste {list}: vuelve en tu próxima práctica.",
       aud_kept: "Sumaste {list}: vuelven en tu próxima práctica.",
-      aud_next: "Otro mensaje",
-      flash_next_audio: "Escuchar un mensaje de voz de {name}",
-      el_aud_title: "Mensajes de voz",
+      aud_next: "Otro audio",
+      flash_next_audio: "Escuchar un audio de {name}",
+      el_aud_title: "Audios",
       el_aud_note: "Los mensajes de voz de Jugar que todavía no tienen su grabación, cada uno en la voz que mejor le queda a quien habla. Generá uno y escuchalo antes de seguir con el resto. Hasta que esté, suena con Elena o Tomás.",
-      el_aud_go: "Generar todos los mensajes (≈ {k} créditos)",
+      el_aud_go: "Generar todos los Audios (≈ {k} créditos)",
       el_aud_one: "Generar",
       el_aud_one_aria: "Generar {name}",
       el_aud_hear_aria: "Escuchar {name}",
@@ -1262,7 +1262,7 @@
       warm_set_precios: "Precios",
       warm_set_hora: "La hora",
       warm_set_fechas: "Fechas (sin año)",
-      warm_set_escenas: "Escenas y Mensajes de voz: todo lo que dicen los personajes",
+      warm_set_escenas: "Escenas y Audios: todo lo que dicen los personajes",
       warm_set_oido: "Al oído: respuestas de las escenas",
       warm_set_count: "{n} clips · ~{mb} MB",
       warm_voices_both: "Las dos voces",
@@ -7305,7 +7305,7 @@
   // that isn't on the page, the console says which ones, and the page
   // fetches a fresh copy of itself once (VOSEA_BUILD has to match
   // index.html's vosea-build meta; both go up with sw.js's CACHE_NAME).
-  var VOSEA_BUILD = "275";
+  var VOSEA_BUILD = "276";
   var elMissing = [];
   Object.keys(el).forEach(function (k) {
     if (el[k]) return;
@@ -21934,8 +21934,9 @@
     rewardEarn("escena:" + (sc._base || sc).id);
   }
 
-  // ================= Mensajes de voz (2026-12-26) =================
-  // Called «Audios» for a day: in the code and the files they still are.
+  // ================= Audios (2026-12-26) =================
+  // «Audio» is the word here for a voice message. In English they're called
+  // voice messages.
   // Voice messages like the ones people send here (audios.js): 30 to 50
   // seconds, the longest thing in the app to listen to. You hear one without
   // its text, answer a few questions, read it line by line, and answer it out

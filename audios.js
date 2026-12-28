@@ -1,6 +1,6 @@
-// voseá — Mensajes de voz: like the ones people send here (2026-12-26).
+// voseá — Audios: voice messages like the ones people send here (2026-12-26).
 // You hear one without its text, answer a few questions, read it line by line,
-// and answer it out loud if you want. Played by app.js's section of that name.
+// and answer it out loud if you want. Played by app.js's "Audios" section.
 // Everything here is invented.
 //
 // window.VOSEA_AUDIOS = {
